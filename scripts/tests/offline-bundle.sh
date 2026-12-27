@@ -104,10 +104,20 @@ printf '{}\n' > "$TMP/upload/manifest-bisheng-offline-3.1.0-amd64.json"
 printf 'abc  images.tar.zst\n' > "$TMP/upload/SHA256SUMS-bisheng-offline-3.1.0-amd64"
 printf 'parts\n' > "$TMP/upload/SHA256SUMS-bisheng-offline-3.1.0-amd64.parts"
 python3 - "$TMP/store" "$TMP/port" <<'PY' &
-import os, sys
+import os, socketserver, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 store, portfile = sys.argv[1], sys.argv[2]
 os.makedirs(store, exist_ok=True)
+
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer.server_bind calls socket.getfqdn(), which can stall on
+        # macOS runners long enough that the port file is still missing.
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = host
+        self.server_port = port
+
 
 class Handler(BaseHTTPRequestHandler):
     def path_file(self):
@@ -141,17 +151,22 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         return
 
-server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+server = Server(("127.0.0.1", 0), Handler)
 with open(portfile, "w") as handle:
     handle.write(str(server.server_address[1]))
+    handle.flush()
 server.serve_forever()
 PY
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true; rm -rf -- "$TMP"' EXIT
-for _ in 1 2 3 4 5 6 7 8 9 10; do
+for _ in $(seq 1 50); do
   [[ -s "$TMP/port" ]] && break
+  if ! kill -0 "$server_pid" 2>/dev/null; then
+    fail 'upload server exited before writing its port'
+  fi
   sleep 0.1
 done
+[[ -s "$TMP/port" ]] || fail 'upload server did not start'
 port="$(cat "$TMP/port")"
 [[ -n "$port" ]] || fail 'upload server did not start'
 upload() {

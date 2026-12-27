@@ -45,6 +45,7 @@ APP_PROXY_HEADERS = REPO_ROOT / "src/app-proxy/app_proxy/headers.py"
 APP_PROXY_CONFIG = REPO_ROOT / "src/app-proxy/app_proxy/config.py"
 APP_PROXY_ROUTING = REPO_ROOT / "src/app-proxy/app_proxy/routing.py"
 RUNTIME_LIFECYCLE = REPO_ROOT / "src/runtime-manager/runtime_manager/lifecycle.py"
+RUNTIME_ENVIRONMENT = REPO_ROOT / "src/runtime-manager/runtime_manager/runtime_environment.py"
 RUNTIME_ENTRYPOINT = REPO_ROOT / "src/runtime-manager/runtime_manager/templates/python3.11/entrypoint.sh.j2"
 #: §5 of this document is the one definition of what gets injected into an app.
 #: `build_env` implements the part runtime-manager owns; the model face's three
@@ -119,21 +120,68 @@ def _unwrap_call(value: ast.expr) -> ast.expr:
     return value
 
 
-def _build_env_keys(path: Path) -> list[str]:
-    """The string keys `build_env` sets in its `env.update({...})` call, in order."""
+def _function(path: Path, name: str) -> ast.FunctionDef:
     for node in _module(path).body:
-        if isinstance(node, ast.FunctionDef) and node.name == "build_env":
-            for sub in ast.walk(node):
-                if (
-                    isinstance(sub, ast.Call)
-                    and isinstance(sub.func, ast.Attribute)
-                    and sub.func.attr == "update"
-                    and sub.args
-                    and isinstance(sub.args[0], ast.Dict)
-                ):
-                    return [key.value for key in sub.args[0].keys if isinstance(key, ast.Constant)]
-    pytest.fail(f"{path.name} 里没有 build_env 的 env.update({{...}})——运行期环境契约被改写，CLI 侧必须跟着改")
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return node
+    pytest.fail(f"{path.name} 里没有 {name}——运行期环境契约被改写，CLI 侧必须跟着改")
     raise AssertionError("unreachable")
+
+
+def _dict_update_keys(function: ast.FunctionDef) -> list[str]:
+    """String keys of the first `env.update({...})` in `function`, in order."""
+    for sub in ast.walk(function):
+        if (
+            isinstance(sub, ast.Call)
+            and isinstance(sub.func, ast.Attribute)
+            and sub.func.attr == "update"
+            and sub.args
+            and isinstance(sub.args[0], ast.Dict)
+        ):
+            return [key.value for key in sub.args[0].keys if isinstance(key, ast.Constant)]
+    pytest.fail(f"{function.name} 里没有 env.update({{...}})——运行期环境契约被改写，CLI 侧必须跟着改")
+    raise AssertionError("unreachable")
+
+
+def _assigned_env_keys(function: ast.FunctionDef) -> list[str]:
+    """String keys written as `env["NAME"] = ...` inside `function`."""
+    keys: list[str] = []
+    for sub in ast.walk(function):
+        if not isinstance(sub, ast.Assign) or len(sub.targets) != 1:
+            continue
+        target = sub.targets[0]
+        if (
+            isinstance(target, ast.Subscript)
+            and isinstance(target.value, ast.Name)
+            and target.value.id == "env"
+            and isinstance(target.slice, ast.Constant)
+            and isinstance(target.slice.value, str)
+        ):
+            keys.append(target.slice.value)
+    return keys
+
+
+def _calls_named(function: ast.FunctionDef, name: str) -> bool:
+    for sub in ast.walk(function):
+        if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id == name:
+            return True
+    return False
+
+
+def _build_env_keys() -> list[str]:
+    """Platform env names `build_env` injects.
+
+    The literal list moved from `lifecycle.build_env` into
+    `runtime_environment.platform_environment`; `build_env` now delegates there
+    and then assigns `BISHENG_PLATFORM_API_BASE`. The CLI still must not keep a
+    second definition of that contract.
+    """
+    build_env = _function(RUNTIME_LIFECYCLE, "build_env")
+    if not _calls_named(build_env, "platform_environment"):
+        pytest.fail("lifecycle.build_env 不再调用 platform_environment——运行期环境契约被改写，CLI 侧必须跟着改")
+    keys = _dict_update_keys(_function(RUNTIME_ENVIRONMENT, "platform_environment"))
+    keys.extend(_assigned_env_keys(build_env))
+    return keys
 
 
 def test_whoami_stub_has_exactly_the_fields_the_server_sends() -> None:
@@ -247,13 +295,14 @@ def test_dev_proxy_uses_app_proxys_entry_prefix() -> None:
 
 
 def test_dev_env_names_equal_the_runtime_managers_build_env() -> None:
-    """`devdb.PLATFORM_ENV_NAMES` == the keys `lifecycle.build_env` injects.
+    """`devdb.PLATFORM_ENV_NAMES` matches the names `lifecycle.build_env` injects.
 
     The contract list lives in F054 `contracts-runtime-manager.md` §5 and is
-    implemented once, in `build_env`; this is the check that the CLI never grows
-    a second definition of it (design §6.2: "不得在 CLI 侧另抄一份定义").
+    implemented once, in `platform_environment` plus the API base that
+    `build_env` assigns; this is the check that the CLI never grows a second
+    definition of it (design §6.2: "不得在 CLI 侧另抄一份定义").
     """
-    assert list(devdb.PLATFORM_ENV_NAMES) == _build_env_keys(RUNTIME_LIFECYCLE)
+    assert set(devdb.PLATFORM_ENV_NAMES) == set(_build_env_keys())
     assert tuple(devdb.RESERVED_ENV_PREFIXES) == tuple(_module_constant(RUNTIME_LIFECYCLE, "RESERVED_ENV_PREFIXES"))
 
 
@@ -281,7 +330,7 @@ def test_model_face_env_names_come_from_the_injection_contract() -> None:
 def test_the_three_model_names_are_not_a_second_copy_of_the_build_env_list() -> None:
     """The two tuples are disjoint, so neither can quietly absorb the other."""
     assert not set(devdb.MODEL_FACE_ENV_NAMES) & set(devdb.PLATFORM_ENV_NAMES)
-    assert not set(devdb.MODEL_FACE_ENV_NAMES) & set(_build_env_keys(RUNTIME_LIFECYCLE))
+    assert not set(devdb.MODEL_FACE_ENV_NAMES) & set(_build_env_keys())
 
 
 def test_dev_framework_exports_match_the_hosted_entrypoint() -> None:
