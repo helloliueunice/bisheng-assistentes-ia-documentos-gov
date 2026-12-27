@@ -3356,5 +3356,6 @@
     "localLogoutUnconfirmed": "Signed out locally. Server revocation could not be confirmed.",
     "retry": "Retry",
     "loading": "Restoring your session…"
-  }
+  },
+  "com_settings_lang_pt": "Português (Brasil)"
 }

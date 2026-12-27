@@ -305,7 +305,8 @@
     "onlineDocumentation": "Online Documentation",
     "changePwd": "Password",
     "noAdminConsoleAccess": "You do not have access to the admin console.",
-    "dshDesktop": "Client"
+    "dshDesktop": "Client",
+    "languagePortuguese": "Português (Brasil)"
   },
   "system": {
     "userManagement": "User Management",

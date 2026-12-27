@@ -1,13 +1,13 @@
 import type { DatePickerOpenRangeLocale } from '@bisheng/ui';
-import { enUS, ja, zhCN } from 'date-fns/locale';
+import { enUS, ja, ptBR, zhCN } from 'date-fns/locale';
 import { useTranslation } from 'react-i18next';
 
-const calendars: Record<string, DatePickerOpenRangeLocale['calendar']> = { en: enUS, ja, zh: zhCN };
+const calendars: Record<string, DatePickerOpenRangeLocale['calendar']> = { en: enUS, ja, zh: zhCN, pt: ptBR };
 
 export function useDatePickerLocale(): DatePickerOpenRangeLocale {
     const { t, i18n } = useTranslation('bs');
     const language = i18n.resolvedLanguage || i18n.language;
-    const calendar = calendars[language?.split('-')[0] ?? ''] ?? enUS;
+    const calendar = calendars[language?.split('-')[0] ?? ''] ?? ptBR;
     const fullDate = new Intl.DateTimeFormat(calendar.code, { dateStyle: 'full', timeZone: 'UTC' });
 
     return {

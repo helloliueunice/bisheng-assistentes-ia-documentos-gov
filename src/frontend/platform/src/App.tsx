@@ -181,7 +181,15 @@ export default function App() {
   useEffect(() => {
     const lang = user?.user_id ? localStorage.getItem('i18nextLng') : null
     if (lang) {
-      i18next.changeLanguage(lang === 'zh' ? 'zh-Hans' : lang)
+      const lower = String(lang).toLowerCase()
+      const normalized = lower.startsWith('zh')
+        ? 'zh-Hans'
+        : lower.startsWith('pt')
+          ? 'pt-BR'
+          : lower.startsWith('en')
+            ? 'en-US'
+            : lang
+      i18next.changeLanguage(normalized)
     }
   }, [user])
 

@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   combine_publish_images:
+    if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Get version
@@ -63,6 +64,7 @@ jobs:
           done
   
   sync_dataelem_repos:
+    if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Get version
@@ -131,6 +133,7 @@ jobs:
           echo "--- sync over ---"
 
   test_pull_images:
+    if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     needs:
       - combine_publish_images
       - sync_dataelem_repos
@@ -180,10 +183,11 @@ jobs:
 
 
   notify_feishu:
-      needs:
-        - test_pull_images
-      runs-on: ubuntu-latest
-      steps:
+    if: ${{ secrets.FEISHU_WEBHOOK != '' }}
+    needs:
+      - test_pull_images
+    runs-on: ubuntu-latest
+    steps:
         - name: Get version
           id: get_version
           run: |

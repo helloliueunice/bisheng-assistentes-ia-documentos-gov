@@ -268,7 +268,7 @@ async def test_same_business_tools_in_both_profiles(
         assert (name in system_text) is bound, name
     # Skills (AC-45) and memory (AC-48) reach the model in both profiles.
     for model in (direct, planned):
-        assert ("可用技能" in model.system_texts[0]) is skills
+        assert ("Habilidades disponíveis" in model.system_texts[0]) is skills
         assert ("MEMORY-BLOCK-F132" in model.system_texts[0]) is bool(memory_prompt)
     # Citation rules follow the same gate in both.
     citable = search_knowledge_base in tools or web_search in tools
@@ -391,7 +391,7 @@ def test_direct_prompt_follows_the_bound_tools(unattended):
         "check_html",
         "task(",
         "data-analyst",
-        "可用技能",
+        "Habilidades disponíveis",
         "write_todos",
     ):
         assert name not in bare, name
@@ -413,7 +413,7 @@ def test_direct_prompt_follows_the_bound_tools(unattended):
         "check_html",
         'subagent_type="general-purpose"',
         'subagent_type="data-analyst"',
-        "可用技能",
+        "Habilidades disponíveis",
     ):
         assert name in full, name
     for word in PLAN_WORDS:

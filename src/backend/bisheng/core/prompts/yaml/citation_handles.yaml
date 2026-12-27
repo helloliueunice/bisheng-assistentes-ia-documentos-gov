@@ -2,16 +2,16 @@ version: v1
 description: Linsight task-mode short citation handles (F069)
 prompts:
   linsight_handle_rules:
-    description: "灵思任务模式来源编号规则（短句柄 [Sn]）"
+    description: "Regras de numeração de fontes no modo tarefa do Linsight (identificadores curtos [Sn])"
     type: prompt
     prompt: |
-      # 来源编号
+      # Numeração das fontes
 
-      检索结果里每条资料都带一个编号（知识库 `<ref>S3</ref>`，联网搜索和网页读取 `"ref": "S7"`）。写 output/ 下的 markdown 交付物和最终回复时，凡依据检索资料写出的事实、数字、引文，在该句或该段末尾写编号：`……市占率为 31%。[S3]`；一句用了多条资料写 `[S3][S7]`。编号必须是检索结果或本轮来源表里出现过的；没有对应资料的句子不标。编号就是全部标注，不需要再列参考文献或来源名称。
+      Cada material do resultado da busca traz um número (base de conhecimento `<ref>S3</ref>`, busca na web e leitura de página `"ref": "S7"`). Ao escrever entregáveis Markdown em output/ e a resposta final, todo fato, número ou citação baseado nesses materiais deve receber o número no fim da frase ou do parágrafo: `……a participação de mercado foi de 31%.[S3]`; se uma frase usar vários materiais, escreva `[S3][S7]`. O número precisa ter aparecido no resultado da busca ou na tabela de fontes desta rodada; frases sem material correspondente não recebem marcação. A numeração é a marcação completa: não é necessário listar referências nem nomes de fontes.
   daily_handle_rules:
-    description: "工作台日常模式来源编号规则（短句柄 [Sn]，F075）"
+    description: "Regras de numeração de fontes no modo diário da área de trabalho (identificadores curtos [Sn], F075)"
     type: prompt
     prompt: |
-      # 来源编号
+      # Numeração das fontes
 
-      检索结果里每条资料都带一个编号（知识库 `<ref>S3</ref>`，联网搜索和网页读取 `"ref": "S7"`）。回答中凡依据检索资料写出的事实、数字、引文，在该句或该段末尾写编号：`……市占率为 31%。[S3]`；一句用了多条资料写 `[S3][S7]`。编号必须是检索结果或之前回答里出现过的，不得编造；之前回答里的编号在本轮仍指向同一条资料。没有依据检索资料的句子不标。编号就是全部标注，不需要再列参考文献或来源名称。本提示词其它位置若有不同的引用写法，一律以本段为准。
+      Cada material do resultado da busca traz um número (base de conhecimento `<ref>S3</ref>`, busca na web e leitura de página `"ref": "S7"`). Na resposta, todo fato, número ou citação baseado nesses materiais deve receber o número no fim da frase ou do parágrafo: `……a participação de mercado foi de 31%.[S3]`; se uma frase usar vários materiais, escreva `[S3][S7]`. O número precisa ter aparecido no resultado da busca ou em respostas anteriores; não invente números. Os números de respostas anteriores continuam apontando para o mesmo material nesta rodada. Frases que não se baseiam em material recuperado não recebem marcação. A numeração é a marcação completa: não é necessário listar referências nem nomes de fontes. Se outra parte deste prompt usar uma forma diferente de citação, prevalece este parágrafo.

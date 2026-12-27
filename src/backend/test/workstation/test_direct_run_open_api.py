@@ -178,7 +178,10 @@ async def test_empty_custom_prompt_uses_the_default_persona(monkeypatch: pytest.
     monkeypatch.setattr(WorkStationService, "aget_config", staticmethod(config))
     monkeypatch.setattr(BrandService, "get_brand_name", brand_name)
 
-    assert await REAL_CUSTOM_PROMPT() == "你是 星河 智能助手，帮助用户解答问题、完成工作任务。"
+    assert await REAL_CUSTOM_PROMPT() == (
+        "Você é o assistente inteligente 星河. Ajude o usuário a esclarecer dúvidas e a concluir tarefas de trabalho. "
+        "Responda em português do Brasil, salvo se o usuário pedir explicitamente outro idioma."
+    )
 
 
 async def test_legacy_system_prompt_key_is_not_read(monkeypatch: pytest.MonkeyPatch):
@@ -200,7 +203,10 @@ async def test_legacy_system_prompt_key_is_not_read(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(WorkStationService, "aget_config", staticmethod(aget_config))
     monkeypatch.setattr(BrandService, "get_brand_name", no_brand)
 
-    assert await REAL_CUSTOM_PROMPT() == "你是 BISHENG 智能助手，帮助用户解答问题、完成工作任务。"
+    assert await REAL_CUSTOM_PROMPT() == (
+        "Você é o assistente inteligente BISHENG. Ajude o usuário a esclarecer dúvidas e a concluir tarefas de trabalho. "
+        "Responda em português do Brasil, salvo se o usuário pedir explicitamente outro idioma."
+    )
 
 
 async def test_unreadable_config_falls_back_to_the_default(monkeypatch: pytest.MonkeyPatch):
@@ -217,7 +223,7 @@ async def test_unreadable_config_falls_back_to_the_default(monkeypatch: pytest.M
     monkeypatch.setattr(WorkStationService, "aget_config", staticmethod(broken))
     monkeypatch.setattr(BrandService, "get_brand_name", brand_name)
 
-    assert (await REAL_CUSTOM_PROMPT()).startswith("你是 BISHENG 智能助手")
+    assert (await REAL_CUSTOM_PROMPT()).startswith("Você é o assistente inteligente BISHENG")
 
 
 async def test_daily_chat_telemetry_uses_the_legacy_events(monkeypatch: pytest.MonkeyPatch):

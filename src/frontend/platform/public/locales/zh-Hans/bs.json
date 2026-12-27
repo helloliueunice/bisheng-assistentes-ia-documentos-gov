@@ -305,7 +305,8 @@
     "onlineDocumentation": "在线文档",
     "changePwd": "修改密码",
     "noAdminConsoleAccess": "当前用户没有访问管理后台的权限",
-    "dshDesktop": "客户端"
+    "dshDesktop": "客户端",
+    "languagePortuguese": "Português (Brasil)"
   },
   "system": {
     "userManagement": "用户管理",

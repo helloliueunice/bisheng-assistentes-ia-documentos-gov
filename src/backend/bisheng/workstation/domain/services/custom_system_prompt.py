@@ -15,10 +15,14 @@ from loguru import logger
 DEFAULT_BRAND_NAME = "BISHENG"
 # ``{brand}`` is the brand name of the deployment (``BrandService.get_brand_name``).
 DEFAULT_CUSTOM_SYSTEM_PROMPT_ZH = "你是 {brand} 智能助手，帮助用户解答问题、完成工作任务。"
+DEFAULT_CUSTOM_SYSTEM_PROMPT_PT_BR = (
+    "Você é o assistente inteligente {brand}. Ajude o usuário a esclarecer dúvidas e a concluir tarefas de trabalho. "
+    "Responda em português do Brasil, salvo se o usuário pedir explicitamente outro idioma."
+)
 
 
 def default_custom_system_prompt(brand: str | None = None) -> str:
-    return DEFAULT_CUSTOM_SYSTEM_PROMPT_ZH.replace("{brand}", (brand or "").strip() or DEFAULT_BRAND_NAME)
+    return DEFAULT_CUSTOM_SYSTEM_PROMPT_PT_BR.replace("{brand}", (brand or "").strip() or DEFAULT_BRAND_NAME)
 
 
 async def _brand_name() -> str:

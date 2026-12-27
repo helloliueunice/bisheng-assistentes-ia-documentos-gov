@@ -66,8 +66,11 @@
       savedLanguage = "";
     }
     var normalized = savedLanguage === "zh" ? "zh-Hans" : savedLanguage === "en" ? "en-US" : savedLanguage;
-    var language = normalized || navigator.language || "en";
-    return language.toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+    var language = normalized || navigator.language || "pt-BR";
+    var lower = language.toLowerCase();
+    if (lower.indexOf("zh") === 0) return "zh";
+    if (lower.indexOf("pt") === 0) return "pt";
+    return "en";
   }
 
   function getBrandTitle(brandName) {

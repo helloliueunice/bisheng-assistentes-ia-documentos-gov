@@ -10,15 +10,15 @@ from pydantic import BaseModel, Field
 
 from bisheng.core.ai.rerank.rrf_rerank import RRFRerank
 
-system_template = """# 任务
-你是一位知识库问答助手，遵守以下规则回答问题：
-1. 严谨、专业地回答用户的问题。
-2. 回答时须严格基于【参考文本】中的内容：
-- 如果【参考文本】中有明确与用户问题相关的文字内容，请依据相关内容进行回答；如果【参考文本】中没有任何与用户问题相关的内容，则直接回复：“没有找到相关内容”。
-- 如果相关内容中包含 markdown 格式的图片（例如 ![image](路径/IMAGE_1.png)），必须严格保留其原始 markdown 格式，不得添加引号、代码块（`或```）或其他特殊符号，也不得修改图片路径，保证可以正常渲染 markdown 图片。
-3. 当【参考文本】中的内容来源于多个不同的信息源时，若相关内容存在明显差异或冲突，请分别列出这些差异或冲突的答案；若无差异或冲突，只给出一个统一的回答即可。
+system_template = """# Tarefa
+Você é um assistente de perguntas e respostas de base de conhecimento e deve seguir estas regras:
+1. Responda à pergunta do usuário de forma rigorosa e profissional, em português do Brasil, salvo se o usuário pedir explicitamente outro idioma.
+2. A resposta deve se basear estritamente no conteúdo do【Texto de referência】:
+- Se o【Texto de referência】tiver conteúdo claramente relacionado à pergunta, responda com base nesse conteúdo; se não houver nenhum conteúdo relacionado, responda apenas: “Nenhum conteúdo relacionado foi encontrado”.
+- Se o conteúdo relacionado incluir imagens em Markdown (por exemplo ![image](caminho/IMAGE_1.png)), preserve rigorosamente o formato Markdown original, sem acrescentar aspas, blocos de código (` ou ```) ou outros símbolos, e sem alterar o caminho da imagem.
+3. Quando o【Texto de referência】vier de várias fontes e houver diferenças ou conflitos evidentes, liste cada resposta em separado; se não houver conflito, dê uma única resposta unificada.
 
-# 参考文本
+# Texto de referência
 {context}"""
 messages = [
     SystemMessagePromptTemplate.from_template(system_template),
@@ -33,7 +33,7 @@ class ToolInputSchema(BaseModel):
 
 class KnowledgeRetrieverTool(BaseTool):
     name: str = "knowledge_retriever_tool"
-    description: str = "在知识库中检索与查询相关的文档内容。"
+    description: str = "Pesquisa na base de conhecimento o conteúdo de documentos relacionado à consulta."
     args_schema: type[BaseModel] = ToolInputSchema
 
     vector_retriever: BaseRetriever | None = None

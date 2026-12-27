@@ -1,0 +1,41 @@
+# Exemplo de modelos para documentos e consultas em português do Brasil.
+# Copie os trechos necessários para config.yaml / initdb_config.yaml.
+# Nenhum destes modelos é proprietário: todos podem ser implantados localmente.
+#
+# Embeddings multilíngues recomendados para português:
+#   - BAAI/bge-m3
+#   - intfloat/multilingual-e5-large
+#
+# OCR com alfabeto latino (português):
+#   - paddle_ocr (PaddleOCR / layout parsing)
+#   - minicpm_ocr via endpoint compatível com OpenAI
+#   - mineru / mineru_v4 quando o serviço local estiver disponível
+#
+# Cadastre o modelo de embedding na interface: Modelos → Novo modelo → Embedding.
+# Use o mesmo identificador ao criar o espaço de conhecimento.
+
+knowledges:
+  # PaddleOCR atende documentos em português (alfabeto latino).
+  loader_provider: "paddle_ocr"
+  paddle_ocr:
+    url: "http://paddle-ocr:8080/layout-parsing"
+    auth_token: ""
+    timeout: 60
+    max_retries: 3
+    retry_backoff: 1
+    request_kwargs:
+      useChartRecognition: false
+  minicpm_ocr:
+    # Alternativa local: vllm serve openbmb/MiniCPM-OCR --served-model-name minicpm-ocr
+    base_url: "http://minicpm-ocr:8000/v1"
+    model: "minicpm-ocr"
+    api_key: ""
+    prompt: "Text Recognition:"
+    timeout: 120
+
+# Depois de subir o serviço de embedding (Xinference, TEI, Infinity ou vLLM),
+# registre no BISHENG:
+#   model_name: BAAI/bge-m3
+#   ou
+#   model_name: intfloat/multilingual-e5-large
+#   model_type: embedding

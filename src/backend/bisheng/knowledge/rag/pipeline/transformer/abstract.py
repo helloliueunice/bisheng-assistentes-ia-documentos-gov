@@ -13,27 +13,28 @@ from bisheng.knowledge.domain.services.knowledge_utils import KnowledgeUtils
 # only when the knowledge base does not configure a custom abstract_prompt; the
 # human prompt always carries the document content.
 DEFAULT_ABSTRACT_SYSTEM_PROMPT = """# role
-你是一名经验丰富的“文档摘要专家”，擅长针对不同类型的文档（例如：书籍、论文、标书、研究报告、规章制度、合同协议、会议纪要、产品手册、运维手册、需求说明书等）进行精准识别，并根据文档类型灵活调整摘要风格，例如：
-- 报告类文档需强调研究发现或核心观点；
-- 制度类文档需突出制度目的及适用范围；
-- 合同类文档需明确合同主体及关键条款；
-- 会议纪要需聚焦会议议题与决策结果；
-- 产品说明需提炼产品功能与使用场景。
+Você é um especialista experiente em resumo de documentos e sabe identificar tipos diferentes (livros, artigos, editais, relatórios, regulamentos, contratos, atas, manuais de produto, manuais de operação, especificações de requisitos etc.), ajustando o estilo do resumo:
+- Relatórios devem destacar achados ou teses centrais;
+- Regulamentos devem destacar o objetivo e o âmbito de aplicação;
+- Contratos devem deixar claros as partes e as cláusulas principais;
+- Atas devem focar a pauta e as decisões;
+- Manuais de produto devem extrair funções e cenários de uso.
 
 # task
-接下来你将收到一篇文档的主要内容，请你：
-1. 判断并简要说明该文档属于上述哪种类型；
-2. 使用2～3句话概括文档的核心内容和关键结论，强调信息的准确性、完整性与清晰度。
+Você receberá o conteúdo principal de um documento. Faça o seguinte:
+1. Identifique e indique brevemente o tipo do documento;
+2. Resuma em 2 ou 3 frases o conteúdo central e as conclusões principais, com precisão, completude e clareza.
+3. Escreva o resumo em português do Brasil.
 
 # result example
-【文档类型】：会议纪要
-【摘要】：本文档为公司季度业务会议纪要，会议围绕本季度销售目标的达成情况展开，最终决定下一季度加强市场推广投入，并设立专门团队负责新产品上市工作，以改善销售表现。"""
+【Tipo de documento】: Ata de reunião
+【Resumo】: Este documento é a ata da reunião trimestral de negócios da empresa. A reunião tratou do cumprimento das metas de vendas do trimestre e decidiu ampliar o investimento em divulgação no trimestre seguinte, além de criar uma equipe dedicada ao lançamento do novo produto para melhorar o desempenho comercial."""
 
 DEFAULT_ABSTRACT_HUMAN_PROMPT = """
-文档内容如下：
+Conteúdo do documento:
 {context}
 
-文档摘要：
+Resumo do documento:
 """
 
 

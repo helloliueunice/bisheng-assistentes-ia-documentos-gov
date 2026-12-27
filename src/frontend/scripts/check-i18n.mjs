@@ -32,14 +32,14 @@ const BASELINE_FILE = path.join(WS, 'scripts', 'i18n-baseline.json');
 const BACKEND_ERRCODE_DIR = path.resolve(WS, '..', 'backend', 'bisheng', 'common', 'errcode');
 const BACKEND_AUDIT_FILE = path.resolve(WS, '..', 'backend', 'bisheng', 'database', 'models', 'audit_log.py');
 const FRONTEND_LOG_API = path.join(WS, 'platform', 'src', 'controllers', 'API', 'log.ts');
-const PLATFORM_BS_LOCALES = ['zh-Hans', 'en-US', 'ja'];
+const PLATFORM_BS_LOCALES = ['zh-Hans', 'en-US', 'ja', 'pt-BR'];
 
 /** Where locale files live and which languages each scope must cover. */
 const SCOPES = [
   {
     id: 'platform',
     base: 'zh-Hans',
-    others: ['en-US', 'ja'],
+    others: ['en-US', 'ja', 'pt-BR'],
     // one entry per namespace file found in the reference language
     files: () => fs.readdirSync(path.join(WS, 'platform/public/locales/zh-Hans')).filter((f) => f.endsWith('.json')),
     path: (lang, file) => path.join(WS, 'platform/public/locales', lang, file),
@@ -48,7 +48,7 @@ const SCOPES = [
   {
     id: 'client',
     base: 'zh-Hans',
-    others: ['en', 'ja'],
+    others: ['en', 'ja', 'pt-BR'],
     files: () => ['translation.json'],
     path: (lang, file) => path.join(WS, 'client/src/locales', lang, file),
     ratcheted: true,
@@ -56,7 +56,7 @@ const SCOPES = [
   {
     id: 'shared',
     base: 'zh-Hans',
-    others: ['en', 'ja'],
+    others: ['en', 'ja', 'pt-BR'],
     files: () => fs.readdirSync(path.join(WS, 'packages/locales/src')).map((domain) => `${domain}`),
     path: (lang, domain) => path.join(WS, 'packages/locales/src', domain, `${lang}.json`),
     ratcheted: false, // single source of truth stays perfectly aligned, always

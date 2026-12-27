@@ -38,8 +38,10 @@ export function SettingSelect({ value, options, onValueChange, "aria-label": ari
 function normalizeLang(lang: string | undefined): string {
     const lower = (lang ?? "").toLowerCase();
     if (lower.startsWith("zh")) return "zh-Hans";
+    if (lower.startsWith("pt")) return "pt-BR";
     if (lower.startsWith("ja") && !window.APP_CONFIG?.disableJa) return "ja";
-    return "en";
+    if (lower.startsWith("en")) return "en";
+    return "pt-BR";
 }
 
 /** App-wide preferences: display language. */
@@ -48,8 +50,9 @@ export function GeneralSection() {
     const [langcode, setLangcode] = useRecoilState(store.lang);
 
     const languages = [
-        { value: "zh-Hans", label: localize("com_settings_lang_zh") },
+        { value: "pt-BR", label: localize("com_settings_lang_pt") },
         { value: "en", label: localize("com_settings_lang_en") },
+        { value: "zh-Hans", label: localize("com_settings_lang_zh") },
         ...(!window.APP_CONFIG?.disableJa
             ? [{ value: "ja", label: localize("com_settings_lang_ja") }]
             : []),

@@ -17,6 +17,7 @@ import pytest
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from bisheng.workstation.domain.services.custom_system_prompt import (
+    DEFAULT_CUSTOM_SYSTEM_PROMPT_PT_BR,
     DEFAULT_CUSTOM_SYSTEM_PROMPT_ZH,
     default_custom_system_prompt,
 )
@@ -29,11 +30,13 @@ def _chat_config(lang: str) -> dict:
 
 
 def test_admin_page_default_matches_the_backend_default():
-    template = _chat_config("zh-Hans")["customSystemPromptDefault"]
-    assert template.replace("$t(bisheng)", "{brand}") == DEFAULT_CUSTOM_SYSTEM_PROMPT_ZH
+    template = _chat_config("pt-BR")["customSystemPromptDefault"]
+    assert template.replace("$t(bisheng)", "{brand}") == DEFAULT_CUSTOM_SYSTEM_PROMPT_PT_BR
+    zh_template = _chat_config("zh-Hans")["customSystemPromptDefault"]
+    assert zh_template.replace("$t(bisheng)", "{brand}") == DEFAULT_CUSTOM_SYSTEM_PROMPT_ZH
 
 
-@pytest.mark.parametrize("lang", ["zh-Hans", "en-US", "ja"])
+@pytest.mark.parametrize("lang", ["zh-Hans", "en-US", "ja", "pt-BR"])
 def test_default_template_is_a_persona_only(lang):
     template = _chat_config(lang)["customSystemPromptDefault"]
     assert "$t(bisheng)" in template
@@ -45,8 +48,8 @@ def test_default_template_is_a_persona_only(lang):
 
 
 def test_default_persona_names_the_brand():
-    assert default_custom_system_prompt("星河").startswith("你是 星河 智能助手")
-    assert default_custom_system_prompt("  ").startswith("你是 BISHENG 智能助手")
+    assert default_custom_system_prompt("Aurora").startswith("Você é o assistente inteligente Aurora")
+    assert default_custom_system_prompt("  ").startswith("Você é o assistente inteligente BISHENG")
 
 
 class _Request:

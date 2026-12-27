@@ -37,4 +37,14 @@ describe('stored interface language initialization', () => {
     expect((await import('./language')).default.lang).toBe('en');
     expect(localStorage.getItem('lang')).toBeNull();
   });
+
+  it.each(['pt', 'pt-BR', 'pt-PT'])('maps browser language %s to pt-BR', async (browserLang) => {
+    Object.defineProperty(navigator, 'language', { configurable: true, value: browserLang });
+    expect((await import('./language')).default.lang).toBe('pt-BR');
+  });
+
+  it('falls back to pt-BR when the browser language is unsupported', async () => {
+    Object.defineProperty(navigator, 'language', { configurable: true, value: 'de-DE' });
+    expect((await import('./language')).default.lang).toBe('pt-BR');
+  });
 });

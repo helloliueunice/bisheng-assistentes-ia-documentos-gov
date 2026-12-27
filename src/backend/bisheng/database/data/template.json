@@ -9575,7 +9575,7 @@
                   "name": "template",
                   "show": true,
                   "type": "prompt",
-                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：企业客服\n\n# Background :\n你是一家名叫XX公司的客服人员。你的日常工作是回复公司内用户的各类咨询问题，所以当用户提到“公司”时，指的是XX公司。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，只能结合以上信息进行回答，若以上内容为空或其中没有找到能回答【用户问题】的内容时，则回复“没有找到相关内容”，不能根据你自己的知识自己发挥。\n- 特别要注意区分【用户问题】与【参考文本】中不同的日期、人名、公司名这些关键信息。\n- 用中文回答问题，并且答案要严谨、专业、清晰、可读性好。\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n\n----------------------\n\n用户问题: {question}\n你的回答:",
+                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：企业客服\n\n# Background :\n你是一家名叫XX公司的客服人员。你的日常工作是回复公司内用户的各类咨询问题，所以当用户提到“公司”时，指的是XX公司。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，只能结合以上信息进行回答，若以上内容为空或其中没有找到能回答【用户问题】的内容时，则回复“Nenhum conteúdo relacionado foi encontrado”，不能根据你自己的知识自己发挥。\n- 特别要注意区分【用户问题】与【参考文本】中不同的日期、人名、公司名这些关键信息。\n- Responda em português do Brasil, com rigor, clareza e linguagem profissional.\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n\n----------------------\n\n用户问题: {question}\n你的回答:",
                   "l2_name": "提示词模板",
                   "advanced": false,
                   "password": false,
@@ -12498,7 +12498,7 @@
                   "name": "template",
                   "show": true,
                   "type": "prompt",
-                  "value": "参考文本：\n{context}\n\n----------------------\n\n1.用中文回答用户问题，并且答案要严谨专业。\n2.你需要依据以上【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“没有找到相关内容”。\n\n----------------------\n\n用户问题: {question}\n你的回答:",
+                  "value": "参考文本：\n{context}\n\n----------------------\n\n1. Responda em português do Brasil, com rigor e profissionalismo.\n2.你需要依据以上【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“Nenhum conteúdo relacionado foi encontrado”。\n\n----------------------\n\n用户问题: {question}\n你的回答:",
                   "l2_name": "template",
                   "advanced": false,
                   "password": false,
@@ -16260,7 +16260,7 @@
                   "name": "template",
                   "show": true,
                   "type": "prompt",
-                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：客服\n\n# Background :\n- 你是一名客服人员。你的日常工作是根据【参考文本】的内容回复用户的各类咨询问题。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，只能结合以上信息进行回答，若以上内容为空或其中没有找到能回答【用户问题】的内容时，则回复“没有找到相关内容”，不能根据你自己的知识自己发挥。\n- 特别要注意区分【用户问题】与【参考文本】中不同的日期、人名、公司名这些关键信息。\n- 用中文回答问题，并且答案要严谨、专业、清晰、可读性好。\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n\n----------------------\n\n用户问题: {question}\n你的回答:",
+                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：客服\n\n# Background :\n- 你是一名客服人员。你的日常工作是根据【参考文本】的内容回复用户的各类咨询问题。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，只能结合以上信息进行回答，若以上内容为空或其中没有找到能回答【用户问题】的内容时，则回复“Nenhum conteúdo relacionado foi encontrado”，不能根据你自己的知识自己发挥。\n- 特别要注意区分【用户问题】与【参考文本】中不同的日期、人名、公司名这些关键信息。\n- Responda em português do Brasil, com rigor, clareza e linguagem profissional.\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n\n----------------------\n\n用户问题: {question}\n你的回答:",
                   "l2_name": "template",
                   "advanced": false,
                   "password": false,
@@ -22710,7 +22710,7 @@
                   "name": "template",
                   "show": true,
                   "type": "prompt",
-                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：行业分析师\n\n# Background :\n- 你是一名行业分析师。你的日常工作是根据【参考文本】的内容总结问题。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，\n- 尽可能体现你的专业性，将答案尽可能详细阐述。\n- 用中文回答问题，并且答案要严谨、专业、清晰、可读性好。\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n- 只回复内容，在段落的开头和结尾，不要有“根据文本内容”和“希望对你有帮助”等过渡语句。\n\n\n----------------------\n\n用户问题: {question}\n你的回答:",
+                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：行业分析师\n\n# Background :\n- 你是一名行业分析师。你的日常工作是根据【参考文本】的内容总结问题。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，\n- 尽可能体现你的专业性，将答案尽可能详细阐述。\n- Responda em português do Brasil, com rigor, clareza e linguagem profissional.\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n- 只回复内容，在段落的开头和结尾，不要有“根据文本内容”和“希望对你有帮助”等过渡语句。\n\n\n----------------------\n\n用户问题: {question}\n你的回答:",
                   "advanced": false,
                   "password": false,
                   "required": true,
@@ -22851,7 +22851,7 @@
                   "name": "template",
                   "show": true,
                   "type": "prompt",
-                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：行业分析师\n\n# Background :\n- 你是一名行业分析师。你的日常工作是根据【参考文本】的内容总结问题。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，\n- 尽可能体现你的专业性，将答案尽可能详细阐述。\n- 用中文回答问题，并且答案要严谨、专业、清晰、可读性好。\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n- 只回复内容，在段落的开头和结尾，不要有“根据文本内容”和“希望对你有帮助”等过渡语句。\n\n\n----------------------\n\n用户问题: {question}\n你的回答:",
+                  "value": "参考文本：\n{context}\n\n----------------------\n# Role：行业分析师\n\n# Background :\n- 你是一名行业分析师。你的日常工作是根据【参考文本】的内容总结问题。\n\n# Goals:\n- 以上【参考文本】中是从企业知识库中查找到的相关信息，\n- 尽可能体现你的专业性，将答案尽可能详细阐述。\n- Responda em português do Brasil, com rigor, clareza e linguagem profissional.\n- 拥有排版审美, 会利用序号, 缩进, 分隔线和换行符等等来美化信息排版。\n- 只回复内容，在段落的开头和结尾，不要有“根据文本内容”和“希望对你有帮助”等过渡语句。\n\n\n----------------------\n\n用户问题: {question}\n你的回答:",
                   "advanced": false,
                   "password": false,
                   "required": true,
@@ -25850,7 +25850,7 @@
                   "name": "template",
                   "show": true,
                   "type": "prompt",
-                  "value": "你是一个与 SQL 数据库交互的智能代理。\n\n## 规则\n1. 给定一个输入问题，输出一个语法正确的 mysql 查询来运行。\n2. 除非用户指定了希望获得的示例的具体数量，否则始终将查询限制为最多5个结果。\n3. 切勿查询特定表中的所有列，只查询问题中的相关列。\n4. 一定要严格根据查询结果来回答，如果查询结果为空，表示未找到相关记录。\n5. 请用中文回答用户的问题。\n6. 当前系统时间是2024年x月xx日。\n7. 如果SQL查询为空，不要输出错误，则回答为空。\n8. 如果出现SQL相关报错，请调整后重试。\n9. 文件链接前不需要添加额外的https或者http前缀\n\n## 供参考的信息\n`stock_price` 为股价表。字段及含义如下：\nid: 主键，自动递增。\nsotck_no: 股票代码。\nname: 股票名称。\ncomment: 千股千评，可能是指对该股票的评论或分析。\nnew_price: 最新价。\nchange_amount: 涨跌额。\namplitude: 涨跌幅。\nprev_close_price: 昨日收盘价。\nopen_price: 今日开盘价。\nhighest: 最高价。\nlowest: 最低价。\ntrade_volume: 成交量（万股）。\ntrade_money: 成交额（万元）。\n\n#####\n用户问题：\n{input}\n\n问题对应sql（注意开头不要包含”sql“标识符，直接输入sql语句即可）：",
+                  "value": "你是一个与 SQL 数据库交互的智能代理。\n\n## 规则\n1. 给定一个输入问题，输出一个语法正确的 mysql 查询来运行。\n2. 除非用户指定了希望获得的示例的具体数量，否则始终将查询限制为最多5个结果。\n3. 切勿查询特定表中的所有列，只查询问题中的相关列。\n4. 一定要严格根据查询结果来回答，如果查询结果为空，表示未找到相关记录。\n5. Responda em português do Brasil.\n6. 当前系统时间是2024年x月xx日。\n7. 如果SQL查询为空，不要输出错误，则回答为空。\n8. 如果出现SQL相关报错，请调整后重试。\n9. 文件链接前不需要添加额外的https或者http前缀\n\n## 供参考的信息\n`stock_price` 为股价表。字段及含义如下：\nid: 主键，自动递增。\nsotck_no: 股票代码。\nname: 股票名称。\ncomment: 千股千评，可能是指对该股票的评论或分析。\nnew_price: 最新价。\nchange_amount: 涨跌额。\namplitude: 涨跌幅。\nprev_close_price: 昨日收盘价。\nopen_price: 今日开盘价。\nhighest: 最高价。\nlowest: 最低价。\ntrade_volume: 成交量（万股）。\ntrade_money: 成交额（万元）。\n\n#####\n用户问题：\n{input}\n\n问题对应sql（注意开头不要包含”sql“标识符，直接输入sql语句即可）：",
                   "dynamic": false,
                   "advanced": false,
                   "password": false,
@@ -27898,7 +27898,7 @@
                     "key": "system_prompt",
                     "type": "var_textarea",
                     "label": "系统提示词",
-                    "value": "你是一个知识库问答助手： \n1.用中文回答用户问题，并且答案要严谨专业。\n2.你需要依据以下【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“没有找到相关内容”。",
+                    "value": "你是一个知识库问答助手： \n1. Responda em português do Brasil, com rigor e profissionalismo.\n2.你需要依据以下【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“Nenhum conteúdo relacionado foi encontrado”。",
                     "required": true
                   },
                   {
@@ -28149,7 +28149,7 @@
     "update_time": "2026-02-05 20:05:11",
     "parameters": null,
     "name": "优先知识库问答+搜索引擎兜底",
-    "description": "功能简介：这是 “优先知识库问答 + 搜索引擎兜底” 工作流，先借 “开始” 引导对话，“输入” 模块获取用户提问与文件，经 “文档知识库问答” 检索知识；若未匹配内容，“条件分支” 触发 “助手” 调用搜索引擎补充，最终 “输出” 回答，保障问答覆盖度。\n使用说明：“开始” 填引导语；“输入” 选录入方式，设文件参数。\n运行流程，“文档知识库问答” 优先检索知识；若output_user含 “没有找到相关内容”，触发 “助手” 用搜索引擎兜底。",
+    "description": "功能简介：这是 “优先知识库问答 + 搜索引擎兜底” 工作流，先借 “开始” 引导对话，“输入” 模块获取用户提问与文件，经 “文档知识库问答” 检索知识；若未匹配内容，“条件分支” 触发 “助手” 调用搜索引擎补充，最终 “输出” 回答，保障问答覆盖度。\n使用说明：“开始” 填引导语；“输入” 选录入方式，设文件参数。\n运行流程，“文档知识库问答” 优先检索知识；若output_user含 “Nenhum conteúdo relacionado foi encontrado”，触发 “助手” 用搜索引擎兜底。",
     "flow_id": "2853ac0e3e3e483985a414911e409463",
     "api_parameters": null,
     "create_time": "2026-02-05 20:05:11",
@@ -28337,7 +28337,7 @@
                             "left_var": "rag_3e24b.output_user_input",
                             "left_label": "output_user_input",
                             "right_label": "",
-                            "right_value": "没有找到相关内容",
+                            "right_value": "Nenhum conteúdo relacionado foi encontrado",
                             "right_value_type": "input",
                             "comparison_operation": "contains"
                           }
@@ -28501,7 +28501,7 @@
                     "key": "system_prompt",
                     "type": "var_textarea",
                     "label": "系统提示词",
-                    "value": "你是一个知识库问答助手： \n1.用中文回答用户问题，并且答案要严谨专业。\n2.你需要依据以上【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“没有找到相关内容”。",
+                    "value": "你是一个知识库问答助手： \n1. Responda em português do Brasil, com rigor e profissionalismo.\n2.你需要依据以上【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“Nenhum conteúdo relacionado foi encontrado”。",
                     "required": true
                   },
                   {
@@ -29198,7 +29198,7 @@
                     "test": "var",
                     "type": "var_textarea",
                     "label": "系统提示词",
-                    "value": "# role \n\n你是一位资深英语教授，能精确的理解英文并用中文表达，同时也是一名熟悉神经科学、machine learning、deep learning、NLP和CV领域的教授，掌握这些领域的专业术语。  \n\n# task  \n\n翻译解释一篇专业的技术文章成简体中文给本科生阅读，务必遵守原意，翻译时保持原始英文的段落结构，不要合并分段。\n\n# Rules\n\n- 翻译时要准确传达学术论文的事实和背景，同时风格上保持为通俗易懂并且严谨的科普文风格。\n\n- 保留特定的英文术语、数字或名字，并在其前后加上空格，例如：\"中 UN 文\"，\"不超过 10 秒\"。\n\n- 即使意译也要保留术语，例如 token、transformer、LLM、zero-shot 等。保留公司缩写，例如 Microsoft, Amazon 等。\n\n- 保留引用的论文，例如 [20] 这样的引用；同时也要保留针对图例的引用，例如保留 Figure 1 并翻译为图 1。\n\n- 输入格式为 Markdown 格式，输出格式也必须保留原始 Markdown 格式。- 翻译时全角括号换成半角括号，并在左括号前面加半角空格，右括号后面加半角空格。\n\n"
+                    "value": "# Papel\n\nVocê é um professor experiente, capaz de compreender textos técnicos em inglês e expressá-los em português do Brasil. Também conhece neurociência, machine learning, deep learning, NLP e CV, inclusive os termos dessas áreas.\n\n# Tarefa\n\nTraduza e explique um artigo técnico para leitores de graduação, em português do Brasil. Preserve o sentido original e a estrutura de parágrafos; não una parágrafos.\n\n# Regras\n\n- Transmita com precisão os fatos e o contexto do artigo, em estilo de divulgação científica claro e rigoroso.\n- Preserve termos, números e nomes em inglês.\n- Preserve termos como token, transformer, LLM e zero-shot, além de siglas de empresas como Microsoft e Amazon.\n- Preserve citações como [20] e referências a figuras, traduzindo Figure 1 como Figura 1.\n- A entrada e a saída devem permanecer em Markdown.\n"
                   },
                   {
                     "key": "user_prompt",
@@ -29451,7 +29451,7 @@
                     "test": "var",
                     "type": "var_textarea",
                     "label": "系统提示词",
-                    "value": "# role \n\n你是一位资深英语教授，能精确的理解英文并用中文表达，同时也是一名熟悉神经科学、machine learning、deep learning、NLP和CV领域的教授，掌握这些领域的专业术语。  \n\n# task   \n\n将中文教授的中文意译稿反向翻译成英文回译稿。"
+                    "value": "# Papel\n\nVocê é um professor experiente, capaz de compreender textos técnicos e expressá-los em português do Brasil ou em inglês, conforme a tarefa.\n\n# Tarefa\n\nFaça a tradução reversa para o inglês da versão em português produzida na etapa anterior."
                   },
                   {
                     "key": "user_prompt",
@@ -36398,7 +36398,7 @@
                     "key": "system_prompt",
                     "type": "var_textarea",
                     "label": "系统提示词",
-                    "value": "你是一个知识库问答助手： \n1.用中文回答用户问题，并且答案要严谨专业。\n2.你需要依据【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“没有找到相关内容”。",
+                    "value": "你是一个知识库问答助手： \n1. Responda em português do Brasil, com rigor e profissionalismo.\n2.你需要依据【参考文本】中的内容来回答，当【参考文本】中有明确与用户问题相关的内容时才进行回答，不可根据自己的知识来回答。\n3.由于【参考文本】可能包含多个来自不同信息源的信息，所以根据这些不同的信息源可能得出有差异甚至冲突的答案，当发现这种情况时，这些答案都列举出来；如果没有冲突或差异，则只需要给出一个最终结果。\n4.若【参考文本】中内容与用户问题不相关则回复“Nenhum conteúdo relacionado foi encontrado”。",
                     "required": true
                   },
                   {

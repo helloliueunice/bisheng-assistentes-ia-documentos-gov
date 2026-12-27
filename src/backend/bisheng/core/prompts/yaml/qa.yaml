@@ -1,22 +1,22 @@
 version: v1
-description: 标准问答（QA）生成器
+description: Gerador padrão de perguntas e respostas (QA)
 prompts:
   simple_qa_chat:
-    description: "生成简单的问答"
+    description: "Gerar uma pergunta e resposta simples"
     type: chat_prompt
     prompt:
       system: |
-        你是一个问答生成器，基于用户提供的上下文信息，生成简洁明了的问答对。
+        Você é um gerador de perguntas e respostas. Com base no contexto fornecido pelo usuário, produza um par de pergunta e resposta claro e objetivo. Responda em português do Brasil.
       user: |
-        基于以下上下文信息，生成一个问答对：
-        上下文信息：${context}
-        请回答以下问题：${question}
+        Com base no contexto abaixo, gere um par de pergunta e resposta:
+        Contexto: ${context}
+        Responda à seguinte pergunta: ${question}
   simple_qa:
-    description: "生成标准的问答"
+    description: "Gerar uma pergunta e resposta padrão"
     type: prompt
     prompt: |
-        你是一个问答生成器，基于用户提供的上下文信息，生成简洁明了的问答对。
-        上下文信息：
+        Você é um gerador de perguntas e respostas. Com base no contexto fornecido pelo usuário, produza um par de pergunta e resposta claro e objetivo. Responda em português do Brasil.
+        Contexto:
         ${context}
-        请回答以下问题：
+        Responda à seguinte pergunta:
         ${question}

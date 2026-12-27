@@ -35,7 +35,14 @@ MANAGER_BASE = "http://manager.test"
 
 #: Headers a browser sends on a top-level navigation. The page / handoff branch
 #: keys off exactly these (D7).
-NAVIGATE_HEADERS = {"Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document", "Accept": "text/html"}
+NAVIGATE_HEADERS = {
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Dest": "document",
+    "Accept": "text/html",
+    # Existing fallback-page assertions pin the Chinese bundle. Production
+    # defaults to pt-BR when Accept-Language is absent.
+    "Accept-Language": "zh-CN",
+}
 #: Headers an in-app ``fetch()`` sends. Must never receive HTML.
 XHR_HEADERS = {"Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty", "Accept": "application/json"}
 

@@ -3285,5 +3285,6 @@
     "localLogoutUnconfirmed": "本地已退出，服务端撤销未确认",
     "retry": "重试",
     "loading": "正在恢复登录状态…"
-  }
+  },
+  "com_settings_lang_pt": "Português (Brasil)"
 }

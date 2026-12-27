@@ -130,7 +130,7 @@ def test_delegation_line_without_skills_does_not_point_at_a_missing_section():
     prompt = agent_factory._build_linsight_system_prompt(
         False, skills_present=False, has_code_interpreter=True, has_data_analyst=True
     )
-    assert "可用技能" not in prompt
+    assert "Habilidades disponíveis" not in prompt
     assert "写有连接方式的文件路径" in prompt
 
 

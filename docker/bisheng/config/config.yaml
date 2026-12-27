@@ -128,6 +128,11 @@ celery_redis_url: "redis://redis:6379/2"
 #   password: encrypt(gAAAAABlp5vQN7g85IfoeK8nLCb9cfVqpy9ZK9kN7b0qbAXZ4NOZT_Ef7stKJBY6PjL0dngQnCvQMdsavuGu-EE2o6Zlvv6l-Frye08DBXRR4WmL7y7EfK4=)
 #   db: 10
 
+# Portuguese (Brazil) document stack:
+# - Embedding: BAAI/bge-m3 or intfloat/multilingual-e5-large
+# - OCR with Latin script: paddle_ocr or minicpm_ocr
+# Full sample: docker/bisheng/config/pt-BR-models.example.yaml
+#
 # 知识库文件解析调度策略
 knowledge_file_worker:
   # 是否开启单独的ocr解析队列，防止ocr文件解析阻塞普通的文件解析

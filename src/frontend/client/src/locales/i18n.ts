@@ -6,16 +6,20 @@ import { isNativeDesktop, readDesktopLocale, rememberDesktopLocale } from './des
 // Import your JSON translations
 import translationEn from './en/translation.json';
 import translationJa from './ja/translation.json';
+import translationPtBR from './pt-BR/translation.json';
 import translationZh_Hans from './zh-Hans/translation.json';
 // Generated from packages/locales (cross-app copy) — never edit by hand.
 import apiErrorsEn from './en/api_errors.gen.json';
 import apiErrorsJa from './ja/api_errors.gen.json';
+import apiErrorsPtBR from './pt-BR/api_errors.gen.json';
 import apiErrorsZh_Hans from './zh-Hans/api_errors.gen.json';
 import sharedEn from './en/shared.gen.json';
 import sharedJa from './ja/shared.gen.json';
+import sharedPtBR from './pt-BR/shared.gen.json';
 import sharedZh_Hans from './zh-Hans/shared.gen.json';
 import toolEn from './en/tool.gen.json';
 import toolJa from './ja/tool.gen.json';
+import toolPtBR from './pt-BR/tool.gen.json';
 import toolZh_Hans from './zh-Hans/tool.gen.json';
 
 export const defaultNS = 'translation';
@@ -26,6 +30,7 @@ export const resources = {
   'en': { translation: { ...translationEn, api_errors: apiErrorsEn }, shared: sharedEn, tool: toolEn },
   'zh-Hans': { translation: { ...translationZh_Hans, api_errors: apiErrorsZh_Hans }, shared: sharedZh_Hans, tool: toolZh_Hans },
   'ja': { translation: { ...translationJa, api_errors: apiErrorsJa }, shared: sharedJa, tool: toolJa },
+  'pt-BR': { translation: { ...translationPtBR, api_errors: apiErrorsPtBR }, shared: sharedPtBR, tool: toolPtBR },
 } as const;
 
 const config = window.BRAND_CONFIG || {};
@@ -52,13 +57,16 @@ i18n
     // The host's temporary choice must never become the standalone website's preference.
     ...(isNativeDesktop() ? { detection: { caches: [] } } : {}),
     fallbackLng: {
-      'zh-TW': ['zh-Hant', 'en'],
-      'zh-HK': ['zh-Hant', 'en'],
-      'zh': ['zh-Hans', 'en'],
+      'zh-TW': ['zh-Hant', 'pt-BR'],
+      'zh-HK': ['zh-Hant', 'pt-BR'],
+      'zh': ['zh-Hans', 'pt-BR'],
+      'pt': ['pt-BR'],
+      'pt-BR': ['pt-BR'],
+      'pt-PT': ['pt-BR'],
       // When ja is disabled at runtime, browser-detected ja* falls through
-      // to English instead of loading the bundled Japanese resources.
-      ...(jaDisabled ? { ja: ['en'], 'ja-JP': ['en'] } : {}),
-      default: ['en'],
+      // to Portuguese (Brazil) instead of loading the bundled Japanese resources.
+      ...(jaDisabled ? { ja: ['pt-BR'], 'ja-JP': ['pt-BR'] } : {}),
+      default: ['pt-BR'],
     },
     fallbackNS: 'translation',
     ns: ['translation', 'shared', 'tool'],

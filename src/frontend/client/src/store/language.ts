@@ -13,20 +13,19 @@ const defaultLang = (): string => {
   // APP_CONFIG.disableJa (config.js) — drop ja from the supported set so any
   // saved/browser ja* value normalizes to null and falls back to en.
   const jaDisabled = !!(window.APP_CONFIG && window.APP_CONFIG.disableJa);
-  const baseSupported = ['en','ar','de','es','et','fr','it','pl','pt-BR','pt-PT','ru','ja','ka','sv','ko','vi','tr','nl','id','he','fi','zh-Hans','zh-Hant'];
+  const baseSupported = ['en','pt-BR','ja','zh-Hans'];
   const supported = new Set(jaDisabled ? baseSupported.filter(l => l !== 'ja') : baseSupported);
-  const regionMap: Record<string, string> = { 'pt-br': 'pt-BR', 'pt-pt': 'pt-PT' };
 
   const normalize = (lang?: string | null): string | null => {
     if (!lang) return null;
     const lower = lang.toLowerCase();
     if (lower.startsWith('zh')) {
-      return (lower.includes('tw') || lower.includes('hk') || lower.includes('hant')) ? 'zh-Hant' : 'zh-Hans';
+      return 'zh-Hans';
     }
-    const mapped = regionMap[lower];
-    if (mapped && supported.has(mapped)) return mapped;
-    const primary = lower.split('-')[0];
-    return supported.has(primary) ? primary : null;
+    if (lower.startsWith('pt')) return 'pt-BR';
+    if (lower.startsWith('ja')) return supported.has('ja') ? 'ja' : null;
+    if (lower.startsWith('en')) return 'en';
+    return supported.has(lang) ? lang : null;
   };
 
   // 清理 i18next 语言 Cookie，避免冲突
@@ -61,8 +60,8 @@ const defaultLang = (): string => {
   if (storageNorm) return storageNorm;
 
   // 浏览器语言
-  const browserNorm = normalize(navigator.language || (navigator.languages && navigator.languages[0]) || 'en');
-  return browserNorm || 'en';
+  const browserNorm = normalize(navigator.language || (navigator.languages && navigator.languages[0]) || 'pt-BR');
+  return browserNorm || 'pt-BR';
 };
 
 const lang = atomWithLocalStorage('lang', defaultLang());

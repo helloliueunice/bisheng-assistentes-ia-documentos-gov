@@ -27,6 +27,7 @@ from app_proxy.pages import (
     DEFAULT_LOCALE,
     LOCALE_EN,
     LOCALE_JA,
+    LOCALE_PT,
     LOCALE_ZH,
     negotiate_locale,
     render_page,
@@ -45,22 +46,22 @@ def _paragraphs(page: str) -> list[str]:
 
 class TestLocaleParity:
     def test_every_locale_declares_every_page(self):
-        assert sorted(_COPY) == sorted([LOCALE_ZH, LOCALE_EN, LOCALE_JA])
+        assert sorted(_COPY) == sorted([LOCALE_ZH, LOCALE_EN, LOCALE_JA, LOCALE_PT])
         for locale, bundle in _COPY.items():
             assert sorted(bundle) == ALL_KINDS, f"{locale} is missing a page"
 
-    @pytest.mark.parametrize("locale", [LOCALE_ZH, LOCALE_EN, LOCALE_JA])
+    @pytest.mark.parametrize("locale", [LOCALE_ZH, LOCALE_EN, LOCALE_JA, LOCALE_PT])
     @pytest.mark.parametrize("kind", ALL_KINDS)
     def test_every_page_renders_in_every_locale(self, locale, kind):
         """Placeholders included: a stray ``{app}`` in one bundle only shows up
         in the language nobody on the team reads."""
-        header = {LOCALE_ZH: "zh-CN", LOCALE_EN: "en-US", LOCALE_JA: "ja-JP"}[locale]
+        header = {LOCALE_ZH: "zh-CN", LOCALE_EN: "en-US", LOCALE_JA: "ja-JP", LOCALE_PT: "pt-BR"}[locale]
         body = render_page(kind, app_name="问卷小助手", owner_name="李四", accept_language=header)
 
         assert _COPY[locale][kind].title in body
         assert "{app}" not in body and "{owner}" not in body
 
-    @pytest.mark.parametrize("locale", [LOCALE_ZH, LOCALE_EN, LOCALE_JA])
+    @pytest.mark.parametrize("locale", [LOCALE_ZH, LOCALE_EN, LOCALE_JA, LOCALE_PT])
     @pytest.mark.parametrize("kind", ALL_KINDS)
     def test_unknown_names_degrade_without_a_gap(self, locale, kind):
         """No app name and no owner is the ordinary not-found / deleted-account
@@ -70,7 +71,7 @@ class TestLocaleParity:
         to survive both. A double space is the tell that the line was written
         assuming a name would always be there.
         """
-        header = {LOCALE_ZH: "zh", LOCALE_EN: "en", LOCALE_JA: "ja"}[locale]
+        header = {LOCALE_ZH: "zh", LOCALE_EN: "en", LOCALE_JA: "ja", LOCALE_PT: "pt"}[locale]
         page = render_page(kind, accept_language=header)
 
         assert "{app}" not in page and "{owner}" not in page
@@ -80,13 +81,14 @@ class TestLocaleParity:
 
 
 class TestNoTenantVocabulary:
-    @pytest.mark.parametrize("locale", [LOCALE_ZH, LOCALE_EN, LOCALE_JA])
+    @pytest.mark.parametrize("locale", [LOCALE_ZH, LOCALE_EN, LOCALE_JA, LOCALE_PT])
     @pytest.mark.parametrize("kind", ALL_KINDS)
     def test_no_page_names_a_tenant_administrator(self, locale, kind):
         for line in (_COPY[locale][kind].title, *_COPY[locale][kind].lines):
             assert "租户" not in line
             assert "tenant" not in line.lower()
             assert "テナント" not in line
+            assert "inquilino" not in line.lower()
 
 
 class TestNegotiation:
@@ -97,6 +99,9 @@ class TestNegotiation:
             ("zh-Hant-TW", LOCALE_ZH),
             ("en-US,en;q=0.9", LOCALE_EN),
             ("ja", LOCALE_JA),
+            ("pt", LOCALE_PT),
+            ("pt-BR", LOCALE_PT),
+            ("pt-PT", LOCALE_PT),
             ("EN-GB", LOCALE_EN),
             # Highest q wins regardless of the order it was written in.
             ("en;q=0.4,ja;q=0.9", LOCALE_JA),
@@ -118,6 +123,8 @@ class TestNegotiation:
         assert 'lang="en"' in render_page("forbidden", accept_language="en")
         assert 'lang="ja"' in render_page("forbidden", accept_language="ja")
         assert 'lang="zh-CN"' in render_page("forbidden", accept_language="zh-CN")
+        assert 'lang="pt-BR"' in render_page("forbidden", accept_language="pt-BR")
+        assert 'lang="pt-BR"' in render_page("forbidden", accept_language=None)
 
 
 class TestEndToEnd:
@@ -137,9 +144,12 @@ class TestEndToEnd:
         assert "停止中" in body
         assert "プラットフォーム管理者" in body
 
-    def test_no_accept_language_stays_chinese(self, logged_in, fake_backend):
+    def test_no_accept_language_defaults_to_brazilian_portuguese(self, logged_in, fake_backend):
         fake_backend.response = deny_response("forbidden")
-        assert "无访问权限" in logged_in.get("/apps/foo", headers=NAVIGATE_HEADERS).text
+        headers = {k: v for k, v in NAVIGATE_HEADERS.items() if k != "Accept-Language"}
+        body = logged_in.get("/apps/foo", headers=headers).text
+        assert "Sem permissão de acesso" in body
+        assert "无访问权限" not in body
 
     def test_json_status_message_is_localised_too(self, logged_in, fake_backend):
         """An in-app ``fetch()`` surfaces this string to the same person."""

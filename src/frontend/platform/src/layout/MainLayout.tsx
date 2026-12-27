@@ -463,18 +463,26 @@ const useLanguage = (user: User) => {
     // APP_CONFIG.disableJa (config.js) hides Japanese from the switcher.
     const jaDisabled = !!(window as any).APP_CONFIG?.disableJa;
     const options: Record<string, string> = {
-        "zh-Hans": t("menu.languageChinese"),
+        "pt-BR": t("menu.languagePortuguese"),
         "en-US": "English",
+        "zh-Hans": t("menu.languageChinese"),
         ...(!jaDisabled && { ja: t("menu.languageJapanese") }),
     };
     // Source of truth for the displayed label is whatever i18next resolved
     // during init (which already honors disableJa).
-    const initialLanguage = options[i18next.language] ? i18next.language : "zh-Hans";
+    const initialLanguage = options[i18next.language] ? i18next.language : "pt-BR";
     const [language, setLanguage] = useState(initialLanguage);
     useEffect(() => {
         const lang = user.user_id ? localStorage.getItem("i18nextLng") : null;
         if (lang) {
-            const normalized = lang === "zh" ? "zh-Hans" : lang;
+            const lower = lang.toLowerCase();
+            const normalized = lower.startsWith("zh")
+                ? "zh-Hans"
+                : lower.startsWith("pt")
+                    ? "pt-BR"
+                    : lower.startsWith("en")
+                        ? "en-US"
+                        : lang;
             setLanguage(options[normalized] ? normalized : initialLanguage);
         }
     }, [user]);

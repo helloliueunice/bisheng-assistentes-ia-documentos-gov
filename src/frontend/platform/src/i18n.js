@@ -21,8 +21,11 @@ const normalizeLanguage = (tag) => {
     // Traditional variants have no bundle of their own here; zh-Hans is the
     // long-standing behaviour for every zh tag.
     if (value.startsWith('zh')) return 'zh-Hans';
-    if (value.startsWith('ja')) return JA_DISABLED ? 'en-US' : 'ja';
-    return 'en-US';
+    if (value.startsWith('ja')) return JA_DISABLED ? 'pt-BR' : 'ja';
+    if (value.startsWith('pt')) return 'pt-BR';
+    if (value.startsWith('en')) return 'en-US';
+    // Portuguese (Brazil) is the default interface language of this fork.
+    return 'pt-BR';
 };
 
 // Obtain user language preferences, supporting full language codes (e.g., zh-Hans, en-US)
@@ -36,7 +39,7 @@ const getBrowserLanguage = () => {
         }
     }
 
-    const browserLang = navigator.language || navigator.userLanguage || 'en-US';
+    const browserLang = navigator.language || navigator.userLanguage || 'pt-BR';
     return normalizeLanguage(browserLang);
 };
 
@@ -57,7 +60,7 @@ i18n.use(Backend)
         ns: ['bs', 'flow', 'permission', 'orgSync', 'model', 'api_errors', 'shared'],
         defaultNS: 'bs',
         lng: userLanguage,
-        fallbackLng: 'en-US',
+        fallbackLng: 'pt-BR',
         load: 'currentOnly',
         backend: {
             loadPath: __APP_ENV__.BASE_URL + '/locales/{{lng}}/{{ns}}.json?v=' + json.version,

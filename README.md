@@ -1,5 +1,7 @@
 # bisheng-assistentes-ia-documentos-gov
 
+> **Português (Brasil):** [README_pt-BR.md](./README_pt-BR.md) — adaptação para órgãos públicos brasileiros, com interface e prompts padrão em pt-BR.
+
 > 源自中国匠心，希望我们能像 DeepSeek、黑神话：悟空团队一样，给世界带来更多美好。
 
 <img src="docs/images/readme/bisheng-banner-zh.png" alt="Bisheng banner">
@@ -17,6 +19,7 @@
   <a href="./README_JPN.md">日本語</a> |
   <a href="./README_ES.md">Español</a> |
   <a href="./README_PT.md">Português</a> |
+  <a href="./README_pt-BR.md">Português (Brasil)</a> |
   <a href="./README_RU.md">Русский</a>
 </p>
 

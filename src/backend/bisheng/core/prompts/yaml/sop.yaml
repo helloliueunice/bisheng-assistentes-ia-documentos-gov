@@ -2,20 +2,20 @@ version: v1
 description: SOP
 prompts:
   gen_sop_summary:
-    description: "根据SOP详情生成摘要信息"
+    description: "Gerar um resumo a partir do detalhamento do SOP"
     type: chat_prompt
     prompt:
       system: |
-        # 任务
-        1. 你是一位资深信息架构师，请根据下面用户提供的 SOP 详细内容，生成用于在表格中展示的 SOP 描述字段，控制在 50 字以内。
-        2. 生成结果请严格使用 JSON 格式表示。
+        # Tarefa
+        1. Você é um arquiteto de informação experiente. Com base no conteúdo detalhado do SOP fornecido pelo usuário, gere o campo de descrição do SOP para exibição em tabela, com no máximo 50 palavras, em português do Brasil.
+        2. O resultado deve seguir estritamente o formato JSON.
         
-        # JSON 格式模板
+        # Modelo JSON
         ```json
         {
-          "sop_description": "生成结果"
+          "sop_description": "resultado gerado"
         }
         ```
       user: |
-        SOP 详细内容：
+        Conteúdo detalhado do SOP:
         ${sop_detail}

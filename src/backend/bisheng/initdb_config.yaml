@@ -1,4 +1,8 @@
 knowledges: # 知识库相关配置
+  # Portuguese documents: prefer an OCR provider with Latin-script support
+  # (paddle_ocr or minicpm_ocr). Embedding models suited to pt-BR include
+  # BAAI/bge-m3 and intfloat/multilingual-e5-large. See
+  # docker/bisheng/config/pt-BR-models.example.yaml.
   loader_provider: "etl4lm" # 文档解析模型提供商，支持etl4lm、mineru、mineru_v4、paddle_ocr、minicpm_ocr，默认为etl4lm
   etl4lm:
     # 文档解析模型服务配置，包括OCR、版式分析、表格识别、公式识别等

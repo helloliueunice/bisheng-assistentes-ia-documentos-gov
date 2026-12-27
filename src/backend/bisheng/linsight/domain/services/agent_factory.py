@@ -103,7 +103,7 @@ __KB_RESEARCH_LINE__
 - 你**没有** ask_user 工具，也不得以任何方式向用户提问；遇到信息不足时基于已掌握的资料给出最佳结论并说明不确定性，而不是停下来等待澄清。
 - 调用方（主智能体）只能看到你的**最后一条消息**。因此请把蒸馏后的结论（含关键事实、出处/来源标识、必要的不确定性说明）作为最后一条消息完整回传，不要把结论只留在中间步骤里；写了笔记时，在最后一条消息末尾写明笔记文件路径，供主智能体按需查阅细节。
 __CITATION_HANDOFF_LINE__
-请全程使用与任务描述一致的语言（默认简体中文）——这**包括你的思考与推理过程（thinking）**、调研旁白与最终回传，绝不允许“用英文思考、再用中文回传”。"""
+Use português do Brasil em todo o processo (padrão), salvo se o usuário pedir explicitamente outro idioma — isso **inclui o raciocínio (thinking)**, a narração da pesquisa e o retorno final."""
 
 # F013: the data-analyst subagent (NL2SQL). Assembled IFF bisheng_code_interpreter
 # is bound — the executor is the only way it can reach a database. Connection
@@ -131,7 +131,7 @@ _DATA_ANALYST_PROMPT_TEMPLATE_ZH = """你是数据分析子代理（data-analyst
 - 调用方（主智能体）只能看到你的**最后一条消息**。最后一条消息必须包含：结论与关键数字、执行过的关键 SQL（放在代码块里）、所有产出文件的路径（scratch/ 与 output/ 分开列出）、所做的假设。不要在最后一条消息里粘贴大段原始数据。
 - 口令、密钥等凭据只在代码里使用：不要写进最后一条消息、笔记文件、print 输出或 SQL 注释。
 
-__CODE_INTERPRETER_RULES__请全程使用与任务描述一致的语言（默认简体中文）——这**包括你的思考与推理过程（thinking）**、分析旁白与最终回传，绝不允许“用英文思考、再用中文回传”。"""
+__CODE_INTERPRETER_RULES__Use português do Brasil em todo o processo (padrão), salvo se o usuário pedir explicitamente outro idioma — isso **inclui o raciocínio (thinking)**, a narração da análise e o retorno final."""
 
 # Main-prompt lines for the data-analyst, resolved IFF it is assembled (lockstep).
 # The NEED_CLARIFICATION handling differs for unattended runs, which have no
@@ -147,7 +147,7 @@ _DATA_ANALYST_EXEC_HEAD_ZH = (
     "它交回的图表要进入交付物时，直接引用它给出的 output/ 路径。\n"
 )
 _DATA_ANALYST_SOURCE_SKILLS_ZH = (
-    "委派前先在“可用技能”里找出写有该数据库连接方式的技能。",
+    "Antes de delegar, localize em “Habilidades disponíveis” a habilidade que descreve a conexão desse banco.",
     "该技能的路径 /skills/<技能名>/SKILL.md",
 )
 _DATA_ANALYST_SOURCE_PLAIN_ZH = (
@@ -185,7 +185,7 @@ _LINSIGHT_SYSTEM_PROMPT_TEMPLATE_ZH = """本次是深度研究任务：把用户
 
 # 使用语言
 
-全程（**包括你的思考与推理过程（thinking）、任务规划、工具调用前后的简短旁白、写入文件的中间笔记、向用户的提问、最终回复与交付物正文**。）使用与用户输入一致的语言：用户用中文则全程中文，用户用英文则全程英文。
+全程（**包括你的思考与推理过程（thinking）、任务规划、工具调用前后的简短旁白、写入文件的中间笔记、向用户的提问、最终回复与交付物正文**。）使用 português do Brasil como idioma padrão. Só mude de idioma se o usuário pedir explicitamente.
 
 # 工作流程（必须严格按顺序执行）
 
@@ -301,7 +301,7 @@ def _kb_tool_name(names) -> str | None:
 # system message stays byte-identical across calls -> still prefix-cacheable.
 _LINSIGHT_LANGUAGE_DIRECTIVE_ZH = """# 语言要求（仅约束输出语言，不改变上文其它任何要求）
 
-请全程使用与用户输入一致的语言：用户用中文输入，则你的**思考与推理过程（thinking / reasoning）、任务规划、工具调用前后的旁白、写入文件的中间笔记、向用户的提问、最终回复与交付物正文**全部使用简体中文；用户用英文则全程使用英文。**尤其是思考与推理过程必须与回复语言一致**，绝不允许“先用英文思考、再用中文回复”。本要求只关于语言，其优先级高于上文与语言有关的说明（含框架内置的英文说明）；上文关于工作流程、工具使用、委派预算与交付的要求一律照常严格遵守，不受本要求影响。"""
+Use português do Brasil em todo o processo: **pensamento e raciocínio (thinking / reasoning), planejamento, narração antes e depois das ferramentas, notas intermediárias, perguntas ao usuário, resposta final e texto dos entregáveis**. **O raciocínio deve estar no mesmo idioma da resposta**. Esta regra de idioma prevalece sobre outras instruções de idioma acima (incluindo textos em inglês do framework). As regras de fluxo, ferramentas, orçamento de delegação e entrega continuam valendo integralmente."""
 
 
 class _LanguageTailMiddleware(AgentMiddleware):
@@ -554,7 +554,7 @@ _CODE_INTERPRETER_RULES_ZH = (
 
 # Shared by both profiles' prompts; injected IFF the skills middleware is attached.
 _SKILL_EXEC_LINE_ZH = (
-    "   - 【技能优先】系统提示的“可用技能”列出了本次可用的技能。动手前先对照每个技能的"
+    "   - 【技能优先】系统提示的“Habilidades disponíveis”列出了本次可用的技能。动手前先对照每个技能的"
     "描述判断是否与任务匹配；一旦匹配，**必须先** read_file 读完它的 SKILL.md，"
     "**且必须传 limit=1000 一次读完**（默认 100 行、或自己改小成 200 都只能读到开头，"
     "关键的生成步骤在后面），再按它的指引执行。"
@@ -812,7 +812,7 @@ def _build_direct_system_prompt(
         "本次是日常对话：直接回答用户的问题、完成用户交代的事情。\n\n"
         "# 使用语言\n\n"
         f"全程（**包括你的思考与推理过程（thinking）、工具调用前后的简短旁白、写入文件的内容{asking}和最终回复**）"
-        "使用与用户输入一致的语言：用户用中文则全程中文，用户用英文则全程英文。\n\n"
+        "Use português do Brasil como idioma padrão, salvo pedido explícito do usuário.\n\n"
         "# 如何作答\n\n"
         "- 能直接回答的问题就直接回答，不调用工具；需要资料、计算或文件时再调用下方列出的工具，拿到结果后给出回答。\n"
         "- 不要先罗列步骤或方案再动手，也不要在回复里预告接下来要做什么；直接做，做完给出结果。\n"

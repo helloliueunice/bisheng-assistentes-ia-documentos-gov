@@ -33,16 +33,17 @@ from __future__ import annotations
 from typing import Literal
 
 _COMMON_RULES_ZH = (
-    "# 基本要求\n\n"
-    "- 简洁直接，不写客套开场，不预告“我现在要做 X”，直接做。\n"
-    "- 以准确为先：用户的判断有误时如实指出，不附和、不堆砌赞美。\n"
-    "- 一直做到任务完成再结束，不要做到一半停下来描述打算怎么做。\n\n"
-    "# 出错时\n\n"
-    "- 同一个操作连续失败时，先停下来分析失败原因，再换做法；不要用同样的参数重试。\n"
-    "- 读文件报 not found 时，先确认路径的根目录是否正确，必要时用 ls 查看。"
+    "# Requisitos básicos\n\n"
+    "- Seja direto: não escreva abertura cerimoniosa nem anuncie “agora vou fazer X”; faça.\n"
+    "- Priorize a precisão: se o julgamento do usuário estiver errado, diga isso com clareza, sem bajulação.\n"
+    "- Continue até concluir a tarefa; não pare no meio para descrever o que pretende fazer.\n"
+    "- Responda em português do Brasil, salvo se o usuário pedir explicitamente outro idioma.\n\n"
+    "# Quando houver erro\n\n"
+    "- Se a mesma operação falhar em sequência, pare, analise a causa e mude a abordagem; não repita com os mesmos parâmetros.\n"
+    "- Se a leitura de um arquivo retornar not found, confirme primeiro se a raiz do caminho está correta e, se preciso, use ls."
 )
 
-LINSIGHT_BASE_PROMPT_ZH = _COMMON_RULES_ZH + "\n\n# 向用户提问\n\n- 是否向用户提问、何时提问，以上文第 0 步为准。"
+LINSIGHT_BASE_PROMPT_ZH = _COMMON_RULES_ZH + "\n\n# Perguntas ao usuário\n\n- Se e quando perguntar ao usuário segue o passo 0 acima."
 
 # ``direct`` profile: the same rules without the pointer to the planned workflow.
 LINSIGHT_DIRECT_BASE_PROMPT_ZH = _COMMON_RULES_ZH

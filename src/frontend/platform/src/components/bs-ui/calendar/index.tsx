@@ -1,7 +1,7 @@
 import { Button, buttonVariants } from '@bisheng/ui';
 
 import { cn } from "@/utils";
-import { enUS, zhCN } from 'date-fns/locale';
+import { enUS, ptBR, zhCN } from 'date-fns/locale';
 import i18next from "i18next";
 import {
     ChevronDownIcon,
@@ -32,7 +32,7 @@ function Calendar({
 
     return (
         <DayPicker
-            locale={i18next.language === 'zh-Hans' ? zhCN : enUS}
+            locale={i18next.language === 'zh-Hans' ? zhCN : i18next.language?.toLowerCase().startsWith('pt') ? ptBR : enUS}
             showOutsideDays={showOutsideDays}
             className={cn(
                 "bg-background group/calendar p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",

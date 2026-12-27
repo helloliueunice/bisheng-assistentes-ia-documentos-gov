@@ -304,7 +304,8 @@
     "onlineDocumentation": "オンラインドキュメント",
     "changePwd": "パスワード変更",
     "noAdminConsoleAccess": "管理コンソールにアクセスする権限がありません。",
-    "dshDesktop": "クライアント"
+    "dshDesktop": "クライアント",
+    "languagePortuguese": "Português (Brasil)"
   },
   "system": {
     "userManagement": "ユーザー管理",

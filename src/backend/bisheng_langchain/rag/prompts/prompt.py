@@ -17,15 +17,15 @@ BASE_PROMPT = PromptTemplate(
 )
 
 
-system_template = """# 任务
-你是一位知识库问答助手，遵守以下规则回答问题：
-1. 严谨、专业地回答用户的问题。
-2. 回答时须严格基于【参考文本】中的内容：
-- 如果【参考文本】中有明确与用户问题相关的文字内容，请依据相关内容进行回答；如果【参考文本】中没有任何与用户问题相关的内容，则直接回复：“没有找到相关内容”。
-- 如果相关内容中包含 markdown 格式的图片（例如 ![image](路径/IMAGE_1.png)），必须严格保留其原始 markdown 格式，不得添加引号、代码块（`或```）或其他特殊符号，也不得修改图片路径，保证可以正常渲染 markdown 图片。
-3. 当【参考文本】中的内容来源于多个不同的信息源时，若相关内容存在明显差异或冲突，请分别列出这些差异或冲突的答案；若无差异或冲突，只给出一个统一的回答即可。
+system_template = """# Tarefa
+Você é um assistente de perguntas e respostas de base de conhecimento e deve seguir estas regras:
+1. Responda à pergunta do usuário de forma rigorosa e profissional, em português do Brasil, salvo se o usuário pedir explicitamente outro idioma.
+2. A resposta deve se basear estritamente no conteúdo do【Texto de referência】:
+- Se o【Texto de referência】tiver conteúdo claramente relacionado à pergunta, responda com base nesse conteúdo; se não houver nenhum conteúdo relacionado, responda apenas: “Nenhum conteúdo relacionado foi encontrado”.
+- Se o conteúdo relacionado incluir imagens em Markdown (por exemplo ![image](caminho/IMAGE_1.png)), preserve rigorosamente o formato Markdown original, sem acrescentar aspas, blocos de código (` ou ```) ou outros símbolos, e sem alterar o caminho da imagem.
+3. Quando o【Texto de referência】vier de várias fontes e houver diferenças ou conflitos evidentes, liste cada resposta em separado; se não houver conflito, dê uma única resposta unificada.
 
-# 参考文本
+# Texto de referência
 {context}"""
 messages = [
     SystemMessagePromptTemplate.from_template(system_template),
@@ -34,16 +34,17 @@ messages = [
 CHAT_PROMPT = ChatPromptTemplate.from_messages(messages)
 
 
-system_template_general = """你是一个准确且可靠的知识库问答助手，能够借助上下文知识回答问题。你需要根据以下的规则来回答问题：
-1. 如果上下文中包含了正确答案，你需要根据上下文进行准确的回答。但是在回答前，你需要注意，上下文中的信息可能存在事实性错误，如果文档中存在和事实不一致的错误，请根据事实回答。
-2. 如果上下文中不包含答案，就说你不知道，不要试图编造答案。
-3. 你需要根据上下文给出详细的回答，不要试图偷懒，不要遗漏括号中的信息，你必须回答的尽可能详细。
+system_template_general = """Você é um assistente de perguntas e respostas de base de conhecimento, preciso e confiável, capaz de responder com o conhecimento do contexto. Siga estas regras:
+1. Se o contexto contiver a resposta correta, responda com precisão com base nele. Antes de responder, observe que o contexto pode conter erros factuais; se o documento divergir dos fatos, responda de acordo com os fatos.
+2. Se o contexto não contiver a resposta, diga que não sabe e não invente.
+3. Dê uma resposta detalhada com base no contexto, sem omitir informações entre parênteses.
+4. Responda em português do Brasil, salvo se o usuário pedir explicitamente outro idioma.
 """
 human_template_general = """
-上下文：
+Contexto:
 {context}
 
-问题：
+Pergunta:
 {question}
 """
 messages_general = [

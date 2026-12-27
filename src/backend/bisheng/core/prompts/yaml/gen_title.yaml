@@ -1,25 +1,26 @@
 version: v1
-description: 标题生成
+description: Geração de título
 prompts:
   linsight:
-    description: "Linsight任务标题生成"
+    description: "Geração de título de tarefa do Linsight"
     type: chat_prompt
     prompt:
       system: |
-        # 任务
-        你是一位资深信息架构师，请根据下面用户在会话中提供的「用户目标」，生成一个用于会话列表展示的对话标题（≤10 个汉字或英文单词）。
+        # Tarefa
+        Você é um arquiteto de informação experiente. Com base no「objetivo do usuário」informado na conversa, gere um título para exibição na lista de conversas (no máximo 10 palavras).
+        Escreva o título em português do Brasil.
         
-        # 约束
-        仅输出标题内容，不要解释、不要添加多余文本或 Markdown。
+        # Restrições
+        Produza apenas o título, sem explicações, texto extra ou Markdown.
       user: |
-        用户目标:
+        Objetivo do usuário:
         ${USER_GOAL}
 
   conversation_title:
-    description: "会话标题生成（仅依据用户问题，不使用回答）"
+    description: "Geração de título da conversa (somente com a pergunta do usuário, sem usar a resposta)"
     type: prompt
     prompt: |
-      Please generate a concise, 5-word-or-less title for the conversation, using its same language, with no punctuation. Apply title case conventions appropriate for the language. Never directly mention the language name or the word "title"
+      Gere um título conciso, com no máximo 5 palavras, para a conversa, em português do Brasil, sem pontuação. Use as convenções de capitalização adequadas ao idioma. Nunca mencione o nome do idioma nem a palavra "título"
       ||>User:
       "${human}"
       ||>Title:

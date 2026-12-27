@@ -73,11 +73,12 @@ RETRY_MAX_SECONDS = 10
 LOCALE_ZH = "zh-Hans"
 LOCALE_EN = "en"
 LOCALE_JA = "ja"
-DEFAULT_LOCALE = LOCALE_ZH
+LOCALE_PT = "pt-BR"
+DEFAULT_LOCALE = LOCALE_PT
 
 #: ``<html lang>`` per bundle — not the bundle name: "zh-Hans" is a valid BCP 47
 #: tag but "zh-CN" is what the rest of the platform emits.
-_HTML_LANG = {LOCALE_ZH: "zh-CN", LOCALE_EN: "en", LOCALE_JA: "ja"}
+_HTML_LANG = {LOCALE_ZH: "zh-CN", LOCALE_EN: "en", LOCALE_JA: "ja", LOCALE_PT: "pt-BR"}
 
 #: Real statuses for non-navigation callers.
 JSON_STATUS = {
@@ -188,6 +189,14 @@ _CHROME: dict[str, _Chrome] = {
         app_fallback="このアプリ",
         owner_named="アプリ担当者（{name}）",
         owner_fallback="アプリ担当者",
+    ),
+    LOCALE_PT: _Chrome(
+        square="Voltar à praça",
+        request_id="ID da solicitação: {id}",
+        app_named="{name}",
+        app_fallback="este aplicativo",
+        owner_named="o responsável pelo aplicativo ({name})",
+        owner_fallback="o responsável pelo aplicativo",
     ),
 }
 
@@ -329,11 +338,63 @@ _COPY: dict[str, dict[str, _Copy]] = {
             lines=("{app}を復旧しています。このページは自動的に再試行し、復旧次第アプリを開きます。",),
         ),
     },
+    LOCALE_PT: {
+        DECISION_FORBIDDEN: _Copy(
+            title="Sem permissão de acesso",
+            lines=(
+                "Você não tem permissão para acessar {app}.",
+                "Para obter acesso, fale com {owner} ou com um administrador da plataforma.",
+            ),
+        ),
+        DECISION_STOPPED: _Copy(
+            title="Aplicativo desativado",
+            lines=(
+                "No momento, {app} está desativado. O acesso volta quando ele for reativado.",
+                "Para reativá-lo, fale com {owner} ou com um administrador da plataforma.",
+            ),
+        ),
+        DECISION_NOT_FOUND: _Copy(
+            title="Aplicativo inexistente ou ainda não publicado",
+            lines=(
+                "O aplicativo deste link não existe ou ainda não foi publicado.",
+                "Confira o link ou volte à praça para ver os aplicativos disponíveis.",
+            ),
+        ),
+        DECISION_NOT_ENABLED: _Copy(
+            title="A fábrica de aplicativos não está habilitada neste ambiente",
+            lines=(
+                "A camada de execução da fábrica de aplicativos não está implantada neste ambiente, "
+                "por isso os aplicativos hospedados não podem ser abertos.",
+                "Para habilitá-la, fale com um administrador da plataforma.",
+            ),
+        ),
+        DECISION_UNAVAILABLE: _Copy(
+            title="Acesso temporariamente indisponível",
+            lines=(
+                "A plataforma não conseguiu confirmar sua permissão agora. Tente novamente em instantes.",
+                "Se o problema continuar, fale com um administrador da plataforma.",
+            ),
+        ),
+        PAGE_DEPLOYING: _Copy(
+            title="Aplicativo em publicação",
+            lines=(
+                "Uma nova versão de {app} está sendo publicada. "
+                "Esta página tenta de novo sozinha e abre o aplicativo quando ele estiver pronto.",
+            ),
+        ),
+        PAGE_RECOVERING: _Copy(
+            title="Aplicativo em recuperação",
+            lines=(
+                "Aguarde: {app} está se recuperando. "
+                "Esta página tenta de novo sozinha e abre o aplicativo quando ele voltar.",
+            ),
+        ),
+    },
 }
 
 #: Language subtag → bundle. Any Chinese (including zh-Hant / zh-TW) maps to the
 #: single Chinese bundle the platform ships; "*" and everything else fall back.
-_LANGUAGE_BUNDLE = {"zh": LOCALE_ZH, "en": LOCALE_EN, "ja": LOCALE_JA}
+_LANGUAGE_BUNDLE = {"zh": LOCALE_ZH, "en": LOCALE_EN, "ja": LOCALE_JA, "pt": LOCALE_PT}
 
 
 def negotiate_locale(accept_language: str | None) -> str:
@@ -429,6 +490,10 @@ def render_page(
             LOCALE_JA: _Copy(
                 title="環境設定が不完全です",
                 lines=("環境設定が不完全です。プラットフォーム管理者にお問い合わせください。",),
+            ),
+            LOCALE_PT: _Copy(
+                title="Configuração do ambiente incompleta",
+                lines=("Este ambiente não está totalmente configurado. Fale com um administrador da plataforma.",),
             ),
         }[locale]
     body = "\n".join(f"    <p>{_fill(line, chrome, app_name, owner_name)}</p>" for line in copy.lines)

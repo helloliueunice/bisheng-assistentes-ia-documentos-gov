@@ -19,7 +19,7 @@ const WORKSPACE = path.resolve(PKG_ROOT, '..', '..');
 const SRC_DIR = path.join(PKG_ROOT, 'src');
 
 // Platform ships language dirs named after full locale tags; client uses short ones.
-const PLATFORM_LANG = { 'zh-Hans': 'zh-Hans', en: 'en-US', ja: 'ja' };
+const PLATFORM_LANG = { 'zh-Hans': 'zh-Hans', en: 'en-US', ja: 'ja', 'pt-BR': 'pt-BR' };
 
 /**
  * One entry per (domain × app). `emit` receives the parsed source for a

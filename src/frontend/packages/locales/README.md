@@ -1,8 +1,8 @@
 # @bisheng/locales
 
 Single source of truth for copy shared by both frontend apps. Domains live under
-`src/<domain>/<lang>.json` (languages: `zh-Hans`, `en`, `ja` — all three are
-mandatory for every key).
+`src/<domain>/<lang>.json` (languages: `zh-Hans`, `en`, `ja`, `pt-BR` — all four
+are mandatory for every key).
 
 `scripts/build.mjs` compiles each domain into the artifacts the apps load at
 runtime (the apps' i18n runtimes are untouched):
