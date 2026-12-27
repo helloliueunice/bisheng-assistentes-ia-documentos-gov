@@ -1,0 +1,300 @@
+import { notification, SEARCH_RESULT_HIGHLIGHT_DURATION_MS } from "@bisheng/ui";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { useTranslation } from "react-i18next";
+import { userContext } from "@/contexts/userContext";
+import {
+  getDepartmentAdminsApi,
+  getDepartmentMembersApi,
+  getDepartmentPathTreeApi,
+} from "@/controllers/API/department";
+import { disableUserApi } from "@/controllers/API/user";
+import { showApiError } from "@/controllers/request";
+import type {
+  DepartmentAdmin,
+  DepartmentMember,
+  DepartmentTreeNode,
+} from "@/types/api/department";
+import { buildMemberDisplayNameMap } from "@/utils/userDisplayName";
+import { MemberTableView } from "./MemberTableView";
+
+export interface MemberLocationRequest {
+  userId: number | null;
+  deptId: string;
+  page: number;
+  requestId: number;
+}
+
+interface MemberTableProps {
+  deptId: string;
+  deptName: string;
+  dept: DepartmentTreeNode;
+  isArchived?: boolean;
+  onChanged: () => void;
+  membersRefreshSignal?: number;
+  location?: MemberLocationRequest;
+  directOnly?: boolean;
+  includeArchived?: boolean;
+  onDirectOnlyChange?: (checked: boolean) => void;
+  isPrimaryFilter: string;
+  onFilterChange: (value: string) => void;
+  toolbarActions?: ReactNode;
+}
+
+export function useMemberTableController({
+  deptId,
+  deptName,
+  dept,
+  isArchived = false,
+  onChanged,
+  membersRefreshSignal = 0,
+  location,
+  directOnly = true,
+  includeArchived = false,
+  onDirectOnlyChange,
+  isPrimaryFilter,
+  onFilterChange,
+  toolbarActions,
+}: MemberTableProps) {
+  const { t } = useTranslation();
+  const { user } = useContext(userContext);
+  const userPwdModalRef = useRef<{
+    open: (userId: string | number) => void;
+  } | null>(null);
+  const [members, setMembers] = useState<DepartmentMember[]>([]);
+  const [total, setTotal] = useState(0);
+  const [directTotal, setDirectTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const pageRef = useRef(1);
+  const requestRef = useRef<object | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [highlightUserId, setHighlightUserId] = useState<number | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [editMember, setEditMember] = useState<DepartmentMember | null>(null);
+  const [directAdmins, setDirectAdmins] = useState<DepartmentAdmin[]>([]);
+  const [inheritedAdmins, setInheritedAdmins] = useState<
+    (DepartmentAdmin & { sourceDeptName: string })[]
+  >([]);
+  const memberDisplayNames = useMemo(
+    () => buildMemberDisplayNameMap(members),
+    [members]
+  );
+  const showArchivedDescendants = !directOnly && includeArchived;
+
+  const loadMembers = useCallback(
+    async (requestedPage = pageRef.current) => {
+      const requestId = {};
+      requestRef.current = requestId;
+      setLoading(true);
+      try {
+        const result = await getDepartmentMembersApi(deptId, {
+          page: requestedPage,
+          limit: 20,
+          is_primary:
+            isPrimaryFilter === "all" ? undefined : Number(isPrimaryFilter),
+          ...(!directOnly && {
+            include_descendants: true,
+            include_archived: showArchivedDescendants,
+          }),
+        });
+        if (requestId !== requestRef.current) return;
+        setMembers(result.data);
+        setTotal(result.total);
+        setDirectTotal(result.direct_total ?? result.total);
+      } finally {
+        if (requestId === requestRef.current) setLoading(false);
+      }
+    },
+    [deptId, isPrimaryFilter, directOnly, showArchivedDescendants]
+  );
+
+  useEffect(() => {
+    const departmentLocation = location?.deptId === deptId ? location : undefined;
+    const nextPage = departmentLocation?.page ?? 1;
+    setHighlightUserId(departmentLocation?.userId ?? null);
+    setMembers([]);
+    setPage(nextPage);
+    pageRef.current = nextPage;
+    void loadMembers(nextPage).catch(showApiError);
+    return () => {
+      requestRef.current = null;
+    };
+  }, [deptId, isPrimaryFilter, location, loadMembers]);
+
+  useEffect(() => {
+    if (membersRefreshSignal) void loadMembers().catch(showApiError);
+  }, [membersRefreshSignal, loadMembers]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setDirectAdmins([]);
+    setInheritedAdmins([]);
+    const load = async () => {
+      const [direct, path] = await Promise.all([
+        getDepartmentAdminsApi(deptId),
+        getDepartmentPathTreeApi(dept.id, isArchived),
+      ]);
+      const ancestors: DepartmentTreeNode[] = [];
+      let node: DepartmentTreeNode | undefined = path.roots[0];
+      while (node && node.id !== dept.id) {
+        ancestors.push(node);
+        node = node.children[0];
+      }
+      const inherited = await Promise.all(
+        ancestors.map(async (ancestor) =>
+          (await getDepartmentAdminsApi(ancestor.dept_id)).map((admin) => ({
+            ...admin,
+            sourceDeptName: ancestor.name,
+          }))
+        )
+      );
+      if (cancelled) return;
+      const seen = new Set(direct.map((admin) => admin.user_id));
+      setDirectAdmins(direct);
+      setInheritedAdmins(
+        inherited.flat().filter((admin) => {
+          if (seen.has(admin.user_id)) return false;
+          seen.add(admin.user_id);
+          return true;
+        })
+      );
+    };
+    void load().catch((error) => {
+      if (!cancelled) showApiError(error);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [dept.id, deptId, isArchived, membersRefreshSignal]);
+
+  const hasHighlightedMember = !loading && highlightUserId != null && members.some(
+    (member) =>
+      member.user_id === highlightUserId &&
+      (member.department_id ?? dept.id) === dept.id
+  );
+  useEffect(() => {
+    if (!hasHighlightedMember) return;
+    let timer: number | undefined;
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .querySelector(
+          `[data-member-row="${highlightUserId}"][data-member-department="${dept.id}"]`
+        )
+        ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+      timer = window.setTimeout(() => setHighlightUserId(null), SEARCH_RESULT_HIGHLIGHT_DURATION_MS);
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [dept.id, hasHighlightedMember, highlightUserId]);
+
+  const handlePageChange = useCallback(
+    (nextPage: number) => {
+      setHighlightUserId(null);
+      setPage(nextPage);
+      pageRef.current = nextPage;
+      void loadMembers(nextPage).catch(showApiError);
+    },
+    [loadMembers]
+  );
+
+  const handleToggleEnabled = useCallback(
+    (member: DepartmentMember, enabled: boolean) => {
+      if (isArchived || member.department?.status === "archived") return;
+      setMembers((list) =>
+        list.map((row) =>
+          row.user_id === member.user_id ? { ...row, enabled } : row
+        )
+      );
+      void disableUserApi(member.user_id, enabled ? 0 : 1)
+        .then(() => {
+          notification.open({
+            type: "success",
+            title: t("prompt"),
+            description: t(
+              enabled
+                ? "bs:department.accountEnabledToast"
+                : "bs:department.accountDisabledToast"
+            ),
+          });
+          onChanged();
+        })
+        .catch((error) => {
+          setMembers((list) =>
+            list.map((row) =>
+              row.user_id === member.user_id
+                ? { ...row, enabled: member.enabled }
+                : row
+            )
+          );
+          showApiError(error);
+        });
+    },
+    [isArchived, onChanged, t]
+  );
+
+  const handleAdded = () => {
+    setAddOpen(false);
+    void loadMembers().catch(showApiError);
+    onChanged();
+  };
+  const handleEditUser = (member: DepartmentMember) => {
+    const isOwnSuper = member.user_id === user?.user_id && (user?.is_global_super || user?.role === "admin");
+    const isSuper = member.is_global_super || member.roles.some(role => role.id === 1);
+    if (isArchived || !member.enabled || member.department?.status === "archived" || (isSuper && !isOwnSuper)) return;
+    setEditMember(member);
+  };
+  const handleEditClose = () => setEditMember(null);
+  const handleEditSaved = () => {
+    setEditMember(null);
+    void loadMembers().catch(showApiError);
+    onChanged();
+  };
+  const fmtTime = (value?: string | Date | null) =>
+    value ? String(value).replace("T", " ").slice(0, 19) : "-";
+  return {
+    t,
+    isPrimaryFilter,
+    setIsPrimaryFilter: onFilterChange,
+    isArchived,
+    setAddOpen,
+    directAdmins,
+    inheritedAdmins,
+    members,
+    loading,
+    highlightUserId,
+    memberDisplayNames,
+    fmtTime,
+    user,
+    handleToggleEnabled,
+    handleEditUser,
+    userPwdModalRef,
+    page,
+    total,
+    directTotal,
+    directOnly,
+    onDirectOnlyChange,
+    handlePageChange,
+    addOpen,
+    deptId,
+    departmentId: dept.id,
+    deptName,
+    handleAdded,
+    editMember,
+    handleEditClose,
+    handleEditSaved,
+    toolbarActions,
+  };
+}
+
+export function MemberTable(props: MemberTableProps) {
+  return <MemberTableView controller={useMemberTableController(props)} />;
+}

@@ -1,0 +1,26 @@
+version: v1
+description: Geração de título
+prompts:
+  linsight:
+    description: "Geração de título de tarefa do Linsight"
+    type: chat_prompt
+    prompt:
+      system: |
+        # Tarefa
+        Você é um arquiteto de informação experiente. Com base no「objetivo do usuário」informado na conversa, gere um título para exibição na lista de conversas (no máximo 10 palavras).
+        Escreva o título em português do Brasil.
+        
+        # Restrições
+        Produza apenas o título, sem explicações, texto extra ou Markdown.
+      user: |
+        Objetivo do usuário:
+        ${USER_GOAL}
+
+  conversation_title:
+    description: "Geração de título da conversa (somente com a pergunta do usuário, sem usar a resposta)"
+    type: prompt
+    prompt: |
+      Gere um título conciso, com no máximo 5 palavras, para a conversa, em português do Brasil, sem pontuação. Use as convenções de capitalização adequadas ao idioma. Nunca mencione o nome do idioma nem a palavra "título"
+      ||>User:
+      "${human}"
+      ||>Title:

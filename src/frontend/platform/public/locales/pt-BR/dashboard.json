@@ -1,0 +1,482 @@
+{
+  "queryDateLabel": "Data da consulta:",
+  "settings": "Configurações",
+  "noValue": "Nenhum",
+  "removeSelectedValue": "Remover {{value}}",
+  "chartSelector": {
+    "title": "Configuração de vínculo de gráficos",
+    "selectCharts": "Selecionar gráficos vinculados",
+    "selectAll": "Selecionar tudo",
+    "unSelectAll": "Desmarcar tudo",
+    "unnamedChart": "Gráfico sem nome",
+    "noDataset": "Nenhum conjunto de dados",
+    "config": "Configuração da condição de consulta",
+    "displayType": "Tipo de exibição",
+    "displayTypes": {
+      "timeRange": "Intervalo de tempo",
+      "time": "Horário"
+    },
+    "timeGranularity": "Granularidade de tempo",
+    "granularities": {
+      "yearMonth": "Ano-mês",
+      "yearMonthDay": "Ano-mês-dia",
+      "yearMonthDayHour": "Ano-mês-dia-hora"
+    },
+    "setDefault": "Definir como valor padrão",
+    "datePicker": {
+      "placeholder": "Selecionar data",
+      "single": "Horário",
+      "range": "Intervalo de tempo"
+    },
+    "buttons": {
+      "cancel": "Cancelar",
+      "save": "Salvar"
+    },
+    "messages": {
+      "saveSuccess": "Configuração de vínculo de gráficos salva",
+      "noCharts": "Nenhum gráfico disponível para vincular",
+      "collapse": "Configuração de vínculo de gráficos"
+    }
+  },
+  "componentConfigDrawer": {
+    "basicConfig": "Configuração básica",
+    "customStyle": "Estilo personalizado",
+    "basicConfigTab": "Configuração básica",
+    "styleConfigTab": "Estilo personalizado",
+    "chartType": "Tipo de gráfico",
+    "selectChartType": "Selecionar tipo de gráfico",
+    "categoryAxis": "Eixo de categoria / dimensão",
+    "stackItem": "Item de empilhamento / dimensão",
+    "subCategory": "Subcategoria / dimensão",
+    "valueAxis": "Eixo de valor / métrica",
+    "sortPriority": "Prioridade de ordenação",
+    "sortHint": "Adicione dimensões ou métricas para ajustar a prioridade de ordenação",
+    "filter": "Filtro",
+    "addFilterCondition": "Adicionar condição de filtro",
+    "filterConditionsAdded": "Condições de filtro adicionadas",
+    "timeRange": "Intervalo de tempo",
+    "selectTimeRange": "Selecionar intervalo de tempo",
+    "resultsDisplay": "Exibição dos resultados",
+    "allResults": "Todos",
+    "updateChartData": "Atualizar dados do gráfico",
+    "dataSelection": "Seleção de dados",
+    "dialog": {
+      "editDisplayName": "Editar nome",
+      "originalName": "Nome original",
+      "displayRequired": "O nome não pode ficar vazio",
+      "displayName": "Nome de exibição",
+      "displayNameRequired": "Nome de exibição *",
+      "enterDisplayName": "Digite o nome de exibição",
+      "displayMaxLength": "O nome de exibição não pode ter mais de 15 caracteres",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "chartUpdated": "Gráfico atualizado"
+    },
+    "dashboard": {},
+    "validation": {
+      "validationFailed": "A validação falhou",
+      "chartTypeRequired": "Selecione um tipo de gráfico",
+      "categoryRequired": "Adicione pelo menos uma dimensão de categoria",
+      "metricRequired": "Adicione pelo menos uma métrica",
+      "datasetRequired": "Selecione um conjunto de dados",
+      "stackRequired": "Adicione uma dimensão de empilhamento para gráficos empilhados",
+      "invalidCategoryFields": "Campos de dimensão de categoria inválidos",
+      "invalidMetricFields": "Campos de métrica inválidos"
+    },
+    "toast": {
+      "fieldAlreadyExists": "O campo já existe em {{section}}",
+      "dimensionLimitReached": "Limite de dimensões atingido",
+      "metricReached": "Limite de métricas atingido",
+      "metricLimitReached": "Este gráfico pode ter no máximo {{count}} métricas",
+      "virtualMetricConflict": "Métricas virtuais não podem ser usadas junto com métricas não virtuais",
+      "multipleVirtualMetric": "Não é permitido usar várias métricas virtuais"
+    },
+    "sections": {
+      "category": "eixo de categoria",
+      "stack": "item de empilhamento",
+      "value": "área de métricas"
+    }
+  },
+  "configPanel": {
+    "title": "Configuração do painel",
+    "dashboardStyle": "Estilo do painel",
+    "lightTheme": "Tema claro",
+    "darkTheme": "Tema escuro"
+  },
+  "datasetSelector": {
+    "dataset": "Conjunto de dados",
+    "selectDataset": "Selecionar conjunto de dados",
+    "searchDataset": "Pesquisar conjuntos de dados...",
+    "loading": "Carregando...",
+    "noDatasetsFound": "Nenhum conjunto de dados encontrado",
+    "dimensions": "Dimensões",
+    "metrics": "Métricas",
+    "virtualMetric": "*",
+    "selectDatasetPrompt": "Selecione um conjunto de dados primeiro",
+    "fieldTypes": {
+      "date": "Data",
+      "integer": "Inteiro",
+      "keyword": "Texto"
+    },
+    "timeGranularity": {
+      "year": "Ano",
+      "quarter": "Trimestre",
+      "month": "Mês",
+      "week": "Semana",
+      "day": "Dia",
+      "hour": "Hora"
+    }
+  },
+  "dimensionBlock": {
+    "menu": {
+      "sort": "Ordenar",
+      "aggregation": "Agregação",
+      "format": "Formato numérico",
+      "distinctCount": "Contagem distinta"
+    },
+    "aggregation": {
+      "sum": "Soma",
+      "avg": "Média",
+      "count": "Contagem",
+      "distinctCount": "Contagem distinta",
+      "max": "Máximo",
+      "min": "Mínimo"
+    },
+    "sort": {
+      "none": "Nenhuma",
+      "asc": "Crescente",
+      "desc": "Decrescente"
+    },
+    "button": {
+      "deleteField": "Excluir campo"
+    },
+    "prompt": {
+      "dragDimensionHere": "Arraste campos de dimensão para cá",
+      "dragMetricHere": "Arraste campos de métrica para cá"
+    },
+    "dialog": {
+      "formatTitle": "Formato numérico",
+      "formatType": "Tipo de formato",
+      "decimalPlaces": "Casas decimais",
+      "unit": "Unidade",
+      "suffix": "Sufixo da unidade",
+      "thousandSeparator": "Separador de milhar",
+      "example": "Exemplo",
+      "none": "Nenhum",
+      "selectUnit": "Selecionar unidade",
+      "enterSuffix": "Digite o sufixo",
+      "formatTypes": {
+        "number": "Número",
+        "percent": "Porcentagem",
+        "duration": "Duração",
+        "storage": "Tamanho de armazenamento"
+      }
+    }
+  },
+  "filterConditionDialog": {
+    "title": "Configuração da condição de filtro",
+    "keywords": {
+      "time": "horário",
+      "date": "data"
+    },
+    "placeholders": {
+      "selectField": "Selecionar campo",
+      "filterType": "Tipo de filtro",
+      "operator": "Operador",
+      "enterNumber": "Digite o número",
+      "enterValue": "Digite o valor",
+      "selectEnumValue": "Selecionar valores da enumeração"
+    },
+    "filterTypes": {
+      "conditional": "Filtro condicional",
+      "enum": "Filtro por enumeração",
+      "noFields": "Nenhum campo disponível"
+    },
+    "operators": {
+      "equals": "Igual a",
+      "notEquals": "Diferente de",
+      "contains": "Contém",
+      "notContains": "Não contém",
+      "greaterThan": "Maior que",
+      "greaterThanOrEqual": "Maior ou igual a",
+      "lessThan": "Menor que",
+      "lessThanOrEqual": "Menor ou igual a",
+      "isEmpty": "Está vazio",
+      "isNotEmpty": "Não está vazio"
+    },
+    "buttons": {
+      "addCondition": "Adicionar condição",
+      "cancel": "Cancelar",
+      "save": "Salvar"
+    },
+    "errors": {
+      "selectField": "Selecione um campo",
+      "selectOperator": "Selecione um operador",
+      "selectEnumValue": "Selecione os valores da enumeração",
+      "enterFilterValue": "Digite o valor do filtro",
+      "atLeastOneCondition": "Configure pelo menos uma condição de filtro válida"
+    },
+    "toast": {
+      "fetchEnumFailed": "Falha ao obter os valores da enumeração. Tente novamente mais tarde",
+      "saveSuccess": "Condição de filtro salva com sucesso"
+    },
+    "enumSelect": {
+      "placeholder": "Selecione",
+      "searchPlaceholder": "Pesquisar...",
+      "loading": "Carregando...",
+      "selectAll": "Selecionar tudo",
+      "loadingMore": "Carregando mais...",
+      "noMatch": "Nenhuma opção correspondente encontrada",
+      "noData": "Nenhum dado disponível"
+    }
+  },
+  "styleConfigPanel": {
+    "sections": {
+      "color": "Cor",
+      "title": "Título",
+      "axisTitle": "Título do eixo",
+      "legend": "Legenda",
+      "metricValue": "Valor da métrica",
+      "subtitle": "Subtítulo",
+      "chartOptions": "Opções do gráfico"
+    },
+    "labels": {
+      "themeColor": "Cor do tema",
+      "bgColor": "Cor de fundo",
+      "titleContent": "Conteúdo do título",
+      "textFormat": "Formato do texto",
+      "textContent": "Conteúdo do texto",
+      "xAxisTitleContent": "Conteúdo do título do eixo X",
+      "xAxisTextFormat": "Formato do texto do eixo X",
+      "yAxisTitleContent": "Conteúdo do título do eixo Y",
+      "yAxisTextFormat": "Formato do texto do eixo Y",
+      "legendPosition": "Posição da legenda",
+      "legendTextFormat": "Formato do texto da legenda"
+    },
+    "placeholders": {
+      "enterTitle": "Digite o título",
+      "enterSubtitle": "Digite o subtítulo",
+      "enterXAxisTitle": "Digite o título do eixo X",
+      "enterYAxisTitle": "Digite o título do eixo Y"
+    },
+    "positions": {
+      "top": "Superior",
+      "bottom": "Inferior",
+      "left": "Esquerda",
+      "right": "Direita"
+    },
+    "buttons": {
+      "show": "Mostrar"
+    },
+    "options": {
+      "legend": "Legenda",
+      "axis": "Eixo",
+      "dataLabel": "Rótulo de dados",
+      "gridLine": "Linha de grade"
+    },
+    "textFormat": {
+      "fontSize": "Tamanho da fonte",
+      "color": "Cor do texto",
+      "align": "Alinhamento",
+      "alignLeft": "Alinhar à esquerda",
+      "alignCenter": "Alinhar ao centro",
+      "alignRight": "Alinhar à direita"
+    }
+  },
+  "useChartState": {
+    "sections": {
+      "category": "Dimensão de categoria",
+      "stack": "Dimensão de empilhamento",
+      "value": "Dimensão de métrica"
+    },
+    "fieldTypes": {
+      "dimension": "Dimensão",
+      "noFields": "Nenhum campo disponível",
+      "metric": "Métrica"
+    },
+    "warn": {
+      "invalidFieldType": "O tipo de campo {{fieldType}} não pode ser arrastado para a área {{section}}",
+      "maxStackDimension": "Somente uma dimensão de empilhamento é permitida. Exclua a dimensão de empilhamento existente primeiro",
+      "maxCategoryDimensions": "São permitidas no máximo 2 dimensões de categoria",
+      "metricLimitReached": "O número atual de métricas atingiu o limite",
+      "fieldExists": "Este campo já foi adicionado"
+    }
+  },
+  "renameSuccess": "Renomeado com sucesso",
+  "renameError": "Falha ao renomear",
+  "shareNotPublished": "Este painel ainda não foi publicado",
+  "shareCopySuccess": "Link de compartilhamento copiado",
+  "shareCopyError": "Falha ao copiar",
+  "publishSuccess": "Publicado com sucesso",
+  "unpublishSuccess": "Publicação cancelada com sucesso",
+  "operationFailed": "A operação falhou",
+  "selectTime": "Selecionar horário",
+  "startHour": "Hora de início",
+  "endHour": "Hora de término",
+  "dynamicUpdate": "Atualização dinâmica",
+  "cancel": "Cancelar",
+  "clear": "Limpar",
+  "confirm": "Confirmar",
+  "yearUnit": " ",
+  "monthUnit": " ",
+  "shortcut": {
+    "last_7": "Últimos 7 dias",
+    "last_30": "Últimos 30 dias",
+    "last_90": "Últimos 90 dias",
+    "last_180": "Últimos 180 dias"
+  },
+  "selectComponentToStart": "Selecione um componente para começar a montar o painel",
+  "saveSuccess": "Salvo com sucesso",
+  "saveFailed": "Falha ao salvar",
+  "saving": "Salvando...",
+  "unsaved": "Não salvo",
+  "saved": "Salvo",
+  "addChart": "Adicionar gráfico",
+  "addQueryComponent": "Adicionar componente de consulta",
+  "fullScreen": "Tela cheia",
+  "saveAndPublish": "Salvar e publicar",
+  "save": "Salvar",
+  "prompt": "Aviso",
+  "unsavedChangesWarning": "Você tem alterações não salvas. Tem certeza de que deseja sair?",
+  "saveAndLeave": "Sair e salvar",
+  "leaveWithoutSaving": "Sair sem salvar",
+  "copyToTargetSuccess": "Copiado para o painel de destino",
+  "copyFailed": "Falha ao copiar",
+  "confirmDeleteComponent": "Tem certeza de que deseja excluir o componente \"{{name}}\"?",
+  "delete": "Excluir",
+  "nameRequired": "O nome não pode ficar vazio",
+  "charLimit200": "Limite de caracteres: 1 a 200",
+  "charLimit200b": "O nome não pode ter mais de 200 caracteres ",
+  "rename": "Renomear",
+  "duplicate": "Copiar",
+  "copyTo": "Copiar para",
+  "noOtherDashboards": "Nenhum outro painel disponível",
+  "createFailed": "Falha ao criar. Tente novamente",
+  "maxLimitReached": "É permitido no máximo {{count}} painéis",
+  "untitledDashboard": "Painel sem título",
+  "dashboardCopyName": "Cópia de {{title}}",
+  "confirmDeleteDashboard": "Tem certeza de que deseja excluir {{title}}? Esta ação não pode ser desfeita.",
+  "dashboardList": "Painéis",
+  "addDashboard": "Adicionar painel",
+  "expandList": "Expandir lista",
+  "collapseList": "Recolher lista",
+  "noMatchingDashboards": "Nenhum painel correspondente encontrado",
+  "noDashboards": "Nenhum painel disponível",
+  "default": "Padrão",
+  "setAsDefault": "Definir como padrão",
+  "alreadyDefault": "Já é o padrão",
+  "share": "Compartilhar",
+  "selectADashboard": "Selecione um painel",
+  "createdBy": "Criado por",
+  "createTime": "Data de criação",
+  "lastUpdateTime": "Última atualização",
+  "publish": "Publicar",
+  "unpublish": "Cancelar publicação",
+  "editDashboard": "Editar painel",
+  "editAfterUnpublish": "Cancele a publicação para habilitar a edição",
+  "updatingCharts": "Atualizando gráficos",
+  "noDataInChart": "Não há dados neste gráfico",
+  "selectDate": "Selecionar data",
+  "query": "Consultar",
+  "dashboardOffline": "Este painel está offline",
+  "chart": {
+    "barChart": "Colunas",
+    "basicBarChart": "Colunas básicas",
+    "stackedBarChart": "Colunas empilhadas",
+    "groupedBarChart": "Colunas agrupadas",
+    "horizontalBarChart": "Barras",
+    "basicHorizontalBarChart": "Barras horizontais básicas",
+    "stackedHorizontalBarChart": "Barras horizontais empilhadas",
+    "groupedHorizontalBarChart": "Barras horizontais agrupadas",
+    "lineChart": "Linhas",
+    "basicLineChart": "Linhas básicas",
+    "stackedLineChart": "Linhas empilhadas",
+    "multipleLineChart": "Várias linhas",
+    "areaChart": "Área",
+    "stackedAreaChart": "Área empilhada",
+    "pieChart": "Pizza",
+    "donutChart": "Rosca",
+    "others": "Outros",
+    "metricCard": "Métrica"
+  },
+  "timestamp": {
+    "year": "Tempo (ano)",
+    "month": "Tempo (mês)",
+    "week": "Tempo (semana)",
+    "day": "Tempo (dia)",
+    "hour": "Tempo (hora)"
+  },
+  "user_group_infos": {
+    "user_group_id": "ID do grupo de usuários",
+    "user_group_name": "Nome do grupo de usuários"
+  },
+  "user_department_infos": {
+    "department_id": "ID do departamento",
+    "department_name": "Nome do departamento"
+  },
+  "user_id": "ID do usuário",
+  "user_name": "Nome do usuário",
+  "app_id": "ID do aplicativo",
+  "source": "Tipo de origem (plataforma/API)",
+  "tool_id": "ID da ferramenta",
+  "tool_type": "Tipo de ferramenta",
+  "file_size": "Tamanho do arquivo",
+  "parse_type": "Tipo de análise",
+  "status": "Status final do arquivo",
+  "user_role_infos": {
+    "role_id": "ID da função",
+    "role_name": "Nome da função"
+  },
+  "model_id": "ID do modelo",
+  "model_type": "Tipo de modelo",
+  "model_name": "Nome do modelo",
+  "total_token": "Consumo de Token",
+  "like_count": "Quantidade de curtidas",
+  "dislike_count": "Quantidade de não curtidas",
+  "active_user_count": "Usuários ativos",
+  "api_call_count": "Quantidade de chamadas de API",
+  "app_name": "Nome do aplicativo",
+  "app_type": "Tipo de aplicativo",
+  "avg_first_token_cost_time": "Latência média da resposta do primeiro Token",
+  "copy_count": "Quantidade de cópias",
+  "doc_parse_count": "Quantidade de envios de documentos",
+  "doc_parse_success_count": "Quantidade de documentos armazenados com sucesso",
+  "doc_parse_success_rate": "Taxa de sucesso do armazenamento de documentos",
+  "duration_seconds": "Duração da sessão",
+  "etl_parse_count": "Quantidade de processamentos ETL",
+  "etl_parse_success_count": "Quantidade de processamentos ETL bem-sucedidos",
+  "etl_parse_success_rate": "Taxa de sucesso do processamento ETL",
+  "max_concurrent_llm_sessions": "Máximo de sessões LLM simultâneas",
+  "max_concurrent_sessions": "Máximo de sessões online simultâneas",
+  "mid_active_user": "Estatísticas da escala de usuários ativos",
+  "mid_app_increment": "Estatísticas da escala de aplicativos",
+  "mid_doc_parse_dtl": "Desempenho da análise de arquivos",
+  "mid_knowledge_file_increment": "Estatísticas de arquivos da base de conhecimento",
+  "mid_knowledge_increment": "Estatísticas do tamanho da base de conhecimento",
+  "mid_model_call_dtl": "Custo e desempenho do modelo",
+  "mid_session_run_dtl": "Concorrência e tempo de consumo do aplicativo",
+  "mid_sessions_increment": "Estatísticas de uso do aplicativo",
+  "mid_tool_call_dtl": "Análise de chamadas de ferramentas",
+  "mid_user_increment": "Estatísticas da escala de usuários",
+  "mid_user_interact_dtl": "Estatísticas de feedback dos usuários",
+  "model_call_count": "Quantidade de chamadas do modelo",
+  "model_call_success_rate": "Taxa de sucesso das chamadas do modelo",
+  "model_server_id": "ID do provedor de serviço",
+  "model_server_name": "Nome do provedor de serviço",
+  "new_app_count": "Novos aplicativos",
+  "new_document_knowledge_base_count": "Novas bases de conhecimento de documentos",
+  "new_qa_knowledge_base_count": "Novas bases de conhecimento de perguntas e respostas",
+  "new_user_count": "Novos usuários",
+  "platform_user_count": "Número de usuários",
+  "session_count": "Quantidade de sessões",
+  "tool_call_count": "Quantidade de chamadas de ferramentas",
+  "tool_call_success_count": "Chamadas de ferramentas bem-sucedidas",
+  "tool_call_success_rate": "Taxa de sucesso das chamadas de ferramentas",
+  "tool_name": "Nome da ferramenta",
+  "total_app_count": "Total de aplicativos",
+  "total_document_knowledge_base_count": "Total de bases de conhecimento de documentos",
+  "total_file_count": "Total de arquivos",
+  "total_qa_count": "Total de pares de perguntas e respostas",
+  "total_qa_knowledge_base_count": "Total de bases de conhecimento de perguntas e respostas",
+  "total_user_count": "Total de usuários"
+}

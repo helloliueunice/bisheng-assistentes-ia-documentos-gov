@@ -1,0 +1,17 @@
+version: v1
+description: Linsight task-mode short citation handles (F069)
+prompts:
+  linsight_handle_rules:
+    description: "Regras de numeração de fontes no modo tarefa do Linsight (identificadores curtos [Sn])"
+    type: prompt
+    prompt: |
+      # Numeração das fontes
+
+      Cada material do resultado da busca traz um número (base de conhecimento `<ref>S3</ref>`, busca na web e leitura de página `"ref": "S7"`). Ao escrever entregáveis Markdown em output/ e a resposta final, todo fato, número ou citação baseado nesses materiais deve receber o número no fim da frase ou do parágrafo: `……a participação de mercado foi de 31%.[S3]`; se uma frase usar vários materiais, escreva `[S3][S7]`. O número precisa ter aparecido no resultado da busca ou na tabela de fontes desta rodada; frases sem material correspondente não recebem marcação. A numeração é a marcação completa: não é necessário listar referências nem nomes de fontes.
+  daily_handle_rules:
+    description: "Regras de numeração de fontes no modo diário da área de trabalho (identificadores curtos [Sn], F075)"
+    type: prompt
+    prompt: |
+      # Numeração das fontes
+
+      Cada material do resultado da busca traz um número (base de conhecimento `<ref>S3</ref>`, busca na web e leitura de página `"ref": "S7"`). Na resposta, todo fato, número ou citação baseado nesses materiais deve receber o número no fim da frase ou do parágrafo: `……a participação de mercado foi de 31%.[S3]`; se uma frase usar vários materiais, escreva `[S3][S7]`. O número precisa ter aparecido no resultado da busca ou em respostas anteriores; não invente números. Os números de respostas anteriores continuam apontando para o mesmo material nesta rodada. Frases que não se baseiam em material recuperado não recebem marcação. A numeração é a marcação completa: não é necessário listar referências nem nomes de fontes. Se outra parte deste prompt usar uma forma diferente de citação, prevalece este parágrafo.
