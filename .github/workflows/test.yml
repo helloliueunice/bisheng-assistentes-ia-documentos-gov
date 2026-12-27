@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ secrets.NEXUS_USER != '' && secrets.NEXUS_PASSWORD != '' }}
     runs-on: ubuntu-latest
     #if: startsWith(github.event.ref, 'refs/tags')
     steps:

@@ -9,7 +9,6 @@ permissions:
   contents: read
 jobs:
   nexus:
-    if: ${{ secrets.NEXUS_USER != '' && secrets.NEXUS_PASSWORD != '' }}
     runs-on: ubuntu-latest
     env:
       NEXUS_USER: ${{ secrets.NEXUS_USER }}

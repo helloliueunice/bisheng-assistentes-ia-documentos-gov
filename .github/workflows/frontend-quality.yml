@@ -15,6 +15,7 @@ on:
     paths:
       - "src/frontend/**"
       - ".github/workflows/frontend-quality.yml"
+      - "src/backend/bisheng/common/errcode/**"
   workflow_dispatch:
 
 concurrency:

@@ -17,7 +17,6 @@ permissions:
   actions: read
 jobs:
   offline-bundle:
-    if: ${{ secrets.NEXUS_USER != '' && secrets.NEXUS_PASSWORD != '' }}
     strategy:
       fail-fast: false
       matrix:
