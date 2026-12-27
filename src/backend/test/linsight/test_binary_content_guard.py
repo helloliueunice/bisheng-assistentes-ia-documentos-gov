@@ -215,7 +215,7 @@ async def test_hint_omits_unbound_code_interpreter():
 
     assert "bisheng_code_interpreter" not in result.content
     assert "/uploads/report.md" in result.content  # the route that still works
-    assert "没有可用的代码执行工具" in result.content
+    assert "não há ferramenta de código" in result.content
 
 
 # --------------------------------------------------------------------------
@@ -254,7 +254,7 @@ async def test_backend_binary_error_without_code_interpreter():
     result = await mw.awrap_tool_call(read_call("/uploads/data.xlsx"), handler_returning(refusal))
 
     assert "bisheng_code_interpreter" not in result.content
-    assert "没有可用的代码执行工具" in result.content
+    assert "não há ferramenta de código" in result.content
 
 
 async def test_ordinary_tool_error_passes_through():
@@ -513,7 +513,7 @@ async def test_image_read_refused_when_the_model_has_no_vision():
 
     assert isinstance(result.content, str)
     assert "/scratch/page5.png" in result.content
-    assert "视觉" in result.content  # names the checkbox the admin has to tick
+    assert "Visão" in result.content  # names the checkbox the admin has to tick
     assert "bisheng_code_interpreter" in result.content  # the route that still works
     assert result.additional_kwargs == {}
 
@@ -524,7 +524,7 @@ async def test_no_vision_hint_forbids_guessing():
     mw = BinaryReadGuardMiddleware(has_code_interpreter=True, supports_vision=False)
     result = await mw.awrap_tool_call(read_call("/scratch/p.png"), handler_returning(image_tool_message()))
 
-    assert "不要凭猜测描述图片内容" in result.content
+    assert "Não descreva o conteúdo da imagem por palpite" in result.content
     assert "never guess" in result.content
 
 

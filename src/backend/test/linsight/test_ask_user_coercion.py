@@ -258,7 +258,7 @@ async def test_ask_user_options_only_salvaged_renders_options():
     assert payload["reason"] == "请确认报告范围"  # header keeps the reason
     tool_calls = payload["params"]["tool_calls"]
     assert len(tool_calls) == 1
-    assert tool_calls[0]["args"]["question"] == "请从以下选项中选择"  # neutral — no duplication
+    assert tool_calls[0]["args"]["question"] == "Escolha uma das opções abaixo"  # neutral — no duplication
     assert tool_calls[0]["args"]["options"] == ["北美", "全球", "仅中国"]
 
 
@@ -382,7 +382,7 @@ async def test_ask_user_non_string_question_title_is_unwrapped(question):
 
 async def test_ask_user_null_question_does_not_render_literal_none():
     args = await _park_args([{"question": None, "options": ["a", "b"]}])
-    assert args[0]["question"] == "请从以下选项中选择"  # options-only salvage, not "None"
+    assert args[0]["question"] == "Escolha uma das opções abaixo"  # options-only salvage, not "None"
 
 
 async def test_ask_user_single_question_dict_not_rejected_by_schema():
@@ -413,7 +413,7 @@ def test_salvage_options_only_picks_options_dicts():
     """An options-only dict is recovered under the neutral placeholder title (NOT the
     reason, which is already the card header — avoids on-screen duplication)."""
     out = _salvage_options_only([{"options": ["a", "b"], "multiple": True}])
-    assert out == [{"question": "请从以下选项中选择", "options": ["a", "b"], "multiple": True}]
+    assert out == [{"question": "Escolha uma das opções abaixo", "options": ["a", "b"], "multiple": True}]
 
 
 def test_salvage_skips_question_bearing_and_pure_debris():
@@ -464,8 +464,8 @@ def test_system_prompt_contains_filled_questions_example():
 
     for has_kb in (True, False):
         prompt = _build_linsight_system_prompt(has_knowledge_base=has_kb)
-        assert "【示例】" in prompt
-        assert "交付格式（多选" in prompt
+        assert "Exemplo:" in prompt
+        assert "formato de entrega (múltipla escolha" in prompt
         assert "questions=[" not in prompt
         assert '{"question"' not in prompt
 

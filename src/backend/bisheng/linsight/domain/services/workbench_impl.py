@@ -1896,14 +1896,14 @@ class LinsightWorkbenchImpl:
                     # nothing to say beyond "re-upload", which the chip already says.
                     if file.get("parsing_status") == "unsupported":
                         records.append(
-                            (rel_dir, f"- name: {name}\n  note: 该格式无法解析，也无法在工作区中读取，本次不可用", name)
+                            (rel_dir, f"- name: {name}\n  note: Este formato não pode ser analisado nem lido na área de trabalho; está indisponível nesta execução", name)
                         )
                     continue
                 has_unparsed = True
                 records.append(
                     (
                         rel_dir,
-                        f"- path: {path}\n  name: {name}\n  note: 解析失败，工作区只有二进制原件（不可 read_file）",
+                        f"- path: {path}\n  name: {name}\n  note: A análise falhou; na área de trabalho só existe o original binário (não use read_file)",
                         name,
                     )
                 )
@@ -1917,7 +1917,7 @@ class LinsightWorkbenchImpl:
                     (
                         rel_dir,
                         f"- path: {path}\n  name: {name}\n  raw: {path.lstrip('/')}\n"
-                        "  note: Excel 原件，没有文本视图（不可 read_file）",
+                        "  note: Original do Excel, sem visão em texto (não use read_file)",
                         name,
                     )
                 )
@@ -1929,7 +1929,7 @@ class LinsightWorkbenchImpl:
                     (
                         rel_dir,
                         f"- path: {path}\n  name: {name}\n  raw: {path.lstrip('/')}\n"
-                        "  note: 图片原件，未能识别出文字，没有文本视图",
+                        "  note: Original da imagem; nenhum texto foi reconhecido e não há visão em texto",
                         name,
                     )
                 )
@@ -1940,12 +1940,12 @@ class LinsightWorkbenchImpl:
                 # the dual-track wording ("precise data, do not read_file") is wrong
                 # for it; it gets its own note and header clause.
                 has_image = True
-                ocr_note = "path 为空：图中没有识别出文字" if file.get("text_empty") else "path 是图中识别出的文字"
+                ocr_note = "path está vazio: nenhum texto foi reconhecido na imagem" if file.get("text_empty") else "path é o texto reconhecido na imagem"
                 records.append(
                     (
                         rel_dir,
                         f"- path: {path}\n  name: {name}\n  raw: {file['raw_workspace_path'].lstrip('/')}\n"
-                        f"  note: 图片；raw 是图片原件，{ocr_note}",
+                        f"  note: Imagem; raw é o original da imagem, {ocr_note}",
                         name,
                     )
                 )
@@ -1975,7 +1975,7 @@ class LinsightWorkbenchImpl:
                 item += f"\n  raw: {raw_path.lstrip('/')}"
             if cls._is_media_filename(name):
                 has_media = True
-                item += "\n  note: 音视频已 ASR 转写；path 为转写文本（.md），name 为原始上传文件名（非扩展名错误）"
+                item += "\n  note: Áudio/vídeo já transcrito por ASR; path é o texto transcrito (.md) e name é o nome original do envio (não é erro de extensão)"
             records.append((rel_dir, item, name))
 
         if not records:
@@ -1985,15 +1985,15 @@ class LinsightWorkbenchImpl:
         has_folder = any(rel_dir for rel_dir, _, _ in records)
         if has_folder:
             header_parts.append(
-                "说明（文件夹）：本次上传包含目录结构，下方按目录分组。目录层级是用户自己的组织方式，"
-                "常常带有分类/时间/版本等含义，理解与产出时请保留这一结构。"
-                '需要进一步定位时用 ls("/uploads/<目录>") 或 glob（如 "/uploads/**/*.xlsx"），不要假设文件不存在。\n'
+                "Nota (pastas): este envio inclui estrutura de diretórios, agrupada abaixo. A hierarquia é a organização do próprio usuário "
+                "e muitas vezes indica categoria, data ou versão; preserve essa estrutura ao compreender e produzir. "
+                'Para localizar mais, use ls("/uploads/<diretório>") ou glob (por exemplo "/uploads/**/*.xlsx") e não suponha que o arquivo não existe.\n'
             )
         if has_media:
             header_parts.append(
-                "说明（音视频）：<uploaded_files> 中 name 为 .mp3/.mp4 等原始上传名，"
-                "path 为平台 ASR 转写后的 .md 文本视图。请 read_file(path) 获取语音/视频内容；"
-                "这不是扩展名标注错误或误命名，勿在回复中声称「实际是文本文件」。\n"
+                "Nota (áudio/vídeo): em <uploaded_files>, name é o nome original do envio (.mp3/.mp4 etc.) e "
+                "path é a visão em texto .md depois da transcrição ASR da plataforma. Use read_file(path) para obter o conteúdo de áudio/vídeo; "
+                "isso não é erro de extensão nem nome incorreto, e não afirme na resposta que «na verdade é um arquivo de texto».\n"
             )
         # One ``说明：`` paragraph assembled from independent clauses, rather than a
         # block per file kind. The kinds co-occur freely (a dual-track xlsx, a
@@ -2005,62 +2005,62 @@ class LinsightWorkbenchImpl:
         detail_parts: list[str] = []
         if has_raw:
             detail_parts.append(
-                "path 指向可直接 read_file 的文本视图；raw 指向同名原件"
-                "（表格/文档的精确数据、单元格、样式、页面结构都在原件里）。"
+                "path aponta para a visão em texto que pode ser lida com read_file; raw aponta para o original de mesmo nome "
+                "(os dados precisos de planilha/documento, células, estilo e estrutura de página estão no original)."
             )
         if has_passthrough:
             detail_parts.append(
-                "部分条目的 path 与 raw 指向同一个文本原件（.csv/.py/.json 等）——"
-                "它本身就是最终格式，read_file 与代码工具都可直接使用，不必再去找「解析后的版本」。"
+                "Em alguns itens, path e raw apontam para o mesmo original em texto (.csv/.py/.json etc.) — "
+                "ele já é o formato final; read_file e as ferramentas de código podem usá-lo diretamente, sem procurar uma «versão analisada»."
             )
         if has_unparsed:
-            detail_parts.append("标注「解析失败」的条目在工作区只有二进制原件，不可 read_file。")
+            detail_parts.append("Os itens marcados como «análise falhou» só têm o original binário na área de trabalho e não devem ser lidos com read_file.")
         if has_binary_original:
             if has_code_interpreter:
                 detail_parts.append(
-                    "需要精确数值或做数据分析时，用 bisheng_code_interpreter 读原件"
-                    "（Excel 用 pandas/openpyxl，Word 用 python-docx，PDF 用 fitz），不要 read_file 二进制原件。"
-                    "raw 是相对当前工作目录的路径，在代码里直接用该相对路径打开。"
+                    "Quando precisar de valores precisos ou de análise de dados, leia o original com bisheng_code_interpreter "
+                    "(Excel com pandas/openpyxl, Word com python-docx, PDF com fitz) e não use read_file no original binário. "
+                    "raw é um caminho relativo ao diretório de trabalho atual; no código, abra diretamente esse caminho relativo."
                 )
             else:
                 # No code interpreter this run: the binary original is unusable, so
                 # do not send the model chasing it. Say what it CAN do instead.
                 detail_parts.append(
-                    "本次没有可用的代码执行工具，无法读取二进制原件——请基于文本视图作答，"
-                    "并在结论中说明受原件格式限制的部分。"
+                    "Nesta execução não há ferramenta de código e o original binário não pode ser lido — responda com a visão em texto "
+                    "e declare na conclusão o que ficou limitado pelo formato do original."
                 )
         elif (has_passthrough or has_sheet_original) and has_code_interpreter:
-            detail_parts.append("raw 是相对当前工作目录的路径，在代码里直接用该相对路径打开。")
+            detail_parts.append("raw é um caminho relativo ao diretório de trabalho atual; no código, abra diretamente esse caminho relativo.")
         if has_sheet_original:
             if has_code_interpreter:
                 detail_parts.append(
-                    "Excel 条目只有原件，用 bisheng_code_interpreter 读取："
-                    "先列出全部工作表名并查看每个表的前几行，确认表头在第几行（报表常有标题行或多行表头），"
-                    "再用 pandas.read_excel(raw, sheet_name=..., header=...) 读取；"
-                    "read_excel 默认只读第一个工作表。"
+                    "Os itens de Excel só têm o original; leia com bisheng_code_interpreter: "
+                    "primeiro liste todos os nomes de planilha e veja as primeiras linhas de cada uma, confirme em que linha está o cabeçalho (relatórios costumam ter linha de título ou cabeçalho em várias linhas) "
+                    "e depois leia com pandas.read_excel(raw, sheet_name=..., header=...); "
+                    "por padrão, read_excel lê só a primeira planilha."
                 )
             else:
                 # Prompt <-> tool lockstep: never point the model at a tool that is
                 # not bound. It cannot open the workbook at all, so it must say so.
                 detail_parts.append(
-                    "本次没有可用的代码执行器工具，无法读取 Excel 原件；"
-                    "不要猜测或编造表格内容，请明确告诉用户：需要添加代码执行器工具后才能分析这些 Excel 文件。"
+                    "Nesta execução não há ferramenta de execução de código e o original do Excel não pode ser lido; "
+                    "não adivinhe nem invente o conteúdo da planilha. Diga claramente ao usuário que é preciso adicionar a ferramenta de execução de código para analisar esses arquivos Excel."
                 )
         if detail_parts:
-            header_parts.append("说明：" + "".join(detail_parts) + "\n")
+            header_parts.append("Nota: " + "".join(detail_parts) + "\n")
         if has_image:
             image_parts = [
-                "说明（图片）：标注「图片」的条目，raw 是用户上传的图片原件本身。"
-                "把图片作为附件发送、插入文档/表格/演示/报告、或做裁剪压缩等处理时，直接使用 raw 路径"
-                "（代码里用该相对路径打开，markdown 里写 ![说明](raw)）；"
-                "path 只是图中文字的识别结果，不包含图片本身，不要把它当成图片，也不要据此认为用户上传的不是图片。"
+                "Nota (imagens): nos itens marcados como «imagem», raw é o original da imagem enviada pelo usuário. "
+                "Para enviar a imagem como anexo, inseri-la em documento/planilha/apresentação/relatório, ou recortar e compactar, use diretamente o caminho raw "
+                "(no código, abra esse caminho relativo; no markdown, escreva ![descrição](raw)); "
+                "path é só o resultado do reconhecimento do texto da imagem, não contém a imagem em si; não o trate como imagem e não conclua por isso que o usuário não enviou uma imagem."
             ]
             if supports_vision:
-                image_parts.append("需要看图片内容时可以 read_file(raw)。")
+                image_parts.append("Quando precisar ver o conteúdo da imagem, pode usar read_file(raw).")
             else:
                 image_parts.append(
-                    "本次模型不具备视觉能力，不要 read_file 图片原件；图片内容以 path 中识别出的文字为准，"
-                    "识别不到的内容不要猜测。"
+                    "O modelo desta execução não tem capacidade de visão; não use read_file no original da imagem. O conteúdo da imagem vale pelo texto reconhecido em path; "
+                    "não adivinhe o que não foi reconhecido."
                 )
             header_parts.append("".join(image_parts) + "\n")
         header = "".join(header_parts)
@@ -2095,7 +2095,7 @@ class LinsightWorkbenchImpl:
 
         chunks: list[str] = []
         for rel_dir, entries in cls._group_upload_records(records).items():
-            heading = f"[目录] /uploads/{rel_dir}/" if rel_dir else "[目录] /uploads/"
+            heading = f"[diretório] /uploads/{rel_dir}/" if rel_dir else "[diretório] /uploads/"
             chunks.append(heading + "\n" + "\n".join(text for text, _ in entries))
         return "\n".join(chunks)
 
@@ -2114,15 +2114,15 @@ class LinsightWorkbenchImpl:
             total += len(entries)
             ext_counts: dict[str, int] = {}
             for _, name in entries:
-                ext = os.path.splitext(name or "")[1].lower().lstrip(".") or "无扩展名"
+                ext = os.path.splitext(name or "")[1].lower().lstrip(".") or "sem extensão"
                 ext_counts[ext] = ext_counts.get(ext, 0) + 1
             types = "、".join(f"{ext}×{count}" for ext, count in sorted(ext_counts.items(), key=lambda kv: -kv[1]))
             path = f"/uploads/{rel_dir}/" if rel_dir else "/uploads/"
             lines.append(f"- dir: {path}\n  files: {len(entries)}\n  types: {types}")
         lines.append(
-            f"共 {total} 个文件，数量较多，此处只列目录概览。"
-            '用 ls("/uploads/<目录>") 列出具体文件名，用 glob（如 "/uploads/**/*.xlsx"）按类型定位，'
-            "再对需要的文件 read_file。"
+            f"Há {total} arquivos, quantidade alta; aqui só entra o resumo por diretório. "
+            'Use ls("/uploads/<diretório>") para listar os nomes e glob (por exemplo "/uploads/**/*.xlsx") para localizar por tipo; '
+            "depois use read_file nos arquivos necessários."
         )
         return "\n".join(lines)
 

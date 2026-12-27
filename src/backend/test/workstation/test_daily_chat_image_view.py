@@ -235,7 +235,7 @@ async def test_configured_vision_model_reads_pixels_without_view_image(monkeypat
     assert result.content == "ok"
     assert not result.tool_calls
     handed = "".join(str(m.content) for m in chat.stream_messages[0])
-    assert "图片查看结果：" in handed
+    assert "Resultado da visualização das imagens:" in handed
     assert "/bisheng/knowledge/images/1/2/c.png" in handed
     assert "data:image/png;base64,aaa" not in handed
     await runnable.ainvoke(question)

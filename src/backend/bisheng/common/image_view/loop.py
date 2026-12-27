@@ -12,22 +12,22 @@ from loguru import logger
 from bisheng.common.image_view.annotate import ImageRegistry
 from bisheng.common.image_view.tool import MAX_IMAGES_PER_TURN, TOOL_NAME
 
-IMAGE_VIEW_PROMPT_RULES = """# 查看图片
-1. `⟦img#N⟧` 只是锚点。文件名、alt、上下文、上一轮回答都不是图里的内容。像素在后面的 Viewed images 消息里。
-2. 哪些图符合问题，由你看完这些像素后判断。每张图都附有一行 `![](url)`，只把像素符合问题的那几行原样单独成行抄进回答；不符合的图不要抄它的 `![](url)`，也不要逐张说明。问「是否有」时，有就把对应的 `![](url)` 单独成行并只写一句结论，没有就只写没有。问内容时只描述符合的那张。不要先说有再改口，不要用反引号包住图片，不要抄参考资料里的引用标记。只问字段、走势、图意时只写文字。
-3. 不要写「我看不到图」，不要根据周围文字或历史编造图意。
-4. 给用户的回答里不要出现 `img#` 编号、`-6` 这类序号、文件路径、「第N张」，也不要解释张数限制或「请单独请求」。用户说的「第N张」是对话里已经展示过的图片，按展示顺序数，不是文档顺序。不要逐张辩驳序号。看完后用画面内容写一句结论，只附上这句对应的图片。"""
+IMAGE_VIEW_PROMPT_RULES = """# Ver imagens
+1. `⟦img#N⟧` é só uma âncora. Nome do arquivo, alt, contexto e a resposta anterior não são o conteúdo da imagem. Os pixels estão na mensagem Viewed images seguinte.
+2. Quais imagens correspondem à pergunta, você decide depois de ver esses pixels. Cada imagem traz uma linha `![](url)`; copie para a resposta, sozinha em uma linha e sem alteração, só as linhas cujo pixel corresponde à pergunta. Não copie o `![](url)` das imagens que não correspondem e não descreva cada uma. Se a pergunta for «há», e houver, coloque o `![](url)` correspondente sozinho em uma linha e escreva só uma frase de conclusão; se não houver, escreva só que não há. Se a pergunta for sobre o conteúdo, descreva só a imagem correspondente. Não diga primeiro que há e depois se corrija, não envolva a imagem em crases e não copie marcadores de citação do material de referência. Se a pergunta for só sobre campo, tendência ou sentido da imagem, escreva só texto.
+3. Não escreva «não consigo ver a imagem» e não invente o sentido da imagem a partir do texto ao redor ou do histórico.
+4. Na resposta ao usuário não apareçam números `img#`, índices como `-6`, caminhos de arquivo nem «a N-ésima imagem», e não explique limite de quantidade nem «peça em separado». Quando o usuário diz «a N-ésima imagem», trata-se das imagens já mostradas na conversa, contadas pela ordem de exibição, não pela ordem do documento. Não discuta o índice imagem por imagem. Depois de ver, escreva uma frase de conclusão com o conteúdo visual e anexe só a imagem correspondente a essa frase."""
 
 # Prior assistant turns that list many img# ids were almost always guessed from
 # filenames / surrounding text (no pixels). Keep short answers that cite 1–3 images.
 _CATALOG_IMG_MENTIONS = 5
 _NEED_PIXELS = re.compile(r"截图|界面|表单|字段|图里|走势|图表|这张图|图片写|看图|图上|图片")
-_USER_QUESTION_MARKERS = ("# 用户问题", "# User question")
+_USER_QUESTION_MARKERS = ("# Pergunta do usuário", "# 用户问题", "# User question")
 _USER_QUESTION_OPEN = "<user_question>"
 _USER_QUESTION_CLOSE = "</user_question>"
 _VIEWED_IMAGES_PREFIX = "Viewed images:"
 # Daily chat hands this note to the conversation model. It is not the user question.
-_VISION_NOTE_PREFIX = "图片查看结果："
+_VISION_NOTE_PREFIX = "Resultado da visualização das imagens:"
 # URL path tokens that match every knowledge markdown image; must not rank picks.
 _ASCII_SCORE_STOP = frozenset(
     {"viewed", "images", "image", "knowledge", "bisheng", "http", "https", "jpeg", "jpg", "png", "html"}

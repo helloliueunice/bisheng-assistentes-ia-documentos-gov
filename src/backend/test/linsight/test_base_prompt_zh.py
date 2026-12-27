@@ -67,7 +67,7 @@ async def test_model_sees_the_chinese_base_prompt_and_no_english_one(monkeypatch
 @pytest.mark.parametrize("unattended", [False, True])
 def test_step_zero_the_question_rule_points_at_exists(unattended):
     prompt = _build_linsight_system_prompt(True, unattended=unattended)
-    assert "\n0. 【" in prompt
+    assert "\n0. " in prompt
 
 
 def test_only_the_main_graph_gets_the_base_prompt():

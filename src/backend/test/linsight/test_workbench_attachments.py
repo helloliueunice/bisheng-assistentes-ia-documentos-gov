@@ -144,11 +144,11 @@ async def test_prepare_file_list_media_asr_pointer_note():
         ],
     )
     block = "\n".join(await LinsightWorkbenchImpl.prepare_file_list(sv))
-    assert "说明（音视频）" in block
-    assert "ASR 转写" in block
+    assert "Nota (áudio/vídeo)" in block
+    assert "transcrito por ASR" in block
     assert "name: 乔布斯_副本.MP3" in block
     assert "path: /uploads/乔布斯_副本.md" in block
-    assert "非扩展名错误" in block
+    assert "não é erro de extensão" in block
 
 
 async def test_prepare_file_list_media_and_docx_headers_both_present():
@@ -178,10 +178,10 @@ async def test_prepare_file_list_media_and_docx_headers_both_present():
         ],
     )
     block = "\n".join(await LinsightWorkbenchImpl.prepare_file_list(sv, has_code_interpreter=False))
-    assert "说明（音视频）" in block
+    assert "Nota (áudio/vídeo)" in block
     # The dual-track clause plus its no-code-interpreter degradation.
-    assert "raw 指向同名原件" in block
-    assert "无法读取二进制原件" in block
+    assert "raw aponta para o original de mesmo nome" in block
+    assert "original binário não pode ser lido" in block
 
 
 async def test_prepare_file_list_empty():
@@ -304,8 +304,9 @@ async def test_daily_file_ingest_failure_degrades_gracefully(monkeypatch):
     assert entry["valid"] is False
     assert entry["parsing_status"] == "failed"
     assert entry["file_id"] == "d1"
-    # real cause carried for diagnosis / user-facing message
-    assert "boom" in entry["error_message"]
+    # The public error is sanitized; the raw download cause stays in the logs.
+    assert entry["error_message"].startswith("Request failed; reference ")
+    assert "boom" not in entry["error_message"]
     # download failed -> nothing to fall back to -> nothing in the workspace
     assert not [k for (b, k) in fake_minio.store if k.startswith("workspace/svid1/uploads/")]
 

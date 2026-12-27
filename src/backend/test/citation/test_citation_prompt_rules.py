@@ -71,7 +71,7 @@ def test_ensure_citation_rules_leaves_a_prompt_with_literal_markers_untouched():
 
 
 def _locale_prompts():
-    for lang in ("zh-Hans", "en-US", "ja"):
+    for lang in ("zh-Hans", "en-US", "ja", "pt-BR"):
         path = _LOCALES_DIR / lang / "bs.json"
         if not path.is_file():
             continue

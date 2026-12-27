@@ -123,7 +123,7 @@ async def test_unrepairable_args_get_error_tool_message_and_one_jump_back_to_mod
     assert isinstance(tm, ToolMessage)
     assert tm.tool_call_id == "call_x" and tm.name == "ask_user" and tm.status == "error"
     assert INVALID_ARGS_MARKER in tm.content
-    assert "ask_user" in tm.content and "中文引号" in tm.content
+    assert "ask_user" in tm.content and "«»" in tm.content
     # The raw text is echoed back (capped) so the model can see what went wrong.
     assert "reason: 需要确认" in tm.content
 
@@ -230,9 +230,9 @@ def test_instance_names_are_role_distinct_and_register_no_tools():
 
 def test_prompt_and_tool_doc_forbid_english_double_quotes_in_ask_user_text():
     prompt = agent_factory._build_linsight_system_prompt(False)
-    assert "不要出现英文双引号" in prompt
-    assert "中文引号「」" in prompt
-    assert "不要使用英文双引号" in agent_factory.ask_user.description
+    assert "não use aspas duplas inglesas" in prompt
+    assert "«»" in prompt
+    assert "Não use aspas duplas inglesas" in agent_factory.ask_user.description
 
 
 # --------------------------------------------------------------------------- graph wiring

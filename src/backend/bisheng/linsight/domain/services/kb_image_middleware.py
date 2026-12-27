@@ -51,12 +51,12 @@ from bisheng.common.image_view.loop import IMAGE_VIEW_PROMPT_RULES
 from bisheng.common.image_view.tool import MAX_IMAGES_PER_TURN, TOOL_NAME, ViewImageArgs
 
 VIEW_IMAGE_GUIDE = (
-    "以上规则只在检索结果里出现图片编号时适用。检索结果里图片后面的 `⟦img#N⟧` 是图片编号。需要知道图片里的内容时，调用 "
-    f"{TOOL_NAME}(image_ids=[...]) 查看对应编号的图片，一次最多 {MAX_IMAGES_PER_TURN} 张；"
-    "不需要图片内容的问题不要调用。本节只说明如何查看图片，不改变上文其它任何要求。"
+    "As regras acima só valem quando o resultado da busca trouxer número de imagem. O `⟦img#N⟧` depois da imagem no resultado é o número dela. Quando precisar saber o conteúdo da imagem, chame "
+    f"{TOOL_NAME}(image_ids=[...]) para ver a imagem do número correspondente, no máximo {MAX_IMAGES_PER_TURN} por vez; "
+    "não chame se a pergunta não precisar do conteúdo da imagem. Esta seção só explica como ver imagens e não altera nenhuma outra exigência acima."
 )
-VISION_NOTE_PREFIX = "图片查看结果："
-VISION_UNAVAILABLE = "图片查看模型暂时不可用，无法读取这些图片的内容。请如实告诉用户，不要根据周围文字猜测图片内容。"
+VISION_NOTE_PREFIX = "Resultado da visualização das imagens: "
+VISION_UNAVAILABLE = "O modelo de visualização de imagens está temporariamente indisponível e não foi possível ler o conteúdo destas imagens. Diga isso ao usuário com clareza e não adivinhe o conteúdo a partir do texto ao redor."
 
 _ANCHOR = "⟦img#"
 _VIEWED_RE = re.compile(r"Viewed (img#\d+)")

@@ -1,28 +1,28 @@
 {
-  "title": "Org Sync",
+  "title": "Sincronização da organização",
   "loading": "Carregando...",
-  "emptyHint": "Linhas aparecem após as chamadas de gateway sincronizam APIs e o servidor limpa um log.",
+  "emptyHint": "Ainda não há registros de sincronização do gateway. Os registros aparecem depois que o gateway chama as APIs de sincronização e o servidor grava um registro.",
   "providers": {
-    "wecom": "WeChat Trabalho",
+    "wecom": "WeChat Work",
     "feishu": "Feishu",
     "dingtalk": "DingTalk",
-    "generic_api": "API REST Genérico"
+    "generic_api": "API REST genérica"
   },
   "runStatus": {
-    "running": "Correr",
+    "running": "Em execução",
     "success": "Sucesso",
     "partial": "Parcial",
-    "failed": "Falha"
+    "failed": "Falhou"
   },
   "syncStatus": {
     "idle": "Ocioso",
-    "running": "Correr"
+    "running": "Em execução"
   },
   "triggerType": {
     "manual": "Manual"
   },
   "columns": {
-    "time": "Fim do tempo",
+    "time": "Horário de término",
     "status": "Status",
     "deptSummary": "Departamentos",
     "memberSummary": "Membros",
@@ -32,12 +32,12 @@
     "actions": "Ações"
   },
   "actions": {
-    "create": "Novo Config",
+    "create": "Nova configuração",
     "edit": "Editar",
     "delete": "Excluir",
-    "test": "Ensaio",
-    "execute": "Corra agora",
-    "viewLogs": "Logs",
+    "test": "Testar",
+    "execute": "Executar agora",
+    "viewLogs": "Registros",
     "viewDetail": "Detalhes",
     "save": "Salvar",
     "cancel": "Cancelar",
@@ -46,66 +46,66 @@
     "remove": "Remover"
   },
   "form": {
-    "provider": "Fornecedor"
+    "provider": "Provedor"
   },
   "dialog": {
-    "createTitle": "Novo Sin Sin Sin Sincronizar Config"
+    "createTitle": "Nova configuração de sincronização"
   },
   "wecom": {
-    "corpid": "ID da Corporação",
-    "corpsecret": "Corp Secret"
+    "corpid": "ID da empresa",
+    "corpsecret": "Segredo da empresa"
   },
   "feishu": {
     "appId": "ID do aplicativo"
   },
   "generic": {
-    "apiKey": "Chave API (opcional)",
+    "apiKey": "Chave de API (opcional)",
     "apiKeyPlaceholder": "Chave de autenticação (se necessário)"
   },
   "validation": {
-    "nameRequired": "O nome de config é necessário"
+    "nameRequired": "O nome da configuração é obrigatório"
   },
   "testConnection": {},
   "confirmExecute": {
-    "title": "Agora você pode executar a sincronização?",
-    "desc": "A sincronização “{{name}}” irá buscar os últimos departamentos e membros; dados relacionados podem mudar durante a execução."
+    "title": "Executar a sincronização agora?",
+    "desc": "A sincronização de “{{name}}” buscará os departamentos e membros mais recentes; os dados relacionados podem mudar durante a execução."
   },
   "confirmDelete": {
-    "title": "Apagar esta configuração?",
-    "desc": "Após a exclusão de “{{name}}” futuras sincronizações param. Dados previamente sincronizados são mantidos."
+    "title": "Excluir esta configuração?",
+    "desc": "Depois de excluir “{{name}}”, as sincronizações futuras serão interrompidas. Os dados já sincronizados serão mantidos."
   },
   "executeSuccess": {
-    "title": "Trabalho de sincronização despachado",
-    "desc": "Em execução no fundo. Verifique o log de sincronização para o progresso."
+    "title": "Tarefa de sincronização enviada",
+    "desc": "Em execução em segundo plano. Consulte o registro de sincronização para acompanhar o progresso."
   },
-  "createSuccess": "config criado",
-  "updateSuccess": "Config atualizado",
-  "deleteSuccess": "Config excluído",
+  "createSuccess": "Configuração criada",
+  "updateSuccess": "Configuração atualizada",
+  "deleteSuccess": "Configuração excluída",
   "syncLog": {
-    "title": "Registro de Sincronização  {{name}}",
+    "title": "Registro de sincronização · {{name}}",
     "status": "Status",
-    "startTime": "Iniciar",
-    "endTime": "Fim",
-    "empty": "Nenhum histórico de sincronização ainda"
+    "startTime": "Início",
+    "endTime": "Término",
+    "empty": "Ainda não há histórico de sincronização"
   },
   "gatewayDetail": {
-    "title": "Registro de sincronização Gateway",
+    "title": "Registro de sincronização do gateway",
     "status": "Resultado",
-    "configId": "ID Confifig",
-    "startTime": "Iniciar",
-    "endTime": "Fim",
-    "counterHint": "“”  membros com login-sync bem-sucedido neste lote; “+” criado / “” desativado / “” reativado são geralmente 0 para um único impulso gateway.",
-    "batchSummaryTitle": "Resumo do lote (portal  bisheng)",
-    "batchSummaryLine": "OK {{ok}} / falhou {{fail}}; membros cuja carga útil listados departamentos líderes {{leaders}}; departamentos upsert {{deptUpsert}}, remover {{deptRemove}}.",
-    "errorsTitle": "Erros & avisos",
+    "configId": "ID da configuração",
+    "startTime": "Início",
+    "endTime": "Término",
+    "counterHint": "“~” = membros com sincronização de login bem-sucedida neste lote; “+” criados / “🚫” desativados / “↻” reativados costumam ser 0 em um único envio do gateway.",
+    "batchSummaryTitle": "Resumo do lote (gateway → bisheng)",
+    "batchSummaryLine": "Membros OK {{ok}} / com falha {{fail}}; membros cujo payload listou departamentos de liderança {{leaders}}; departamentos upsert {{deptUpsert}}, remoção {{deptRemove}}.",
+    "errorsTitle": "Erros e avisos",
     "colType": "Tipo",
     "colExternalId": "ID externo",
     "colMessage": "Mensagem"
   },
   "pagination": {
-    "total": "{{total}} total",
+    "total": "{{total}} no total",
     "pageOf": "Página {{page}} / {{maxPage}}",
     "prev": "Anterior",
-    "next": "Próximo"
+    "next": "Próxima"
   }
 }

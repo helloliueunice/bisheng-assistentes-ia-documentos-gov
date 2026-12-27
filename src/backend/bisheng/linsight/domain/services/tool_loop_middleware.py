@@ -57,7 +57,7 @@ _KB_TOOL_NAME = "search_knowledge_base"
 _SALVAGE_ANALYSIS_CAP = 8000
 _SALVAGE_KB_PER_CAP = 800
 _SALVAGE_KB_TOTAL_CAP = 4000
-_TRUNCATION_NOTE = "\n\n…（内容较长，已截断）"
+_TRUNCATION_NOTE = "\n\n…(conteúdo longo; foi truncado)"
 
 # Repeating these is protocol, not a loop. ``ask_user`` parks on a langgraph
 # interrupt: resuming from a checkpoint replays a same-shaped call, and treating that
@@ -77,14 +77,14 @@ _REPEAT_LENIENT_MULTIPLIER = 3
 # point that greedy decoding can never leave on its own. A monotonically changing
 # line at the tail is what breaks the recurrence; restating the facts alone would not.
 _REPEAT_HINT = (
-    "⚠️ 你已经连续第 {count} 次提交**完全相同**的 {tools} 调用（参数逐字节一致），"
-    "得到的也是同一个结果。再提交一次仍然不会有任何变化，请立刻改变做法：\n"
-    "1) 若上一条工具结果提示「Tool result too large … saved in the filesystem at "
-    "/large_tool_results/…」，说明结果**已经产生**、只是没有直接展示：用 read_file 读取那个路径"
-    "取回内容，或用 grep 在 /large_tool_results/ 下按关键字定位。**不要重跑产生它的那次调用。**\n"
-    "2) 若是代码执行：不要再提交同一段脚本。减少 print 的输出量（只打印你真正需要的部分），"
-    "或把大段输出写进 scratch/ 下的文件，再用 read_file 分块读取。\n"
-    "3) 若这一步确实无法推进，就跳过它，用已经掌握的材料完成交付，并在收尾时说明这一点。"
+    "⚠️ Você já enviou pela {count}ª vez seguida a chamada **exatamente igual** de {tools} (parâmetros idênticos byte a byte) "
+    "e obteve o mesmo resultado. Enviar de novo não mudará nada; mude o procedimento imediatamente:\n"
+    "1) Se o resultado anterior da ferramenta indicar «Tool result too large … saved in the filesystem at "
+    "/large_tool_results/…», o resultado **já foi produzido** e só não foi mostrado por inteiro: use read_file nesse caminho "
+    "para recuperar o conteúdo, ou use grep em /large_tool_results/ pela palavra-chave. **Não execute de novo a chamada que o gerou.**\n"
+    "2) Se for execução de código: não envie de novo o mesmo script. Reduza o volume de print (imprima só o que realmente precisa) "
+    "ou grave a saída longa em um arquivo sob scratch/ e leia em partes com read_file.\n"
+    "3) Se este passo realmente não puder avançar, pule-o, conclua a entrega com o material já obtido e explique isso no encerramento."
 )
 
 
@@ -338,19 +338,19 @@ def _is_pure_failure_run(messages: list, count: int) -> bool:
 def _corrective_hint(tool_name: str | None) -> str:
     if tool_name in ("write_file", "edit_file"):
         return (
-            "⚠️ 你已连续多次调用 write_file 失败。最可能的原因是要写入的内容过长，导致 content 参数在传输中被截断、"
-            "解析后丢失。请立刻改用「分段写入」：先用 write_file 写入文档的第一部分（务必在**同一次**调用里把该部分的"
-            "完整文本放进 content 参数），随后用 edit_file 逐段追加后续内容。不要再用空参数或仅 file_path 调用 write_file。"
+            "⚠️ As chamadas de write_file falharam várias vezes seguidas. A causa mais provável é conteúdo longo demais, com o parâmetro content truncado no transporte e "
+            "perdido na análise. Passe imediatamente à «gravação em partes»: primeiro grave com write_file a primeira parte do documento (coloque o texto completo dessa parte no parâmetro content **na mesma** chamada) "
+            "e depois acrescente o restante, parte por parte, com edit_file. Não chame write_file de novo com parâmetros vazios ou só com file_path."
         )
     if tool_name:
         return (
             # Name the causes the error text itself reports: on 2026-10-23 (svid 4c85fb69)
             # the misses were wrong paths, and "check required fields" pointed away from them.
-            f"⚠️ 你已连续多次调用 {tool_name} 失败。请先读上面报错里给出的原因再修正："
-            "报文件不存在时核对路径，报参数错误时补全必填项；"
-            "不要重复完全相同的错误调用。若无法修正，请换一种方式完成该步骤。"
+            f"⚠️ As chamadas de {tool_name} falharam várias vezes seguidas. Leia primeiro o motivo informado no erro acima e só então corrija: "
+            "se o erro disser que o arquivo não existe, confira o caminho; se disser que o parâmetro está errado, complete os campos obrigatórios; "
+            "não repita a mesma chamada com erro. Se não for possível corrigir, conclua este passo de outro modo."
         )
-    return "⚠️ 你已连续多次工具调用失败。请修正参数后再试，不要重复相同的错误调用。"
+    return "⚠️ As chamadas de ferramenta falharam várias vezes seguidas. Corrija os parâmetros e tente de novo; não repita a mesma chamada com erro."
 
 
 def _digest_snippets(snippets: list[str], per_cap: int, total_cap: int) -> str:
@@ -358,7 +358,7 @@ def _digest_snippets(snippets: list[str], per_cap: int, total_cap: int) -> str:
     used = 0
     for snip in snippets:
         if used >= total_cap:
-            out.append("…（其余检索结果已省略）")
+            out.append("…(os demais resultados da busca foram omitidos)")
             break
         chunk = _cap(snip, min(per_cap, total_cap - used))
         out.append(chunk)

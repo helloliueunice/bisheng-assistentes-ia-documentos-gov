@@ -48,23 +48,23 @@ from bisheng.core.cache.redis_manager import get_redis_client
 # user ("文中数字均带 [Sn] 来源标注"), which the converter cannot resolve. The
 # header also says who is speaking, because this arrives as a user-role message.
 SOURCE_TABLE_HEADER = (
-    "【系统提供的来源编号表，不是用户发言，不要向用户提及这张表】写正文时在句末标编号，例如：……市占率为 31%。[S3]"
+    "【Tabela de números de fonte fornecida pelo sistema; não é fala do usuário e não deve ser mencionada a ele】Ao escrever o texto, marque o número no fim da frase, por exemplo: ……a participação de mercado foi de 31%.[S3]"
 )
-SOURCE_TABLE_OVERFLOW_LINE = "其余编号见检索结果。"
+SOURCE_TABLE_OVERFLOW_LINE = "Os demais números estão no resultado da busca."
 _TITLE_MAX_CHARS = 40
-_TYPE_LABEL_WEB = "网页"
-_TYPE_LABEL_KB = "知识库"
+_TYPE_LABEL_WEB = "página"
+_TYPE_LABEL_KB = "base de conhecimento"
 
 # Labels every injected text as a system note. Without it the source table,
 # appended on EVERY call, was read as the newest user turn: on 120 (qwen-max,
 # 2026-11-17) 2 of 3 identical runs ended with a reply to the table ("了解了，本轮
 # 可用的来源编号为 S1 和 S2……请告知我具体的任务目标") instead of the task summary.
-SYSTEM_NOTE_PREFIX = "【系统附注：以下由系统自动附加，不是用户的新消息，无需回复；继续完成用户最初交代的任务】"
+SYSTEM_NOTE_PREFIX = "【Nota do sistema: o texto abaixo foi anexado automaticamente, não é uma nova mensagem do usuário e não precisa de resposta; continue a tarefa pedida originalmente】"
 
 NUDGE_TEMPLATE = (
-    "【系统提醒，不是用户的新消息】output/{basename} 已写入成功，但正文没有来源编号。"
-    "请用 edit_file 在依据检索资料的句子末尾补上来源编号，例如 [S3]（编号见来源表），不要重写整份文件；"
-    "补完后按用户最初的任务正常收尾。"
+    "【Lembrete do sistema; não é uma nova mensagem do usuário】output/{basename} foi gravado, mas o texto não tem número de fonte. "
+    "Use edit_file para acrescentar o número no fim das frases baseadas em material recuperado, por exemplo [S3] (os números estão na tabela de fontes), sem reescrever o arquivo inteiro; "
+    "depois disso, encerre normalmente conforme a tarefa original do usuário."
 )
 NUDGE_LOG_PREFIX = "[linsight-citation-nudge]"
 

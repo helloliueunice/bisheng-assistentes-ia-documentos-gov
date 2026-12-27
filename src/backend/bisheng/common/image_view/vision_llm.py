@@ -48,24 +48,24 @@ RETRIEVE_BEFORE_VIEW_RULES = (
 # Daily chat uses the Image View builtin model after retrieval, so the chat
 # model must not be told to call view_image.
 CONFIGURED_RETRIEVE_RULES = (
-    "知识库文件不在代码执行器工作目录。"
-    "用户问知识库中的截图 / 界面 / 图片时，必须先调用 search_knowledge_bases，"
-    "不要用代码执行器查找或抽取这些 PDF。"
-    "检索返回的 markdown 图会带 ⟦img#N⟧，看图由图片查看模型完成。"
+    "Os arquivos da base de conhecimento não estão no diretório de trabalho do executor de código. "
+    "Quando o usuário perguntar sobre captura, interface ou imagem da base de conhecimento, chame primeiro search_knowledge_bases "
+    "e não use o executor de código para localizar ou extrair esses PDFs. "
+    "As imagens markdown devolvidas pela busca trazem ⟦img#N⟧; a leitura da imagem fica a cargo do modelo de visualização."
 )
 _SYNTHETIC_RETRIEVE_ID = "search_kb_forced"
 # The image model only reports pixels. It must not answer the user or talk about tools.
 _VISION_OBSERVER_RULES = (
-    "你只负责看图，不是对用户说话的模型。"
-    "只写符合问题的画面，并把应展示的 ![](url) 原样单独成行。"
-    "不要回答生成文件、导出文档、调用工具这类要求，也不要说自己没有工具。"
+    "Você só observa imagens; não é o modelo que fala com o usuário. "
+    "Escreva só o conteúdo visual que corresponde à pergunta e copie, sozinho em uma linha, o ![](url) que deve ser mostrado. "
+    "Não responda a pedidos de gerar arquivo, exportar documento ou chamar ferramenta, e não diga que não tem ferramentas."
 )
 _VISION_NOTE_TAIL = (
-    "以上是图片查看模型看完像素后的记录，不是给用户的回复。"
-    "请你回答用户。需要生成或导出文件时调用已有工具。"
-    "是否展示图片由你按用户的问题决定：要展示哪张，就把记录里它的 ![](url) 原样单独成行写进回答，"
-    "或者单独一行只写它的 img#N；不展示就都不写。"
-    "回答里说「图片如下」「这是第一张图片」时，必须紧接着写出对应的图片行，系统不会替你补图。"
+    "Este é o registro do modelo de visualização depois de ver os pixels; não é a resposta ao usuário. "
+    "Responda ao usuário. Quando precisar gerar ou exportar arquivo, chame as ferramentas já disponíveis. "
+    "Cabe a você decidir, pela pergunta do usuário, se mostra a imagem: para mostrar uma, copie o ![](url) dela do registro, sozinho em uma linha, na resposta, "
+    "ou escreva só o img#N dela em uma linha; se não for mostrar, não escreva nenhum dos dois. "
+    "Se a resposta disser «a imagem abaixo» ou «esta é a primeira imagem», escreva em seguida a linha da imagem correspondente; o sistema não completa a imagem por você."
 )
 
 

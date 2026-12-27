@@ -210,7 +210,7 @@ async def test_unparsed_file_announced_instead_of_hidden():
     block = (await Impl.prepare_file_list(session_with(files), has_code_interpreter=True))[0]
 
     assert "/uploads/TDS-33kv SA.pdf" in block
-    assert "不可 read_file" in block
+    assert "não use read_file" in block
     assert "bisheng_code_interpreter" in block
 
 
@@ -236,7 +236,7 @@ async def test_pointer_block_omits_unbound_code_interpreter():
 
     assert "raw: uploads/销售数据.xlsx" in block  # still disclosed
     assert "bisheng_code_interpreter" not in block
-    assert "没有可用的代码执行工具" in block
+    assert "não há ferramenta de código" in block
 
 
 # --------------------------------------------------------------------------
@@ -298,7 +298,7 @@ async def test_pointer_block_announces_unsupported_type():
     block = (await Impl.prepare_file_list(session_with(files), has_code_interpreter=True))[0]
 
     assert "访谈录音.mp3" in block
-    assert "无法解析" in block
+    assert "não pode ser analisado" in block
 
 
 def test_content_type_is_platform_independent():
@@ -456,11 +456,11 @@ async def test_pointer_block_tells_the_truth_about_passthrough():
     ]
     block = (await Impl.prepare_file_list(session_with(files), has_code_interpreter=True))[0]
 
-    assert "path 与 raw 指向同一个文本原件" in block
+    assert "path e raw apontam para o mesmo original em texto" in block
     # The dual-track wording ends in "do not read_file the original", which would
     # be exactly wrong here.
-    assert "不要 read_file 二进制原件" not in block
-    assert "解析失败" not in block
+    assert "não use read_file no original binário" not in block
+    assert "análise falhou" not in block
 
 
 async def test_pointer_block_keeps_one_explanation_paragraph():
@@ -492,10 +492,10 @@ async def test_pointer_block_keeps_one_explanation_paragraph():
     ]
     block = (await Impl.prepare_file_list(session_with(files), has_code_interpreter=True))[0]
 
-    assert block.count("说明：") == 1
-    assert "raw 指向同名原件" in block
-    assert "path 与 raw 指向同一个文本原件" in block
-    assert "只有二进制原件" in block
+    assert block.count("Nota: ") == 1
+    assert "raw aponta para o original de mesmo nome" in block
+    assert "path e raw apontam para o mesmo original em texto" in block
+    assert "só existe o original binário" in block
 
 
 async def test_passthrough_inside_a_folder_upload_keeps_the_tree():

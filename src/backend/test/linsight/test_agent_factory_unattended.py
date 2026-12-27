@@ -46,11 +46,11 @@ def test_unattended_prompt_never_mentions_asking(flags):
         flags.pop("has_knowledge_base", False), unattended=True, **flags
     )
     assert "ask_user" not in prompt
-    assert "先澄清" not in prompt
-    assert "向用户的提问" not in prompt
+    assert "Esclareça antes de agir" not in prompt
+    assert "as perguntas ao usuário" not in prompt
     assert agent_factory._UNATTENDED_STEP_ZH.strip() in prompt
-    assert "所做假设" in prompt
-    assert "按任务描述要求的输出格式产出" in prompt
+    assert "Hipóteses adotadas" in prompt
+    assert "Produza no formato de saída pedido na descrição da tarefa" in prompt
 
 
 def test_template_markers_are_all_present():
@@ -62,7 +62,7 @@ def test_template_markers_are_all_present():
 def test_caller_instructions_are_layered_under_platform_rules():
     prompt = agent_factory._with_caller_instructions("BASE", "只看合同第三章")
     assert prompt.startswith("BASE")
-    assert "以平台规则为准" in prompt
+    assert "prevalecem as regras da plataforma" in prompt
     assert prompt.endswith("只看合同第三章")
     assert agent_factory._with_caller_instructions("BASE", None) == "BASE"
 

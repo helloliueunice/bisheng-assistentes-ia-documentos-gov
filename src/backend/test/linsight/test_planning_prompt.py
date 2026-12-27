@@ -28,12 +28,12 @@ from bisheng.linsight.domain.services.agent_factory import (
 )
 from bisheng.linsight.domain.services.inbox_middleware import InboxMiddleware
 
-STEER_PHRASE = "用户在执行中发来新要求时，先调用 write_todos 更新计划，再继续"
-REWRITE_ON_REQUEST = "只有用户要求时才改写"
-UNCONDITIONAL_NO_REWRITE = "不改写已有文案"
-SCOPE_PHRASE = "不改变上文其它任何要求"
+STEER_PHRASE = "Quando o usuário enviar um novo pedido durante a execução, chame write_todos para atualizar o plano e só então continue"
+REWRITE_ON_REQUEST = "só reescreva o texto de um item quando o usuário pedir"
+UNCONDITIONAL_NO_REWRITE = "não reescreva o texto já existente"
+SCOPE_PHRASE = "não altera nenhuma outra exigência acima"
 # The existing ask_user constraint against fixed-count examples (linsight/AGENTS.md).
-NO_FIXED_COUNT = ("不设固定数目", "示例只示意问法，问题数量仍按实际缺口增减")
+NO_FIXED_COUNT = ("não há número fixo", "o exemplo só ilustra a forma de perguntar; a quantidade continua seguindo as lacunas reais")
 
 VARIANTS = [
     {"has_knowledge_base": False},
@@ -57,7 +57,7 @@ def test_prompt_allows_rewrite_on_user_request(variant: dict):
     tool_line = next(line for line in prompt.splitlines() if line.startswith("- write_todos(todos)"))
     assert REWRITE_ON_REQUEST in tool_line
     # Items the user did not ask about keep their text exactly (row ids follow the text).
-    assert "逐字不变" in prompt
+    assert "idêntico caractere por caractere" in prompt
 
 
 @pytest.mark.parametrize("variant", VARIANTS)
@@ -68,13 +68,13 @@ def test_prompt_requires_plan_update_on_steer(variant: dict):
     steer_line = next(line for line in prompt.splitlines() if STEER_PHRASE in line)
     # Scoped to the plan: it says it changes nothing else, and never claims precedence.
     assert SCOPE_PHRASE in steer_line
-    for banned in ("最高优先", "优先级最高", "覆盖之前", "覆盖上文", "忽略上文"):
+    for banned in ("prioridade máxima", "prevalece sobre", "ignore o texto acima"):
         assert banned not in steer_line, banned
     # Work already done is kept.
-    assert "已完成的条目" in steer_line
+    assert "itens já concluídos" in steer_line
     assert "output/" in steer_line
     # It lives in the workflow, after the planning step and before the deliverable step.
-    assert prompt.index("1. 【规划】") < prompt.index(STEER_PHRASE) < prompt.index("3. 【产出交付物】")
+    assert prompt.index("1. Planejamento") < prompt.index(STEER_PHRASE) < prompt.index("3. Produzir o entregável")
 
 
 def test_prompt_keeps_no_fixed_count_rule():
@@ -84,11 +84,11 @@ def test_prompt_keeps_no_fixed_count_rule():
         assert phrase in prompt, phrase
     # The new text itself carries no numbered example ("第 3 步改成…") a model could copy.
     added = [
-        line for line in prompt.splitlines() if STEER_PHRASE in line or REWRITE_ON_REQUEST in line or "逐字不变" in line
+        line for line in prompt.splitlines() if STEER_PHRASE in line or REWRITE_ON_REQUEST in line or "idêntico caractere por caractere" in line
     ]
     assert added
     for line in added:
-        assert not re.search(r"第\s*\d+\s*[步项条]", line), line
+        assert not re.search(r"passo\s*\d+", line, flags=re.IGNORECASE), line
 
 
 @pytest.mark.parametrize("variant", VARIANTS + [{"has_knowledge_base": False, "unattended": True}])
@@ -113,7 +113,7 @@ def test_steered_prompt_differs_only_in_the_plan_lines():
 
 
 DIRECT_TOOLS = frozenset({"ask_user", "write_file", "read_file", "edit_file", "ls", "glob", "grep", "task"})
-DIRECT_STEER_PHRASE = "回答过程中用户可能发来新消息"
+DIRECT_STEER_PHRASE = "Durante a resposta o usuário pode enviar uma nova mensagem"
 
 
 def test_direct_prompt_mentions_mid_run_messages_only_with_inbox():
@@ -123,9 +123,9 @@ def test_direct_prompt_mentions_mid_run_messages_only_with_inbox():
     assert DIRECT_STEER_PHRASE not in plain
     assert steered.count(DIRECT_STEER_PHRASE) == 1
     line = next(line for line in steered.splitlines() if DIRECT_STEER_PHRASE in line)
-    assert "不改变其它要求" in line
+    assert "não altera as demais exigências" in line
     # The direct profile has no plan: no plan words leak in.
-    for word in ("write_todos", "待办", "计划"):
+    for word in ("write_todos", "afazeres", "plano"):
         assert word not in line, word
     assert [line for line in steered.splitlines() if line not in plain.splitlines()] == [line]
 

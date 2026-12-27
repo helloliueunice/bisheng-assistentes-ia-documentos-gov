@@ -288,6 +288,13 @@ async def test_foreign_affiliation_form_cannot_apply_a_context_role(directory_db
     monkeypatch.setattr(UserGroupDao, "aget_user_group", AsyncMock(return_value=[]))
     monkeypatch.setattr(UserGroupDao, "aget_user_admin_group", AsyncMock(return_value=[]))
     monkeypatch.setattr(service.DepartmentService, "_manageable_group_options", AsyncMock(return_value=[]))
+    # Unit tests do not boot the FGA permission runtime. After the admin role is
+    # removed, the target is not a global super-admin; the form itself is what
+    # this case checks.
+    monkeypatch.setattr(
+        "bisheng.utils.http_middleware._check_is_global_super",
+        AsyncMock(return_value=False),
+    )
     token = selected(3)
     try:
         async with organization_directory_scope():

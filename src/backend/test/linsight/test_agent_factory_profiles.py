@@ -35,7 +35,7 @@ from bisheng.linsight.domain.services.base_prompt import (
 )
 from bisheng.linsight.domain.services.workspace_backend import WorkspaceBackend
 
-PLAN_WORDS = ("write_todos", "待办", "【规划】")
+PLAN_WORDS = ("write_todos", "afazeres", "Planejamento")
 FILE_TOOLS = {"ls", "read_file", "write_file", "edit_file", "glob", "grep"}
 
 
@@ -217,7 +217,7 @@ async def test_planned_has_todos(monkeypatch: pytest.MonkeyPatch, tmp_path):
 
     for model in (explicit, default):
         assert "write_todos" in model.bound_tool_names
-        assert "1. 【规划】调用 write_todos" in model.system_texts[0]
+        assert "1. Planejamento. Chame write_todos" in model.system_texts[0]
         assert model.system_texts[0].count(LINSIGHT_BASE_PROMPT_ZH) == 1
     # Omitting the argument is the planned profile, byte for byte.
     assert default.system_texts[0] == explicit.system_texts[0]
@@ -288,7 +288,7 @@ async def test_source_table_is_for_deep_research_only(monkeypatch: pytest.Monkey
     monkeypatch.setattr(source_mod, "get_redis_client", AsyncMock(side_effect=ConnectionError("no redis")))
 
     def _has_table(model: _ScriptedModel) -> bool:
-        return any(str(m.content).startswith(source_mod.SOURCE_TABLE_HEADER) for call in model.inputs for m in call)
+        return any(source_mod.SOURCE_TABLE_HEADER in str(m.content) for call in model.inputs for m in call)
 
     seen: dict[str, _ScriptedModel] = {}
     for profile in ("direct", "planned"):
@@ -308,9 +308,9 @@ async def test_source_table_is_for_deep_research_only(monkeypatch: pytest.Monkey
         *(m.system_texts[0] for m in seen.values()),
     ):
         assert "[Sn]" not in text
-    assert "来源表" not in agent_factory._DIRECT_CITATION_TAIL_HANDLES_ZH
+    assert "tabela de fontes" not in agent_factory._DIRECT_CITATION_TAIL_HANDLES_ZH
     # The daily rules only cover the reply; the tail is what asks for handles in a file.
-    assert "交付物" in agent_factory._DIRECT_CITATION_TAIL_HANDLES_ZH
+    assert "entregável" in agent_factory._DIRECT_CITATION_TAIL_HANDLES_ZH
 
 
 async def test_ask_user_in_both_profiles(monkeypatch: pytest.MonkeyPatch, tmp_path):
@@ -318,7 +318,7 @@ async def test_ask_user_in_both_profiles(monkeypatch: pytest.MonkeyPatch, tmp_pa
         model = await _run(monkeypatch, tmp_path, profile=profile, tools=ALL_BUSINESS_TOOLS)
         assert "ask_user" in model.bound_tool_names, profile
         assert "ask_user(reason, questions)" in model.system_texts[0], profile
-        assert "# 如何填写 ask_user" in model.system_texts[0], profile
+        assert "# Como preencher ask_user" in model.system_texts[0], profile
 
 
 async def test_unattended_has_no_ask_user(monkeypatch: pytest.MonkeyPatch, tmp_path):
@@ -336,8 +336,8 @@ async def test_unattended_has_no_ask_user(monkeypatch: pytest.MonkeyPatch, tmp_p
         # The static language tail lists "questions to the user" among the things
         # written in the user's language; the profile's own prompt must not.
         own_prompt = system_text.split(agent_factory._LINSIGHT_LANGUAGE_DIRECTIVE_ZH)[0]
-        assert "向用户的提问" not in own_prompt, profile
-        assert "所做假设" in system_text, profile
+        assert "as perguntas ao usuário" not in own_prompt, profile
+        assert "Hipóteses adotadas" in system_text, profile
         assert "CALLER-INSTRUCTIONS" in system_text, profile
 
 
@@ -437,7 +437,7 @@ async def test_custom_system_prompt_leads_both_profiles(monkeypatch: pytest.Monk
     model = await _run(monkeypatch, tmp_path, profile=profile, custom_system_prompt=persona)
 
     system_text = model.system_texts[0]
-    assert system_text.startswith("# 助手设定（由管理员配置）")
+    assert system_text.startswith("# Definição do assistente (configurada pelo administrador)")
     assert system_text.count(persona) == 1
     assert "你是工作台助手" not in system_text
     assert "你是深度研究任务智能体" not in system_text

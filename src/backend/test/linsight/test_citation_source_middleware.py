@@ -182,9 +182,9 @@ async def test_source_table_is_appended_as_last_message_and_state_untouched(fake
     assert table.content.startswith(SYSTEM_NOTE_PREFIX)
     lines = _table_lines(seen)
     assert lines[0] == SOURCE_TABLE_HEADER
-    assert lines[1] == "S1 知识库·知识文档1（第1页）"
-    assert lines[2] == "S2 网页·网页标题2"
-    assert lines[3] == "S3 知识库·知识文档3（第3页）"
+    assert lines[1] == "S1 base de conhecimento·知识文档1（第1页）"
+    assert lines[2] == "S2 página·网页标题2"
+    assert lines[3] == "S3 base de conhecimento·知识文档3（第3页）"
     assert SOURCE_TABLE_OVERFLOW_LINE not in table.content
     # graph state and the original request are untouched
     assert seen.state["messages"] == state_before
@@ -198,7 +198,7 @@ async def test_source_table_truncates_title_to_40_chars(fake_redis):
 
     seen = await _run(LinsightCitationSourceMiddleware(scope), _req())
 
-    assert _table_lines(seen)[1] == "S1 知识库·" + "甲" * 40
+    assert _table_lines(seen)[1] == "S1 base de conhecimento·" + "甲" * 40
 
 
 @pytest.mark.parametrize("scope", [None, _scope(3, enabled=False), _scope(0)])
@@ -229,7 +229,7 @@ async def test_custom_max_rows(fake_redis):
     seen = await _run(LinsightCitationSourceMiddleware(_scope(5), max_rows=2), _req())
 
     lines = _table_lines(seen)
-    assert lines[1:-1] == ["S4 网页·网页标题4", "S5 知识库·知识文档5（第5页）"]
+    assert lines[1:-1] == ["S4 página·网页标题4", "S5 base de conhecimento·知识文档5（第5页）"]
     assert lines[-1] == SOURCE_TABLE_OVERFLOW_LINE
 
 
@@ -253,7 +253,7 @@ async def test_table_rides_on_trailing_tool_result_not_a_new_user_turn(fake_redi
     assert isinstance(last, ToolMessage)
     assert last.tool_call_id == "call-ls" and last.name == "ls"
     assert last.content.startswith("output/x.md\n\n" + SYSTEM_NOTE_PREFIX)
-    assert _table_lines(seen)[:2] == [SOURCE_TABLE_HEADER, "S1 知识库·知识文档1（第1页）"]
+    assert _table_lines(seen)[:2] == [SOURCE_TABLE_HEADER, "S1 base de conhecimento·知识文档1（第1页）"]
     # the original message object, the request and graph state are untouched
     assert original_tool.content == "output/x.md"
     assert req.messages[-1] is original_tool
@@ -291,10 +291,10 @@ async def test_nudge_emitted_for_uncited_output_md_and_logged(fake_redis, nudge_
     assert isinstance(seen.messages[len(messages) - 1], ToolMessage)
     tail = _human_tail(seen, len(messages))
     assert len(tail) == 1
-    assert tail[0].startswith("【系统提醒，不是用户的新消息】output/x.md 已写入成功，但正文没有来源编号。")
+    assert tail[0].startswith("【Lembrete do sistema; não é uma nova mensagem do usuário】output/x.md foi gravado, mas o texto não tem número de fonte.")
     # F004 §5 #18: a literal [Sn] is echoed to the user; the nudge gives a real example.
     assert "edit_file" in tail[0] and "[S3]" in tail[0] and "[Sn]" not in tail[0]
-    assert "按用户最初的任务正常收尾" in tail[0]
+    assert "encerre normalmente conforme a tarefa original do usuário" in tail[0]
     # state untouched
     assert seen.state["messages"] == messages
     # dedupe recorded on the session handle table with the table's TTL
@@ -316,7 +316,7 @@ async def test_nudge_reads_state_messages_not_request_messages(fake_redis):
 
     seen = await _run(LinsightCitationSourceMiddleware(_scope(2)), req)
 
-    assert any("output/x.md 已写入成功" in m.content for m in seen.messages)
+    assert any("output/x.md foi gravado" in m.content for m in seen.messages)
 
 
 async def test_nudge_accepts_leading_slash_and_uses_basename(fake_redis, nudge_log):
@@ -325,7 +325,7 @@ async def test_nudge_accepts_leading_slash_and_uses_basename(fake_redis, nudge_l
     seen = await _run(LinsightCitationSourceMiddleware(_scope(2)), _req(messages))
 
     tail = _nudges(seen, len(messages))
-    assert tail[0].startswith("【系统提醒，不是用户的新消息】output/Final.MD 已写入成功")
+    assert tail[0].startswith("【Lembrete do sistema; não é uma nova mensagem do usuário】output/Final.MD foi gravado")
     assert ("INFO", f"{NUDGE_LOG_PREFIX} session={SVID} file=output/sub/Final.MD") in nudge_log
 
 
@@ -436,7 +436,7 @@ async def test_redis_failure_still_yields_table_and_nudge(monkeypatch, nudge_log
     assert _table_lines(seen)[0] == SOURCE_TABLE_HEADER
     tail = _nudges(seen, len(messages))
     assert len(tail) == 1
-    assert "output/x.md 已写入成功" in tail[0]
+    assert "output/x.md foi gravado" in tail[0]
     assert ("INFO", f"{NUDGE_LOG_PREFIX} session={SVID} file=output/x.md") in nudge_log
 
 

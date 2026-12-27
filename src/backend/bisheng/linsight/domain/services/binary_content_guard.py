@@ -92,8 +92,8 @@ _IMAGE_PATH_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".gif", ".webp", ".bm
 # picture far more often to send, embed or edit it than to have it described,
 # and none of that needs vision: the path is enough.
 _IMAGE_USE_BY_PATH_ZH = (
-    "- 把图片作为附件发送、插入文档/表格/演示/报告、或做裁剪压缩等处理，不需要看图：直接使用该路径"
-    "（代码里用相对路径打开，markdown 里写 ![说明](路径)）。\n"
+    "- Para enviar a imagem como anexo, inseri-la em documento/planilha/apresentação/relatório, ou recortar e compactar, não é preciso vê-la: use o caminho diretamente "
+    "(no código, abra com caminho relativo; no markdown, escreva ![descrição](caminho)).\n"
 )
 _IMAGE_USE_BY_PATH_EN = (
     "To send it as an attachment, embed it in a document or report, or edit it, you do not need to "
@@ -111,7 +111,7 @@ def _is_uploaded_path(file_path: str) -> bool:
 
 def _uploaded_image_text_hint(file_path: str) -> str:
     stem = file_path.rsplit(".", 1)[0]
-    return f"- 图中识别出的文字在 `{stem}.md`（可能为空）。\n" if _is_uploaded_path(file_path) else ""
+    return f"- O texto reconhecido na imagem está em `{stem}.md` (pode estar vazio).\n" if _is_uploaded_path(file_path) else ""
 
 
 def _binary_read_hint(file_path: str, has_code_interpreter: bool) -> str:
@@ -129,21 +129,21 @@ def _binary_read_hint(file_path: str, has_code_interpreter: bool) -> str:
     stem = file_path.rsplit(".", 1)[0] if "." in file_path else file_path
     if has_code_interpreter:
         route_zh = (
-            "- 若需要精确数据（表格数值、单元格、样式、页面坐标）：用 bisheng_code_interpreter "
-            "写 Python 读原件 —— Excel 用 pandas/openpyxl，Word 用 python-docx，PDF 用 fitz(PyMuPDF)。\n"
+            "- Se precisar de dados precisos (valores de tabela, células, estilo, coordenadas de página): use bisheng_code_interpreter "
+            "e escreva Python para ler o original — Excel com pandas/openpyxl, Word com python-docx, PDF com fitz (PyMuPDF).\n"
         )
         route_en = (
             f"Read `{stem}.md` for its parsed text view, or open the original with "
             f"bisheng_code_interpreter (pandas/openpyxl, python-docx, fitz)."
         )
     else:
-        route_zh = "- 本次没有可用的代码执行工具，无法读取原件：请基于文本视图作答，并在结论中说明受限之处。\n"
+        route_zh = "- Nesta execução não há ferramenta de código, então o original não pode ser lido: responda com a visão em texto e declare a limitação na conclusão.\n"
         route_en = f"Read `{stem}.md` for its parsed text view; no code execution tool is available this run."
     return (
-        f"[System] `{file_path}` 是原始二进制文件，不能用 read_file 直接阅读。\n"
-        f"- 若需要阅读内容：改读同名的文本视图 `{stem}.md`（解析成功时会与原件同目录并存）。\n"
+        f"[System] `{file_path}` é um arquivo binário original e não pode ser lido diretamente com read_file.\n"
+        f"- Se precisar ler o conteúdo: leia a visão em texto de mesmo nome `{stem}.md` (quando a análise funciona, ela fica no mesmo diretório do original).\n"
         f"{route_zh}"
-        f"- 不要再对该路径重复调用 read_file，结果不会变。\n"
+        f"- Não chame read_file de novo neste caminho; o resultado não mudará.\n"
         f"[System] `{file_path}` is a raw binary file and cannot be read as text. "
         f"{route_en} Do not call read_file on this path again."
     )
@@ -153,10 +153,10 @@ def _oversized_image_hint(file_path: str) -> str:
     """An image ``read_file`` cannot inline (over the size ceiling, or a format
     endpoints do not accept such as bmp)."""
     return (
-        f"[System] `{file_path}` 是图片，但体积过大或格式不受支持，无法交给你查看。\n"
+        f"[System] `{file_path}` é uma imagem, mas é grande demais ou está em formato não suportado e não pode ser mostrada a você.\n"
         f"{_IMAGE_USE_BY_PATH_ZH}"
         f"{_uploaded_image_text_hint(file_path)}"
-        f"- 不要再对该路径重复调用 read_file，结果不会变；不要凭猜测描述图片内容。\n"
+        f"- Não chame read_file de novo neste caminho; o resultado não mudará. Não descreva o conteúdo da imagem por palpite.\n"
         f"[System] `{file_path}` is an image too large or in a format that cannot be shown to you. "
         f"{_IMAGE_USE_BY_PATH_EN} Do not call read_file on this path again, and never guess at its contents."
     )
@@ -177,17 +177,17 @@ def _no_vision_hint(file_path: str, has_code_interpreter: bool) -> str:
         route_zh = _IMAGE_USE_BY_PATH_ZH + _uploaded_image_text_hint(file_path)
         route_en = _IMAGE_USE_BY_PATH_EN
     elif has_code_interpreter:
-        route_zh = "- 若内容重要：用 bisheng_code_interpreter 从图片的来源文件中提取文字/数据（例如用 fitz 抽 PDF 那一页的文本）。\n"
+        route_zh = "- Se o conteúdo for importante: use bisheng_code_interpreter para extrair texto/dados do arquivo de origem da imagem (por exemplo, fitz para extrair o texto daquela página do PDF).\n"
         route_en = "If the content matters, extract it from the source file with bisheng_code_interpreter instead."
     else:
-        route_zh = "- 本次没有可用的代码执行工具，无法从原件提取内容。\n"
+        route_zh = "- Nesta execução não há ferramenta de código para extrair o conteúdo do original.\n"
         route_en = "No code execution tool is available this run to extract it from the source."
     return (
-        f"[System] `{file_path}` 是图片，而本次运行所用的模型未被标记为具备视觉能力"
-        f"（系统模型设置 → 工作台模型的「视觉」列），因此无法把图片交给你查看。\n"
+        f"[System] `{file_path}` é uma imagem, e o modelo desta execução não está marcado como capaz de visão "
+        f"(Configuração de modelos do sistema → Modelos da área de trabalho, coluna «Visão»), por isso a imagem não pode ser mostrada a você.\n"
         f"{route_zh}"
-        f"- 不要再对该路径重复调用 read_file，结果不会变。\n"
-        f"- 不要凭猜测描述图片内容；如果确实无法获得，请在交付物中如实说明该处未经视觉核对。\n"
+        f"- Não chame read_file de novo neste caminho; o resultado não mudará.\n"
+        f"- Não descreva o conteúdo da imagem por palpite; se realmente não for possível obtê-lo, declare no entregável que aquele ponto não foi conferido visualmente.\n"
         f"[System] `{file_path}` is an image and the model configured for this run is not marked "
         f"vision-capable, so it cannot be shown to you. {route_en} Do not call read_file on this "
         f"path again, and never guess at the image's contents — state plainly in the deliverable "

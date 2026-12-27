@@ -24,7 +24,7 @@ Adaptações desta cópia:
 
 1. Pacote de idioma `pt-BR` na plataforma, na área de trabalho, nos textos compartilhados e nas páginas de fallback do app-proxy.
 2. Português do Brasil como idioma padrão da interface. Navegadores `pt`, `pt-BR` e `pt-PT` abrem em `pt-BR`. O seletor continua oferecendo **Português (Brasil)**, **English**, **简体中文** e **日本語**.
-3. Prompts padrão de assistentes, RAG, citações, títulos e modo tarefa orientados a responder em português do Brasil.
+3. Prompts padrão de assistentes, RAG, citações, títulos e modo tarefa escritos em português do Brasil, para a resposta não cair no chinês.
 4. Exemplos de configuração para embeddings multilíngues e OCR com alfabeto latino, adequados a documentos em português.
 
 Nenhuma funcionalidade da edição aberta foi removida. Não foram adicionadas dependências proprietárias nem segredos.

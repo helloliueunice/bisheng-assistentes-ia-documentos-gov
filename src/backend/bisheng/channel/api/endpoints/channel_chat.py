@@ -166,7 +166,7 @@ async def chat_completions(
             user_prompt_template = (
                 subscription_config.user_prompt
                 if subscription_config and subscription_config.user_prompt
-                else ("# 参考资料\n```\n{article_content}\n```\n# 用户问题\n{question}")
+                else ("# Material de referência\n```\n{article_content}\n```\n# Pergunta do usuário\n{question}")
             )
             await ChatMessageDao.ainsert_one(
                 ChatMessage(

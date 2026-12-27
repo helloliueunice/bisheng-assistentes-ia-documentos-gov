@@ -1625,7 +1625,7 @@ class DirectRunner:
                 # Stored answers carry citation markers; the model reads ``[Sn]`` (F075).
                 turn = direct_run_turn.current(ctx.run_id)
                 parts.append(turn.history_for_model(history) if turn is not None else history)
-        parts.append(f"# 用户问题\n{texts[0]}")
+        parts.append(f"# Pergunta do usuário\n{texts[0]}")
         messages = [{"role": "user", "content": "\n".join(parts)}]
         messages.extend({"role": "user", "content": text} for text in texts[1:])
         return {"messages": messages}

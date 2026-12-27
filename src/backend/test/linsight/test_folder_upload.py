@@ -295,9 +295,9 @@ async def test_pointer_block_groups_by_directory():
     ]
     block = (await Impl.prepare_file_list(_session(files)))[0]
 
-    assert "说明（文件夹）" in block
-    assert "[目录] /uploads/年报/2024/" in block
-    assert "[目录] /uploads/附件/" in block
+    assert "Nota (pastas)" in block
+    assert "[diretório] /uploads/年报/2024/" in block
+    assert "[diretório] /uploads/附件/" in block
     assert "path: /uploads/年报/2024/Q1.md" in block
 
 
@@ -314,8 +314,8 @@ async def test_flat_pointer_block_has_no_folder_scaffolding():
     ]
     block = (await Impl.prepare_file_list(_session(files)))[0]
 
-    assert "说明（文件夹）" not in block
-    assert "[目录]" not in block
+    assert "Nota (pastas)" not in block
+    assert "[diretório]" not in block
     assert "path: /uploads/My Report.md" in block
 
 
@@ -331,7 +331,7 @@ async def test_legacy_index_md_path_is_not_mistaken_for_a_directory():
         }
     ]
     block = (await Impl.prepare_file_list(_session(files)))[0]
-    assert "[目录]" not in block
+    assert "[diretório]" not in block
 
 
 async def test_large_folder_degrades_to_a_directory_summary():

@@ -86,7 +86,7 @@ async def test_soft_nudge_appended_at_threshold():
     req = _Req({"name": WRITE_FILE, "args": {}}, state)
     resp = await mw.awrap_tool_call(req, _error_handler())
     assert "content: Field required" in resp.content
-    assert "分段写入" in resp.content  # write_file-specific corrective hint present
+    assert "gravação em partes" in resp.content  # write_file-specific corrective hint present
 
 
 async def test_soft_nudge_not_appended_below_threshold():

@@ -484,7 +484,7 @@ async def test_images_visible_in_both_profiles(factory_env, fake_fetch, profile:
     # After retrieval the model sees which pictures exist and how to look at them.
     retrieved = next(m for m in model.inputs[1] if isinstance(m, ToolMessage))
     assert "⟦img#1⟧" in retrieved.content
-    assert "# 查看图片" in model.system_text(1)
+    assert "# Ver imagens" in model.system_text(1)
     # After view_image the request carries the pixels.
     images = [block for message in model.inputs[2] for block in _image_blocks(message)]
     assert [block["image_url"]["url"] for block in images] == [DATA_URI]

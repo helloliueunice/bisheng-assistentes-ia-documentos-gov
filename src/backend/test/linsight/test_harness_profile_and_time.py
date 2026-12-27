@@ -84,12 +84,12 @@ def test_language_directive_is_scoped_to_language_only():
     wording can make a literal model drop the workflow / delegation budget and
     over-delegate), and it must explicitly preserve the workflow."""
     assert "thinking" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
-    assert "推理过程" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
-    assert "仅约束输出语言" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
+    assert "raciocínio" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
+    assert "restringe só o idioma de saída" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
     # explicitly keeps workflow/tools/delegation in force
-    assert "工作流程" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
+    assert "fluxo" in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
     # must not carry the dangerous broad-override phrasing
-    assert "覆盖此前的全部指令" not in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
+    assert "substitua todas as instruções anteriores" not in _LINSIGHT_LANGUAGE_DIRECTIVE_ZH
 
 
 class _FakeSession:
@@ -100,8 +100,8 @@ def test_current_time_block_format():
     from bisheng.linsight.domain.task_exec import LinsightWorkflowTask
 
     block = LinsightWorkflowTask._current_time_block()
-    assert block.startswith("# 当前时间")
-    assert "周" in block  # weekday rendered
+    assert block.startswith("# Hora atual")
+    assert any(day in block for day in ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"))
 
 
 def test_build_agent_input_includes_time_and_question():
@@ -109,8 +109,8 @@ def test_build_agent_input_includes_time_and_question():
 
     out = LinsightWorkflowTask._build_agent_input(_FakeSession(), file_list=None)
     content = out["messages"][0]["content"]
-    assert "# 当前时间" in content
+    assert "# Hora atual" in content
     # question is headed like every other block, and sits after the time block
-    assert "# 用户问题" in content
+    assert "# Pergunta do usuário" in content
     assert _FakeSession.question in content
-    assert content.index("# 当前时间") < content.index("# 用户问题") < content.index(_FakeSession.question)
+    assert content.index("# Hora atual") < content.index("# Pergunta do usuário") < content.index(_FakeSession.question)

@@ -214,7 +214,7 @@ async def test_react_loop_image_model_reads_pixels_chat_model_answers(mock_fetch
     second = next(inputs for inputs in llm.generate_inputs if any(isinstance(m, ToolMessage) for m in inputs))
     dumped = repr(second)
     assert "data:image" not in dumped
-    assert "图片查看结果：" in dumped
+    assert "Resultado da visualização das imagens:" in dumped
 
 
 async def test_react_loop_views_caption_matches(mock_fetch, monkeypatch):

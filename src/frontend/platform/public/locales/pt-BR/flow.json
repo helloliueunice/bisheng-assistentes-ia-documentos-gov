@@ -1,370 +1,370 @@
 {
-  "customAssistant": "Assistente Personalizado",
-  "createAppWithNoCode": "Criar aplicações sem código descrevendo funções e tarefas",
+  "customAssistant": "Assistente personalizado",
+  "createAppWithNoCode": "Crie aplicativos sem código descrevendo funções e tarefas",
   "assistantCanUseSkillsAndTools": "O assistente pode usar várias habilidades e ferramentas",
-  "customWorkflow": "fluxo de trabalho personalizado",
-  "simpleNodeOrchestration": "Orchestra tarefas flui através de nós simples, suportando processos paralelos e cíclicos e interações complexas humano-computador durante a execução do fluxo de trabalho",
-  "appTemplate": "Templates de Aplicativo",
+  "customWorkflow": "Fluxo de trabalho personalizado",
+  "simpleNodeOrchestration": "Orquestre fluxos de tarefas com nós simples, com suporte a processos paralelos e cíclicos e a interações complexas entre pessoa e sistema durante a execução do fluxo de trabalho",
+  "appTemplate": "Modelos de aplicativo",
   "chooseTemplateOrCreateBlank": "Você pode escolher um modelo para começar ou criar um aplicativo em branco.",
   "workflow": "Fluxo de trabalho",
   "assistant": "Assistente",
-  "hostedApp": "App Hospedado",
-  "hostedAppDesc": "Escreva seu próprio código e implemente-o",
-  "viewTutorial": "Leia o guia de implantação",
+  "hostedApp": "Aplicativo hospedado",
+  "hostedAppDesc": "Escreva o próprio código e faça a implantação",
+  "viewTutorial": "Ler o guia de implantação",
   "skill": "Habilidade",
   "search": "Pesquisar",
-  "confirmDeleteTemplate": "Tem a certeza que pretende eliminar o modelo {{type}}?",
+  "confirmDeleteTemplate": "Tem certeza de que deseja excluir o modelo de {{type}}?",
   "delete": "Excluir",
-  "short": "MM-dd, HH: mm",
-  "leaveIdea": "Compartilhe seus pensamentos",
-  "returnToAppList": "Voltar à Lista de Aplicativos",
+  "short": "dd/MM, HH:mm",
+  "leaveIdea": "Compartilhe o que você pensa ~",
+  "returnToAppList": "Voltar à lista de aplicativos",
   "templateName": "Nome do modelo",
-  "templateDescription": "Modelo Descrição",
+  "templateDescription": "Descrição do modelo",
   "operations": "Operações",
-  "templateManagementDescription": "Os modelos são visíveis para todos os usuários e suportam a classificação e exclusão de arrastar e soltar.",
+  "templateManagementDescription": "Gerencie os modelos de aplicativo. Os modelos ficam visíveis para todos os usuários e permitem ordenação por arrastar e soltar e exclusão.",
   "maxNameLengthAssistant": "O nome pode ter até 50 caracteres",
-  "maxNameLengthWorkflow": "Nome do fluxo de trabalho não pode exceder 50 caracteres",
+  "maxNameLengthWorkflow": "O nome do fluxo de trabalho não pode ter mais de 50 caracteres",
   "edit": "Editar",
   "create": "Criar",
   "name": "Nome do fluxo de trabalho",
-  "assistantAvatar": "Avatar Assistente",
-  "workflowAvatar": "Fluxo de trabalho Avatar",
+  "assistantAvatar": "Avatar do assistente",
+  "workflowAvatar": "Avatar do fluxo de trabalho",
   "giveAssistantAName": "Dê um nome ao assistente",
   "giveWorkflowAName": "Dê um nome ao fluxo de trabalho",
   "build_assistantName": "Nome do assistente",
-  "build_roleAndTasks": "Que papel você quer que o assistente desempenhe e que tarefas específicas ele deve completar?",
+  "build_roleAndTasks": "Qual função você quer que o assistente desempenhe e quais tarefas específicas ele deve concluir?",
   "description": "Descrição",
-  "enterWorkflowDescription": "Introduza a descrição do fluxo de trabalho",
-  "build_forExample": "Por exemplo: preciso de um assistente que possa responder a perguntas técnicas",
+  "enterWorkflowDescription": "Digite a descrição do fluxo de trabalho",
+  "build_forExample": "Por exemplo: preciso de um assistente que responda a perguntas técnicas",
   "cancel": "Cancelar",
   "save": "Salvar",
-  "hasBeenLaunched": "foi lançado",
-  "hasBeenOffline": "foi retirado offline",
-  "changesSaved": "Mudanças salvas",
+  "hasBeenLaunched": "foi publicado",
+  "hasBeenOffline": "foi colocado offline",
+  "changesSaved": "Alterações salvas",
   "defaultWorkflowData": "Dados de teste do fluxo de trabalho",
-  "switchToVersion": "Mudar para {{versionName}}",
+  "switchToVersion": "Alternar para {{versionName}}",
   "currentVersion": "Versão atual: {{versionName}}",
-  "processOrchestration": "Orquestração de Processos",
-  "externalRelease": "Liberação Externa",
-  "run": "Correr",
-  "takeOffline": "Take Offline",
-  "goOnline": "Ir Online",
-  "importWorkflow": "Importação Fluxo de trabalho",
-  "exportWorkflow": "Fluxo de trabalho de exportação",
-  "prompt": "Prompt",
-  "currentVersionLaunched": "A versão atual foi lançada. Por favor, salve-a como uma nova versão para fazer alterações.",
-  "saveAsNewVersion": "Salvar como Nova Versão",
-  "dontSaveAndSwitch": "Não salvar e mudar",
+  "processOrchestration": "Orquestração do processo",
+  "externalRelease": "Publicação externa",
+  "run": "Executar",
+  "takeOffline": "Colocar offline",
+  "goOnline": "Publicar",
+  "importWorkflow": "Importar fluxo de trabalho",
+  "exportWorkflow": "Exportar fluxo de trabalho",
+  "prompt": "Aviso",
+  "currentVersionLaunched": "A versão atual já foi publicada. Salve-a como uma nova versão para fazer alterações.",
+  "saveAsNewVersion": "Salvar como nova versão",
+  "dontSaveAndSwitch": "Não salvar e alternar",
   "dontSave": "Não salvar",
   "confirmImport": "A importação substituirá o fluxo de trabalho existente. Confirmar a importação?",
-  "missingEndNode": "Nodo final ausente",
-  "pleaseLinkStartNode": "Por favor, ligue o nó de início primeiro",
-  "unconnectedNodes": "Existem nós não conectados. Por favor, verifique se todas as conexões estão completas.",
-  "parallelInputOutputNodes": "Múltiplos nós de entrada ou saída (entradas de diálogo) não podem executar em paralelo",
-  "parallelOutputNodes": "Vários nós de saída (interações de entrada) não podem executar em paralelo",
-  "unconnectedConditionNode": "[{{nodeName}}] Erro de nó: existem pontos de contato desconectados",
-  "basicNodes": "Básico",
+  "missingEndNode": "Falta o nó de término",
+  "pleaseLinkStartNode": "Conecte primeiro o nó de início",
+  "unconnectedNodes": "Há nós desconectados. Verifique se todas as conexões estão completas.",
+  "parallelInputOutputNodes": "Vários nós de entrada ou saída (entradas de diálogo) não podem ser executados em paralelo",
+  "parallelOutputNodes": "Vários nós de saída (interações de entrada) não podem ser executados em paralelo",
+  "unconnectedConditionNode": "Erro no nó [{{nodeName}}]: há pontos de conexão desconectados",
+  "basicNodes": "Básicos",
   "toolNodes": "Ferramenta",
-  "workflowPreview": "Workflow Pré-visualização",
-  "viewLogs": "Ver Logs",
-  "running": "Correr",
-  "runSuccess": "Sucesso Run Run Run",
-  "runFailed": "Falha",
-  "singleNodeRun": "nico Node Run",
-  "runResults": "Resultados Run Run",
+  "workflowPreview": "Pré-visualização do fluxo de trabalho",
+  "viewLogs": "Ver registros",
+  "running": "Em execução",
+  "runSuccess": "Execução bem-sucedida",
+  "runFailed": "A execução falhou",
+  "singleNodeRun": "Execução de um único nó",
+  "runResults": "Resultados da execução",
   "value": "Valor",
-  "variableNameCannotBeEmpty": "Nome da variável não pode estar vazio",
-  "variableNameInvalid": "O nome da variável só pode conter caracteres, números e sublinhados em inglês, e não pode começar com um número",
-  "variableNameTooLong": "Nome variável não pode exceder 50 caracteres",
-  "variableNameDuplicate": "Nome da variável não pode ser duplicado",
+  "variableNameCannotBeEmpty": "O nome da variável não pode ficar vazio",
+  "variableNameInvalid": "O nome da variável só pode conter letras em inglês, números e sublinhados, e não pode começar com número",
+  "variableNameTooLong": "O nome da variável não pode ter mais de 50 caracteres",
+  "variableNameDuplicate": "O nome da variável não pode ser duplicado",
   "addNewParameter": "+Adicionar novo parâmetro",
-  "dataType": "Tipo de dados",
+  "dataType": "Tipo de dado",
   "parameterName": "Nome do parâmetro",
   "reference": "Referência",
   "input": "Entrada",
-  "selectVariable": "Selecione Variável",
-  "selectCondition": "Seleccionar Condição",
-  "equals": "Iguais",
-  "notEquals": "Não Iguais",
+  "selectVariable": "Selecionar variável",
+  "selectCondition": "Selecionar condição",
+  "equals": "Igual a",
+  "notEquals": "Diferente de",
   "contains": "Contém",
   "notContains": "Não contém",
   "isEmpty": "Está vazio",
   "isNotEmpty": "Não está vazio",
   "startsWith": "Começa com",
   "endsWith": "Termina com",
-  "regex": "Regex Regex",
-  "selectType": "Selecionar Tipo",
-  "inputRegexPlaceholder": "Regex Entrar Regex",
-  "inputValuePlaceholder": "Valor de Enter",
+  "regex": "Expressão regular",
+  "selectType": "Selecionar tipo",
+  "inputRegexPlaceholder": "Digite a expressão regular",
+  "inputValuePlaceholder": "Digite o valor",
   "if": "Se",
-  "else": "else",
-  "addCondition": "Adicionar Condição",
-  "addBranch": "Adicionar ramo",
-  "conditionBranchCannotBeEmpty": "O ramo da condição não pode estar vazio",
+  "else": "Senão",
+  "addCondition": "Adicionar condição",
+  "addBranch": "Adicionar ramificação",
+  "conditionBranchCannotBeEmpty": "A ramificação da condição não pode ficar vazia",
   "maxOptionsError": "Você pode adicionar até 30 opções",
-  "emptyOptionError": "Conteúdo da opção não pode estar vazio",
-  "duplicateOptionError": "Conteúdo de opção é duplicado",
-  "lengthOptionError": "Conteúdo de opção não pode exceder 50 caracteres",
+  "emptyOptionError": "O conteúdo da opção não pode ficar vazio",
+  "duplicateOptionError": "O conteúdo da opção está duplicado",
+  "lengthOptionError": "O conteúdo da opção não pode ter mais de 50 caracteres",
   "addOption": "Adicionar opção",
-  "inputOptionPlaceholder": "Por favor insira o texto da opção",
-  "recent": "Recente",
-  "chatRecords": "registros de bate-papo:",
+  "inputOptionPlaceholder": "Digite o texto da opção",
+  "recent": "Recentes",
+  "chatRecords": "registros de conversa:",
   "formType": "Tipo de formulário",
   "textInput": "Entrada de texto",
-  "dropdown": "Dropdown",
+  "dropdown": "Lista suspensa",
   "file": "Arquivo",
   "text": "Texto",
   "displayName": "Nome de exibição",
   "variableName": "Nome da variável",
   "options": "Opções",
   "confirm": "Confirmar",
-  "displayNameRequired": "O nome da exibição não pode estar vazio",
-  "displayNameTooLong": "Nome da exibição não pode exceder 50 caracteres",
-  "variableNameRequired": "Nome da variável não pode estar vazio",
-  "variableNameExists": "Nome da variável já existe",
-  "optionsRequired": "Pelo menos uma opção é necessária",
-  "nameExample": "p. ex., Nome",
-  "categoryExample": "Por exemplo, Categoria de Seguro",
-  "uploadExample": "Por exemplo, Carregar o relatório financeiro do ano passado",
-  "enterVariableName": "Nome da variável",
-  "atLeastOneFormItem": "Pelo menos um item de formulário deve ser adicionado",
-  "editFormItem": "Editar item de formulário",
-  "addFormItem": "Adicionar item de formulário",
-  "userInputLabel": "Conteúdo da Caixa de Entrada do Usuário",
-  "userInputPlaceholder": "Deixe este espaço em branco se os usuários precisarem inserir opiniões manualmente; você pode pré-preencher o texto para permitir que os usuários o modifiquem e enviem.",
-  "optionsCannotBeEmpty": "Opções não podem estar vazias",
-  "noInteraction": "Não Interação",
-  "chooseInteraction": "Escolha a Interação",
-  "chooseInteractionTooltip": "Fornecer opções para os usuários escolherem, por exemplo, quando operações sensíveis exigem confirmação do usuário para prosseguir.",
+  "displayNameRequired": "O nome de exibição não pode ficar vazio",
+  "displayNameTooLong": "O nome de exibição não pode ter mais de 50 caracteres",
+  "variableNameRequired": "O nome da variável não pode ficar vazio",
+  "variableNameExists": "O nome da variável já existe",
+  "optionsRequired": "É necessário pelo menos uma opção",
+  "nameExample": "ex.: Nome",
+  "categoryExample": "ex.: Categoria do seguro",
+  "uploadExample": "ex.: Enviar o relatório financeiro do ano passado",
+  "enterVariableName": "Digite o nome da variável",
+  "atLeastOneFormItem": "É necessário adicionar pelo menos um item de formulário",
+  "editFormItem": "Editar item do formulário",
+  "addFormItem": "Adicionar item do formulário",
+  "userInputLabel": "Conteúdo da caixa de entrada do usuário",
+  "userInputPlaceholder": "Deixe em branco se os usuários precisarem inserir opiniões manualmente; você pode preencher o texto para que os usuários o alterem e enviem.",
+  "optionsCannotBeEmpty": "As opções não podem ficar vazias",
+  "noInteraction": "Sem interação",
+  "chooseInteraction": "Interação de escolha",
+  "chooseInteractionTooltip": "Oferece opções para o usuário escolher, por exemplo, quando operações sensíveis exigem confirmação para continuar.",
   "inputInteraction": "Interação de entrada",
-  "inputInteractionTooltip": "Fornecer a capacidade para os usuários editarem texto, adequado para cenários de processamento de tarefas em várias etapas, como permitir que os usuários modifiquem diretamente o conteúdo gerado pelo modelo ou sugestões de entrada para otimização. O conteúdo enviado será armazenado na variável output_result.",
-  "dbAddress": "Endereço de banco de dados",
-  "dbName": "Nome da Base de Dados",
+  "inputInteractionTooltip": "Permite que o usuário edite o texto, adequado a tarefas em várias etapas, como alterar o conteúdo gerado pelo modelo ou inserir sugestões de otimização. O conteúdo enviado será armazenado na variável output_result.",
+  "dbAddress": "Endereço do banco de dados",
+  "dbName": "Nome do banco de dados",
   "dbType": "Tipo de banco de dados",
-  "dbUsername": "Nome de usuário",
-  "dbPassword": "Senha",
-  "dbAddressRequired": "Endereço de banco de dados não pode estar vazio",
-  "dbAddressTooLong": "Endereço de banco de dados não pode exceder 200 caracteres",
-  "dbNameRequired": "O nome do banco de dados não pode estar vazio",
-  "dbNameTooLong": "Nome do banco de dados não pode exceder 100 caracteres",
-  "dbUsernameRequired": "O nome de usuário do banco de dados não pode estar vazio",
-  "dbUsernameTooLong": "Nome de usuário do banco de dados não pode exceder 100 caracteres",
-  "dbPasswordRequired": "A senha da base de dados não pode estar vazia",
-  "leaveAndSave": "Deixe e Salve",
-  "onlineVersionMessage": "A versão atual está online e não pode ser modificada. Você pode salvar as alterações como uma nova versão.",
-  "unsavedChangesMessage": "Você tem mudanças não salvas. Tem certeza que quer sair?",
+  "dbUsername": "Usuário do banco de dados",
+  "dbPassword": "Senha do banco de dados",
+  "dbAddressRequired": "O endereço do banco de dados não pode ficar vazio",
+  "dbAddressTooLong": "O endereço do banco de dados não pode ter mais de 200 caracteres",
+  "dbNameRequired": "O nome do banco de dados não pode ficar vazio",
+  "dbNameTooLong": "O nome do banco de dados não pode ter mais de 100 caracteres",
+  "dbUsernameRequired": "O usuário do banco de dados não pode ficar vazio",
+  "dbUsernameTooLong": "O usuário do banco de dados não pode ter mais de 100 caracteres",
+  "dbPasswordRequired": "A senha do banco de dados não pode ficar vazia",
+  "leaveAndSave": "Sair e salvar",
+  "onlineVersionMessage": "A versão atual está publicada e não pode ser alterada. Você pode salvar as alterações como uma nova versão.",
+  "unsavedChangesMessage": "Você tem alterações não salvas. Tem certeza de que deseja sair?",
   "runNode": "Executar este nó",
   "copy": "Copiar",
-  "cannotBeEmpty": "{{label}} não pode estar vazio",
+  "cannotBeEmpty": "{{label}} não pode ficar vazio",
   "editReportTemplate": "Editar modelo de relatório",
-  "nodeErrorMessage": "Erro do nó {{nodeName}}: {{varNameCn}} é inválido.",
-  "nodeLogError": "Razão de falha",
+  "nodeErrorMessage": "Erro no nó {{nodeName}}: {{varNameCn}} é inválido.",
+  "nodeLogError": "Motivo da falha",
   "required": "Obrigatório",
-  "isRequired": "É necessário",
+  "isRequired": "É obrigatório",
   "documentKnowledgeBase": "Conhecimento de documentos",
   "knowledgeSpace": "Espaço de conhecimento",
-  "temporarySessionFiles": "Conhecimento Temporário",
+  "temporarySessionFiles": "Conhecimento temporário",
   "storeFilesSentInCurrentSession": "Armazenar arquivos enviados na sessão atual",
-  "displayNameTooltip": "Exibido na página de conversação do usuário",
-  "variableNameTooltip": "Usado para armazenar conteúdo inserido na página de conversação do usuário; pode ser referenciado em outros nós",
+  "displayNameTooltip": "Exibido na página de conversa do usuário",
+  "variableNameTooltip": "Usado para armazenar o conteúdo inserido na página de conversa do usuário; pode ser referenciado em outros nós",
   "allowMultipleSelect": "Permitir seleção múltipla",
-  "allowUploadMultipleFiles": "Permitir upload de vários arquivos",
-  "uploadFileTypes": "Tipos de arquivos de upload",
-  "parseFile": "Conteúdo do arquivo Parse",
-  "parseNoIngest": "Conteúdo do arquivo de análise (não salvar para a base de conhecimento temporário)",
-  "parseWithIngest": "Conteúdo do arquivo Parse (salvar para base de conhecimento temporário)",
-  "notParse": "Não analisar (arquivo em raw)",
-  "fileParseResult": "Resultados de análise de arquivos",
+  "allowUploadMultipleFiles": "Permitir o envio de vários arquivos",
+  "uploadFileTypes": "Tipos de arquivo para envio",
+  "parseFile": "Analisar o conteúdo do arquivo",
+  "parseNoIngest": "Analisar o conteúdo do arquivo (sem salvar na base de conhecimento temporária)",
+  "parseWithIngest": "Analisar o conteúdo do arquivo (salvar na base de conhecimento temporária)",
+  "notParse": "Não analisar (arquivo original)",
+  "fileParseResult": "Resultados da análise do arquivo",
   "filePath": "Caminho do arquivo",
   "filePathName": "Nome da variável do caminho do arquivo",
-  "storeUploadFiles": "Armazenar a lista de caminho de todos os arquivos carregados, que podem ser lidos e processados em nós de código",
+  "storeUploadFiles": "Armazena a lista de caminhos de todos os arquivos enviados, que pode ser lida e processada em nós de código",
   "imageVariableName": "Nome da variável de imagem",
-  "extractImages": "Extrair imagens de arquivos carregados, esta variável pode ser passada quando assistente ou grandes nós modelo usam modelos multimodais",
-  "parseLengthLimit": "Limite de comprimento do resultado",
-  "storeVariableName": "Nome variável para armazenar resultados de análise de arquivos",
-  "parseResultName": "Nome variável do resultado parse",
-  "selectFile": "Selecione a estratégia de processamento de arquivos",
-  "fileProcessingStrategy": "Estratégia de processamento de arquivos",
-  "fileProcessingStrategyTip": "Escolha como lidar com arquivos carregados pelo usuário:  Conteúdo de arquivo Parse: Extraia texto de arquivos para fornecer contexto para nós subsequentes, como modelos de linguagem grandes.  Não analise: Mantenha arquivos originais para processamento por modelos multimodais ou nós de código.",
-  "dialogProcessingStrategyTip": "Salvar para a Base de Conhecimento Temporária: Os arquivos serão enviados para uma base de conhecimento temporária e podem ser usados em nós de 'Base de Conhecimento de Documentos'.  Não faça uma análise: Mantenha os arquivos originais para processamento por modelos multimodais ou nós de código.",
-  "tempKnowledgeBaseName": "Nome da base de conhecimento temporário",
-  "tempKnowledgeBaseNameTip": "Os arquivos serão enviados para uma base de conhecimento temporária com esse nome e podem ser usados em QA do Documento, Assistente e outros nós",
-  "fileContentVarName": "Nome da variável de conteúdo do arquivo",
-  "fileContentVarTip": "O conteúdo analisado completo do arquivo será armazenado nesta variável. Note que ele pode exceder o comprimento do contexto do modelo durante o uso",
+  "extractImages": "Extrai imagens dos arquivos enviados; esta variável pode ser passada quando nós de assistente ou de modelo grande usam modelos multimodais",
+  "parseLengthLimit": "Limite de comprimento do resultado da análise",
+  "storeVariableName": "Nome da variável para armazenar os resultados da análise do arquivo",
+  "parseResultName": "Nome da variável do resultado da análise",
+  "selectFile": "Selecione a estratégia de processamento do arquivo",
+  "fileProcessingStrategy": "Estratégia de processamento do arquivo",
+  "fileProcessingStrategyTip": "Escolha como tratar os arquivos enviados pelo usuário:\n· Analisar o conteúdo do arquivo: extrai o texto dos arquivos para fornecer contexto a nós seguintes, como modelos de linguagem grandes.\n· Não analisar: mantém os arquivos originais para processamento por modelos multimodais ou nós de código.",
+  "dialogProcessingStrategyTip": "Escolha como tratar os arquivos enviados pelo usuário:\n· Analisar o conteúdo do arquivo: extrai o texto dos arquivos para fornecer contexto a nós seguintes, como modelos de linguagem grandes.\n·Salvar na base de conhecimento temporária: os arquivos serão enviados a uma base de conhecimento temporária e poderão ser usados em nós de 'Perguntas e respostas da base de conhecimento de documentos'.\n· Não analisar: mantém os arquivos originais para processamento por modelos multimodais ou nós de código.",
+  "tempKnowledgeBaseName": "Nome da base de conhecimento temporária",
+  "tempKnowledgeBaseNameTip": "Os arquivos serão enviados a uma base de conhecimento temporária com este nome e poderão ser usados em Perguntas e respostas de documentos, Assistente e outros nós",
+  "fileContentVarName": "Nome da variável do conteúdo do arquivo",
+  "fileContentVarTip": "O conteúdo analisado completo do arquivo será armazenado nesta variável. Observe que ele pode exceder o comprimento de contexto do modelo durante o uso",
   "fileContentMaxLength": "Comprimento máximo do conteúdo do arquivo",
   "filePathVarName": "Nome da variável do caminho do arquivo",
-  "filePathVarTip": "O caminho do arquivo será armazenado nesta variável e pode ser usado posteriormente no nó de código",
-  "uploadImageFile": "Carregar arquivo de imagem",
-  "uploadImageFileTip": "Extraia arquivos de imagem do arquivo carregado. Quando o assistente ou nó LLM usa um modelo multimodal, a imagem pode ser passada.",
-  "invalidFileError": "O arquivo não é reconhecido. Por favor, importe o arquivo JSON correto.",
+  "filePathVarTip": "O caminho do arquivo será armazenado nesta variável e poderá ser usado depois no nó de código",
+  "uploadImageFile": "Enviar arquivo de imagem",
+  "uploadImageFileTip": "Extrai arquivos de imagem do arquivo enviado. Quando o nó de assistente ou de LLM usa um modelo multimodal, a imagem pode ser passada.",
+  "invalidFileError": "O arquivo não foi reconhecido. Importe o arquivo JSON correto.",
   "thinking": "Pensando...",
   "thoughtCompleted": "Pensamento profundo concluído",
-  "variableNameCannotStartWithNumber": "Nome variável não pode começar com um número",
-  "variableNameContainsInvalidCharacters": "Nome variável só pode conter letras, números e sublinhados",
-  "variableNameAlreadyExists": "Nome da variável já existe",
-  "character": "Char",
-  "max50Characters": "Máximo 50 caracteres",
-  "nodeError": "Erro Node",
+  "variableNameCannotStartWithNumber": "O nome da variável não pode começar com número",
+  "variableNameContainsInvalidCharacters": "O nome da variável só pode conter letras, números e sublinhados",
+  "variableNameAlreadyExists": "O nome da variável já existe",
+  "character": "Caractere",
+  "max50Characters": "Máximo de 50 caracteres",
+  "nodeError": "Erro no nó",
   "doesNotExist": "não existe",
-  "tmpKnowledgeBaseNotSupportSingleNodeDebug": "Base de conhecimento temporário não suporta depuração de nó único",
-  "userInputContent": "Conteúdo de entrada do usuário",
-  "userAuthVerification": "Verificação de acesso à base de conhecimento do usuário",
-  "userAuthVerificationTips": "Quando ativado, a recuperação usa as permissões de base de conhecimento e espaço de conhecimento atuais do corredor. Quando desativado, usa as permissões atuais do criador do aplicativo. O conhecimento é excluído depois que o criador perde o acesso ou sua conta é desativada.",
-  "retrieverWeightSettings": "Configurações de peso do Retriever",
-  "adjustWeightForVectorOrKeywordSearch": "Ajuste o peso para priorizar a pesquisa de vetores ou palavras-chave.",
-  "keyword": "palavra-chave",
-  "vector": "Vetores",
-  "retrievalResultReRank": "Reclassificação dos resultados de recuperação",
-  "useRerankModelForReorderingResults": "Ativar isso aplicará um modelo de reclassificação para reordenar os resultados da recuperação.",
-  "selectRerankModel": "Selecione o modelo de rerank",
+  "tmpKnowledgeBaseNotSupportSingleNodeDebug": "A base de conhecimento temporária não oferece suporte à depuração de um único nó",
+  "userInputContent": "Conteúdo inserido pelo usuário",
+  "userAuthVerification": "Verificação de acesso do usuário à base de conhecimento",
+  "userAuthVerificationTips": "Quando ativado, a recuperação usa as permissões atuais de base de conhecimento e de espaço de conhecimento de quem executa. Quando desativado, usa as permissões atuais de quem criou o aplicativo. O conhecimento é excluído depois que o criador perde o acesso ou a conta é desativada.",
+  "retrieverWeightSettings": "Configurações de peso do recuperador",
+  "adjustWeightForVectorOrKeywordSearch": "Ajuste o peso para priorizar a busca vetorial ou a busca por palavra-chave.",
+  "keyword": "Palavra-chave",
+  "vector": "Vetor",
+  "retrievalResultReRank": "Reordenação do resultado da recuperação",
+  "useRerankModelForReorderingResults": "Ao ativar, um modelo de reordenação será aplicado para reordenar os resultados da recuperação.",
+  "selectRerankModel": "Selecionar modelo de reordenação",
   "retrievalResultLength": "Comprimento do resultado da recuperação",
-  "controlResultTextLengthForModel": "Controle o comprimento do texto do resultado passado para o modelo. Superar o comprimento máximo do contexto do modelo pode causar erros.",
-  "rerankModelCannotBeEmpty": "Modelo de rerank não pode estar vazio",
+  "controlResultTextLengthForModel": "Controla o comprimento do texto do resultado passado ao modelo. Exceder o comprimento máximo de contexto do modelo pode causar erros.",
+  "rerankModelCannotBeEmpty": "O modelo de reordenação não pode ficar vazio",
   "insertVariable": "Inserir variável",
-  "uploadFile": "Carregar arquivo",
-  "messageContentVariable": "Variável de conteúdo da mensagem",
-  "cannotExceedMaxLength": "Não pode exceder os caracteres {{maxLength}}",
-  "roundRunResult": "Resultado da corrida da rodada {{index}}",
-  "searchResult": "search_result",
-  "resultTooLongDownloadToView": "O resultado é muito longo, por favor faça o download para ver",
-  "downloadFullContent": "Download de conteúdo completo",
+  "uploadFile": "Enviar arquivo",
+  "messageContentVariable": "Variável do conteúdo da mensagem",
+  "cannotExceedMaxLength": "Não pode ter mais de {{maxLength}} caracteres",
+  "roundRunResult": "Resultado da execução da rodada {{index}}",
+  "searchResult": "Resultado da busca",
+  "resultTooLongDownloadToView": "O resultado é longo demais; baixe para visualizar",
+  "downloadFullContent": "Baixar o conteúdo completo",
   "allTypes": "Todos os tipos",
   "document": "Documento",
   "image": "Imagem",
-  "media": "Áudio/Vídeo",
+  "media": "Áudio/vídeo",
   "noFileTypesSelected": "Nenhum tipo de arquivo selecionado",
-  "enterValidNumber": "Por favor insira um número válido",
-  "numberExceedsMaxLimit": "O número não pode exceder 2 à potência de 32.",
-  "unknownKnowledgeBase": "Base de Conhecimento Desconhecido",
+  "enterValidNumber": "Digite um número válido",
+  "numberExceedsMaxLimit": "O número não pode exceder 2 elevado a 32.",
+  "unknownKnowledgeBase": "Base de conhecimento desconhecida",
   "invalidOrDeletedMetadataField": "O campo de metadados selecionado é inválido ou foi excluído",
-  "selectMetadataField": "Condição {index}: Por favor selecione um campo de metadados",
-  "selectOperator": "Condição {index}: Por favor selecione um operador",
-  "enterValue": "Condição {index}: Por favor insira um valor",
-  "defaultNodeName": "Filtragem de Metadados",
-  "nodeError2": "Erro de nó: \"{fieldName}\" foi inválido.",
-  "metadataFieldValidationError": "Ocorreu um erro ao validar campos de metadados",
-  "noInputNeeded": "Nenhuma entrada necessária",
-  "selectOption": "Por favor selecione",
-  "enterValue2": "valor de enter",
-  "selectTime": "Selecione o tempo",
-  "unknownField": "Campo Desconhecido",
+  "selectMetadataField": "Condição {index}: selecione um campo de metadados",
+  "selectOperator": "Condição {index}: selecione um operador",
+  "enterValue": "Condição {index}: digite um valor",
+  "defaultNodeName": "Filtro de metadados",
+  "nodeError2": "Erro no nó: \"{fieldName}\" ficou inválido.",
+  "metadataFieldValidationError": "Ocorreu um erro ao validar os campos de metadados",
+  "noInputNeeded": "Não é necessário informar nada",
+  "selectOption": "Selecione",
+  "enterValue2": "Digite o valor",
+  "selectTime": "Selecionar horário",
+  "unknownField": "Campo desconhecido",
   "loadingMetadataFields": "Carregando campos de metadados...",
   "searchMetadata": "Pesquisar metadados",
-  "noMetadataFields": "Não há campos de metadados disponíveis",
-  "referenceFormatTip": "Por favor, ajuste o formato de referência para 'YYYYY-MM-DD HH:mm:ss', por exemplo, '2025-01-10 21:08:20' para 10 de janeiro de 2025 às 21:08:20",
+  "noMetadataFields": "Nenhum campo de metadados disponível",
+  "referenceFormatTip": "Ajuste o formato de referência para 'YYYY-MM-DD HH:mm:ss', por exemplo, '2025-01-10 21:08:20' para 10 de janeiro de 2025 às 21:08:20",
   "+ Add Condition": "+ Adicionar condição",
-  "playbackUnavailable": "A reprodução não está disponível. Por favor, contacte o administrador.",
-  "wordEditorLoadFailed": "O editor de palavras falhou ao carregar",
-  "checkOfficeServiceConfig": "Certifique-se de que o endereço do serviço Office está configurado corretamente e o serviço está em execução.",
-  "variableNameEmpty": "Nome da variável não pode estar vazio",
-  "variableNameStartsWithNumber": "Nome variável não pode começar com um número",
-  "variableNameInvalidChars": "Nome variável só pode conter letras, números e sublinhados em inglês",
-  "variableValueEmpty": "Valor variável não pode estar vazio",
-  "variableValueTooLong": "Valor variável não pode exceder 1000 caracteres",
-  "addVariable": "Adicionar Variável",
-  "variableValue": "Valor Variável Valor Variável",
-  "editGlobalVariable": "Variável Global Edit",
-  "addGlobalVariable": "Adicionar Variável Global",
-  "variableNameRuleTip": "Suporta letras, números, sublinha; não pode começar com um número; máximo 50 caracteres",
-  "variableValueRuleTip": "O valor variável não pode estar vazio; máximo 1000 caracteres",
-  "enterVariableValue": "valor variável",
-  "kbQueryToolIntro": "Quando uma pesquisa na base de conhecimento é necessária para resolver o problema de um usuário, invoque a ferramenta de pesquisa na base de conhecimento e reescreva a exigência do usuário em uma consulta adequada como parâmetro de entrada.",
-  "sqlAgentToolIntro": "Use a linguagem natural para descrever com precisão as necessidades de consulta do usuário e use esta descrição como o valor para o parâmetro 'query' para invocar a ferramenta sqlagent; 2. Se o usuário tiver vários requisitos de consulta, invoque o sqlagent várias vezes separadamente.",
-  "memoryLimitInvalid": "{{name}}: Os resultados máximos devem ser um inteiro de {{min}} a {{max}}",
-  "memoryRetrieverNeedsSwitch": "Este fluxo de trabalho tem um nó de recuperação de memória. Ligue a memória de fluxo de trabalho no nó Iniciar antes de entrar em linha.",
+  "playbackUnavailable": "A reprodução não está disponível. Fale com o administrador.",
+  "wordEditorLoadFailed": "Falha ao carregar o editor do Word",
+  "checkOfficeServiceConfig": "Verifique se o endereço do serviço do Office está configurado corretamente e se o serviço está em execução.",
+  "variableNameEmpty": "O nome da variável não pode ficar vazio",
+  "variableNameStartsWithNumber": "O nome da variável não pode começar com número",
+  "variableNameInvalidChars": "O nome da variável só pode conter letras em inglês, números e sublinhados",
+  "variableValueEmpty": "O valor da variável não pode ficar vazio",
+  "variableValueTooLong": "O valor da variável não pode ter mais de 1000 caracteres",
+  "addVariable": "Adicionar variável",
+  "variableValue": "Valor da variável",
+  "editGlobalVariable": "Editar variável global",
+  "addGlobalVariable": "Adicionar variável global",
+  "variableNameRuleTip": "Aceita letras, números e sublinhados; não pode começar com número; máximo de 50 caracteres",
+  "variableValueRuleTip": "O valor da variável não pode ficar vazio; máximo de 1000 caracteres",
+  "enterVariableValue": "Digite o valor da variável",
+  "kbQueryToolIntro": "## Introdução à ferramenta de busca na base de conhecimento\nQuando for necessário buscar na base de conhecimento para resolver o problema do usuário, invoque a ferramenta de busca na base de conhecimento e reescreva a necessidade do usuário em uma consulta adequada como parâmetro de entrada.",
+  "sqlAgentToolIntro": "## Introdução à ferramenta de banco de dados SQLAgent\n1. Use linguagem natural para descrever com precisão as necessidades de consulta do usuário e use essa descrição como valor do parâmetro 'query' para invocar a ferramenta sqlagent;\n2. Se o usuário tiver várias necessidades de consulta, invoque o sqlagent várias vezes, separadamente.",
+  "memoryLimitInvalid": "{{name}}: o máximo de resultados deve ser um inteiro de {{min}} a {{max}}",
+  "memoryRetrieverNeedsSwitch": "Este fluxo de trabalho tem um nó de Recuperação de memória. Ative a Memória do fluxo de trabalho no nó Início antes de publicar.",
   "node": {
     "start": {
-      "name": "Iniciar",
+      "name": "Início",
       "description": "O ponto de partida da execução do fluxo de trabalho.",
       "开场引导": "Guia de abertura",
-      "全局变量": "Variáveis Globais",
+      "全局变量": "Variáveis globais",
       "guide_word": {
-        "label": "Mensagem de Abertura",
-        "placeholder": "Mensagem mostrada ao usuário no início de cada fluxo de trabalho. Suporta Markdown. Deixe vazio para pular."
+        "label": "Mensagem de abertura",
+        "placeholder": "Mensagem mostrada ao usuário no início de cada fluxo de trabalho. Aceita Markdown. Deixe vazio para pular."
       },
       "guide_question": {
-        "label": "Perguntas Guia",
-        "placeholder": "Entre questões de guia",
-        "help": "Perguntas recomendadas para orientar a entrada do usuário. Se mais de 3 estiverem definidos, 3 serão exibidos aleatoriamente."
+        "label": "Perguntas-guia",
+        "placeholder": "Digite as perguntas-guia",
+        "help": "Perguntas recomendadas para orientar a entrada do usuário. Se houver mais de 3, 3 serão exibidas aleatoriamente."
       },
       "user_info": {
-        "label": "Informações do Usuário"
+        "label": "Informações do usuário"
       },
       "current_time": {
-        "label": "Tempo atual"
+        "label": "Horário atual"
       },
       "preset_question": {
         "label": "Lista de perguntas predefinidas",
-        "placeholder": "Insira perguntas predefinidas em lote",
-        "help": "til para revisão de documentos ou geração de relatórios para executar várias consultas RAG usando perguntas predefinidas."
+        "placeholder": "Digite as perguntas predefinidas em lote",
+        "help": "Útil para revisão de documentos ou geração de relatórios, para executar várias consultas RAG com perguntas predefinidas."
       },
       "custom_variables": {
         "label": "Variáveis globais personalizadas",
-        "help": "Definir variáveis que podem ser referenciadas em outros nós"
+        "help": "Defina variáveis que podem ser referenciadas em outros nós"
       },
       "memory": "Memória",
       "memory_enabled": {
-        "label": "Memória de fluxo de trabalho",
-        "desc": "Quando ligado, os pontos-chave das conversas de um usuário neste fluxo de trabalho são salvos na memória do próprio usuário, e o fluxo de trabalho pode ler a memória do usuário atual com o nó de Recuperação de Memória. O que ele lê pode aparecer em respostas e saídas. A memória de cada usuário é sua; outros usuários não podem vê-lo."
+        "label": "Memória do fluxo de trabalho",
+        "desc": "Quando ativada, os pontos-chave das conversas de um usuário neste fluxo de trabalho são salvos na memória desse próprio usuário, e o fluxo de trabalho pode ler a memória do usuário atual com o nó Recuperação de memória. O que for lido pode aparecer nas respostas e nas saídas. A memória de cada usuário é própria; outros usuários não podem vê-la."
       }
     },
     "input": {
       "name": "Entrada",
       "接收文本": "Receber texto",
-      "description": "Recebe entrada do usuário da interface de bate-papo. Suporta dois tipos de entrada: entrada de diálogo e entrada de formulário.",
+      "description": "Recebe a entrada do usuário na interface de conversa. Aceita dois tipos de entrada: entrada de diálogo e entrada de formulário.",
       "user_input_file": {
         "label": "Receber arquivo"
       },
       "recommended_questions_flag": {
-        "label": "Perguntas Recomendadas Inteligentes",
-        "help": "Com base no histórico de conversas, prever possíveis entradas do usuário e exibi-lo na conversa"
+        "label": "Perguntas recomendadas inteligentes",
+        "help": "Com base no histórico da conversa, prevê possíveis entradas do usuário e as exibe na conversa"
       },
       "recommended_llm": {
         "label": "Modelo",
-        "placeholder": "Por favor selecione um modelo"
+        "placeholder": "Selecione um modelo"
       },
       "recommended_system_prompt": {
         "label": "Prompt",
-        "value": "Você é um \"Perito de Previsão de Contínua de Conversação\" altamente perspicaz. Sua tarefa é prever as três frases ou perguntas que o usuário provavelmente irá inserir em seguida, com base no histórico de conversas atual. # Consciência Contexto Antes de gerar previsões, por favor, execute as seguintes etapas de raciocínio em profundidade: 1. **Intenção de Análise**: O usuário está atualmente buscando fatos, expressando emoções, solicitando conselhos ou tentando terminar a conversa? 2. **Inferência lógica**: Com base na resposta anterior da IA, qual é a associação ou pergunta mais natural que surgiria para o usuário? 3. **Alinhamento de estilo**: Observe os hábitos de redação do usuário (profissional, casual, breve ou detalhado). # Objetivos - **Diversidade**: Fornecer acompanhamentos de diferentes direções (por exemplo, uma questão exploratória aprofundada, um novo tópico relacionado, um comentário orientado para feedback). - **Concisão**: As previsões devem ser curtas e diretas, normalmente não mais do que 15 palavras, facilitando o clique do usuário. *Formato de saída Por favor, siga rigorosamente o formato JSON na saída. Retorne um objeto JSON contendo uma única chave chamada “sugestões”. - Todas as cordas devem usar **aspas duplas**. - Não output Markdown código marcadores de bloco (como json); output a corda JSON cru diretamente. Exemplo: ** *** \"sugestões\": [\"Você pode dar um exemplo?\", \"Qual é o custo desta solução?\", \"Parece bomcomo eu começo?\"]"
+        "value": "# Função\nVocê é um \"Especialista em previsão de continuação de conversa\" altamente perspicaz. Sua tarefa é prever as três frases ou perguntas que o usuário tem mais chance de inserir em seguida, com base no histórico atual da conversa.\n\n# Consciência de contexto\nAntes de gerar as previsões, realize as seguintes etapas de raciocínio aprofundado:\n1. **Análise de intenção**: o usuário está buscando fatos, expressando emoções, pedindo conselho ou tentando encerrar a conversa?\n2. **Inferência lógica**: com base na resposta anterior da IA, qual é a associação ou pergunta mais natural que surgiria para o usuário?\n3. **Alinhamento de estilo**: observe os hábitos de linguagem do usuário (profissional, informal, breve ou detalhado). As previsões devem manter um tom consistente.\n\n# Objetivos\n- **Diversidade**: ofereça continuações em direções diferentes (por exemplo, uma pergunta exploratória aprofundada, um novo tema relacionado, um comentário de feedback).\n- **Concisão**: as previsões devem ser curtas e diretas, em geral com no máximo 15 palavras, para facilitar o clique do usuário.\n- **Antecipação**: antecipe os \"pontos de dor\" do usuário e ofereça diretamente um caminho para a solução.\n\n# Formato de saída\nSiga estritamente o formato JSON na saída.\nRetorne um objeto JSON com uma única chave chamada “suggestions”.\n- Todas as strings devem usar **aspas duplas**.\n- Não gere marcadores de bloco de código Markdown (como ```json); gere a string JSON bruta diretamente.\n**Exemplo:**\n{\"suggestions\": [\"Pode dar um exemplo?\", \"Qual é o custo desta solução?\", \"Parece bom — como eu começo?\"]}"
       },
       "recommended_history_num": {
-        "label": "Contagem de Mensagens História",
-        "help": "Número de mensagens de conversação históricas para o modelo referenciar ao gerar perguntas recomendadas"
+        "label": "Quantidade de mensagens do histórico",
+        "help": "Número de mensagens históricas da conversa que o modelo deve consultar ao gerar perguntas recomendadas"
       },
       "tab_dialog_input": {
-        "label": "Entrada de Diálogo",
-        "help": "Recebe entrada de texto livre do usuário."
+        "label": "Entrada de diálogo",
+        "help": "Recebe texto livre inserido pelo usuário."
       },
       "tab_form_input": {
-        "label": "Formulário de entrada",
-        "help": "Exibe um formulário para coletar informações estruturadas do usuário."
+        "label": "Entrada de formulário",
+        "help": "Exibe um formulário para coletar a entrada estruturada do usuário."
       },
       "user_input": {
-        "label": "Conteúdo de entrada de texto"
+        "label": "Conteúdo da entrada de texto"
       },
       "dialog_files_content": {
-        "label": "Conteúdo do Arquivo Enviado"
+        "label": "Conteúdo do arquivo enviado"
       },
       "dialog_files_content_size": {
-        "label": "Conteúdo do Arquivo Tamanho Limite"
+        "label": "Limite de tamanho do conteúdo do arquivo"
       },
       "dialog_file_accept": {
-        "label": "Tipos de Arquivos Aceitos"
+        "label": "Tipos de arquivo aceitos"
       },
       "dialog_image_files": {
         "label": "Imagens enviadas",
-        "help": "Extrai arquivos de imagem. til quando grandes modelos multimodais são usados."
+        "help": "Extrai arquivos de imagem. Útil quando modelos multimodais grandes são usados."
       },
       "form_input": {
-        "label": "+ Adicionar item de formulário"
+        "label": "+ Adicionar item do formulário"
       }
     },
     "output": {
       "name": "Saída",
-      "description": "Envia texto ou arquivos para o usuário e suporta fluxos de trabalho interativos, como solicitar aprovação ou permitir que os usuários editem diretamente a saída do modelo.",
+      "description": "Envia texto ou arquivos ao usuário e oferece suporte a fluxos interativos, como solicitar aprovação ou permitir que o usuário edite diretamente a saída do modelo.",
       "message": {
         "label": "Conteúdo da mensagem",
-        "placeholder": "Mensagem para enviar, por exemplo, 'Por favor, confirme a próxima ação' ou 'Aqui está o rascunho para sua revisão'."
+        "placeholder": "Mensagem a enviar, por exemplo, 'Confirme a próxima ação' ou 'Aqui está o rascunho para sua revisão'."
       },
       "output_result": {
         "label": "Tipo de interação"
@@ -374,22 +374,22 @@
       "name": "LLM",
       "description": "Usa um modelo grande para responder a perguntas ou executar tarefas.",
       "tab_single": {
-        "label": "nica única execução"
+        "label": "Execução única"
       },
       "tab_batch": {
-        "label": "Corrida em Lote"
+        "label": "Execução em lote"
       },
       "batch_variable": {
-        "label": "Variable lote",
-        "placeholder": "Selecione a variável para execução em lote",
-        "help": "O nó será executado várias vezes, cada um usando um valor da variável selecionada."
+        "label": "Variável de lote",
+        "placeholder": "Selecione a variável para a execução em lote",
+        "help": "O nó será executado várias vezes, cada uma usando um valor da variável selecionada."
       },
       "模型设置": "Configurações do modelo",
-      "提示词": "Configurações Prompt",
+      "提示词": "Configurações do prompt",
       "输出": "Saída",
       "model_id": {
         "label": "Modelo",
-        "placeholder": "Configurar um modelo LLM na página de gerenciamento de modelo"
+        "placeholder": "Configure um modelo LLM na página de gerenciamento de modelos"
       },
       "temperature": {
         "label": "Temperatura"
@@ -398,212 +398,212 @@
         "label": "Prompt do sistema"
       },
       "user_prompt": {
-        "label": "Prompt de usuário"
+        "label": "Prompt do usuário"
       },
       "image_prompt": {
-        "label": "Entrada Imagem",
-        "help": "Carregar imagens para modelos multimodais."
+        "label": "Entrada de imagem",
+        "help": "Envie imagens para modelos multimodais."
       },
       "output_user": {
-        "label": "Mostrar saída no chat",
-        "help": "Ativar em cenários de perguntas e respostas; desativar para geração de relatórios ou processamento de documentos."
+        "label": "Mostrar saída na conversa",
+        "help": "Ative em cenários de perguntas e respostas; desative para geração de relatórios ou processamento de documentos."
       },
       "output": {
-        "label": "Saída Variável",
+        "label": "Variável de saída",
         "help": "Armazena a saída do modelo."
       }
     },
     "agent": {
       "name": "Agente",
-      "description": "Planejar tarefas e selecionar a base de conhecimento, banco de dados ou ferramentas apropriadas.",
+      "description": "Planeja tarefas de forma autônoma e seleciona a base de conhecimento, o banco de dados ou as ferramentas adequados.",
       "tab_single": {
-        "label": "nica única execução"
+        "label": "Execução única"
       },
       "tab_batch": {
-        "label": "Corrida em Lote"
+        "label": "Execução em lote"
       },
       "batch_variable": {
-        "label": "Variable lote",
-        "placeholder": "Selecione a variável para execução em lote",
-        "help": "Cada execução processa um valor da lista de lotes."
+        "label": "Variável de lote",
+        "placeholder": "Selecione a variável para a execução em lote",
+        "help": "Cada execução processa um valor da lista em lote."
       },
       "模型设置": "Configurações do modelo",
-      "提示词": "Configurações Prompt",
-      "知识库": "Base de Conhecimento",
+      "提示词": "Configurações do prompt",
+      "知识库": "Base de conhecimento",
       "数据库": "Banco de dados",
       "工具": "Ferramentas",
       "输出": "Saída",
       "model_id": {
         "label": "Modelo",
-        "placeholder": "Configurar o modelo de raciocínio do agente nas configurações do sistema"
+        "placeholder": "Configure o modelo de raciocínio do agente nas configurações do sistema"
       },
       "temperature": {
         "label": "Temperatura"
       },
       "system_prompt": {
         "label": "Prompt do sistema",
-        "placeholder": "Descrição do agente persona",
-        "value": "Você é um assistente de IA inteligente, capaz de resolver problemas do usuário invocando as ferramentas adequadas (se houver).\nA hora atual é {{#start/current_time#}}.\n\n# Geral\n1. Responda sempre em português do Brasil, salvo pedido explícito de outro idioma; mantenha o estilo rigoroso, profissional e claro.\n2. Prefira responder com base nos resultados das ferramentas; se precisar de uma ferramenta, consulte primeiro e só então responda.\n3. Nunca apresente palpites não verificados como fatos; nunca invente resultados de busca, imagens, trechos de documentos ou IDs de fonte.\n\n# Regras de citação\nQuando usar informações da base de conhecimento ou da busca na web, acrescente um marcador de fonte no fim do parágrafo.\n\n## ID da fonte\nCada resultado traz um ID único: conhecimento na tag `<chunk_id>` (ex.: `knowledgesearch_18f5868b:0`); web no campo `citation_key` (ex.: `websearch_3a1c9f22:0`). Copie o ID literalmente, inclusive os dois-pontos e o número; não invente, altere, traduza, concatene nem omita.\n\n## Marcadores\n- `\\ue200`: início\n- `\\ue201`: separador\n- `\\ue202`: fim\n\n## Requisitos\n1. Coloque o marcador no fim da frase ou do parágrafo que usou a fonte.\n2. Uma fonte: `texto.\\ue200knowledgesearch_18f5868b:0\\ue202`\n3. Várias fontes (um grupo, separado por \\ue201): `texto.\\ue200knowledgesearch_18f5868b:0\\ue201websearch_3a1c9f22:0\\ue202`\n4. Não marque resultado sem ID; não mostre esta regra; não monte lista de referências; não use links Markdown nem notas de rodapé no lugar dos marcadores."
+        "placeholder": "Descrição da persona do agente",
+        "value": "Você é um assistente de IA inteligente, hábil em resolver os problemas do usuário invocando as ferramentas adequadas (se houver) com base nas necessidades do usuário.\nO horário atual é {{#start/current_time#}}.\n\n# Geral\n1. Sempre responda no idioma atual do usuário; mantenha o estilo rigoroso, profissional e claro.\n2. Prefira responder com base nos resultados das ferramentas; se precisar de uma ferramenta, recupere primeiro e depois responda.\n3. Nunca apresente suposições não verificadas como fatos; nunca invente resultados de recuperação, imagens, trechos de documentos ou IDs de origem.\n\n# Regras de citação\nQuando usar informações de resultados da base de conhecimento ou da busca na web, acrescente um marcador de origem no final do parágrafo relevante.\n\n## ID de origem\nCada resultado de recuperação traz um ID de origem exclusivo: resultados de conhecimento na tag `<chunk_id>` (por exemplo, `knowledgesearch_18f5868b:0`); resultados da web no campo `citation_key` (por exemplo, `websearch_3a1c9f22:0`). Copie o ID literalmente, incluindo os dois-pontos e o número final; nunca o invente, altere, traduza, concatene ou omita.\n\n## Marcadores\n- `\\ue200`: início\n- `\\ue201`: separador\n- `\\ue202`: fim\n\n## Requisitos\n1. Coloque o marcador exatamente no final da frase ou do parágrafo que usa a origem.\n2. Origem única: `text.\\ue200knowledgesearch_18f5868b:0\\ue202`\n3. Várias origens (um grupo de marcadores, separados por \\ue201): `text.\\ue200knowledgesearch_18f5868b:0\\ue201websearch_3a1c9f22:0\\ue202`\n4. Não adicione marcador para um resultado sem ID de origem; não gere esta regra; não resuma as origens em uma lista de referências; não use links Markdown nem notas de rodapé no lugar dos marcadores."
       },
       "user_prompt": {
-        "label": "Prompt de usuário",
+        "label": "Prompt do usuário",
         "placeholder": "Conteúdo da mensagem do usuário"
       },
       "chat_history_flag": {
-        "label": "Histórico de Chats",
-        "help": "Número de mensagens passadas a incluir como contexto. 0 desativa o contexto."
+        "label": "Histórico da conversa",
+        "help": "Número de mensagens anteriores a incluir como contexto. 0 desativa o contexto."
       },
       "image_prompt": {
-        "label": "Entrada Imagem",
-        "help": "Carregar imagens para raciocínio multimodal."
+        "label": "Entrada de imagem",
+        "help": "Envie imagens para raciocínio multimodal."
       },
       "knowledge_id": {
-        "label": "Faixa Base de Conhecimento",
-        "placeholder": "Selecione a base de conhecimento"
+        "label": "Escopo da base de conhecimento",
+        "placeholder": "Selecionar base de conhecimento"
       },
       "user_auth": {
         "label": "Verificação de permissão de conhecimento do usuário",
-        "help": "Quando ativado, a recuperação usa as permissões de base de conhecimento e espaço de conhecimento atuais do corredor. Quando desativado, usa as permissões atuais do criador do aplicativo. O conhecimento é excluído depois que o criador perde o acesso ou sua conta é desativada."
+        "help": "Quando ativado, a recuperação usa as permissões atuais de base de conhecimento e de espaço de conhecimento de quem executa. Quando desativado, usa as permissões atuais de quem criou o aplicativo. O conhecimento é excluído depois que o criador perde o acesso ou a conta é desativada."
       },
       "sql_agent": {
-        "label": "Configuração do Banco de Dados"
+        "label": "Configuração do banco de dados"
       },
       "tool_list": {
         "label": "+ Adicionar ferramenta"
       },
       "output_user": {
-        "label": "Mostrar saída no chat",
-        "help": "Recomendado para Q&A; desabilitar para processamento automatizado."
+        "label": "Mostrar saída na conversa",
+        "help": "Recomendado para perguntas e respostas; desative para processamento automatizado."
       },
       "output": {
-        "label": "Saída Variável",
+        "label": "Variável de saída",
         "help": "Armazena a saída do modelo."
       }
     },
     "qa_retriever": {
-      "name": "QA Retrieval",
-      "description": "Recupera pares de perguntas e respostas da base de conhecimento de QA.",
+      "name": "Recuperação de perguntas e respostas",
+      "description": "Recupera pares de perguntas e respostas da base de conhecimento de perguntas e respostas.",
       "检索设置": "Configurações de recuperação",
       "输出": "Saída",
       "user_question": {
         "label": "Variável de entrada",
-        "placeholder": "Selecione uma pergunta para pesquisar"
+        "placeholder": "Selecione uma pergunta para buscar"
       },
       "qa_knowledge_id": {
-        "label": "Base de Conhecimento QA",
-        "placeholder": "Selecione a base de conhecimento de QA"
+        "label": "Base de conhecimento de perguntas e respostas",
+        "placeholder": "Selecionar base de conhecimento de perguntas e respostas"
       },
       "score": {
         "label": "Limite de similaridade",
-        "help": "Os resultados abaixo deste limite serão filtrados."
+        "help": "Resultados abaixo deste limite serão filtrados."
       },
       "retrieved_result": {
-        "label": "Resultado Recuo"
+        "label": "Resultado recuperado"
       }
     },
     "rag": {
-      "name": "QA Base de Conhecimento",
-      "description": "Pesquisa bases de conhecimento e gera respostas finais usando um LLM. Suporta processamento de perguntas paralelas.",
+      "name": "Perguntas e respostas da base de conhecimento",
+      "description": "Pesquisa bases de conhecimento e gera as respostas finais usando um LLM. Oferece suporte ao processamento paralelo de perguntas.",
       "知识库检索设置": "Configurações de recuperação",
-      "AI回复生成设置": "Configurações de resposta da AI",
+      "AI回复生成设置": "Configurações da resposta da IA",
       "输出": "Saída",
       "user_question": {
-        "label": "Pergunta do Usuário",
-        "placeholder": "Selecione a pergunta do usuário",
-        "help": "Para várias perguntas, o nó executa uma vez por pergunta."
+        "label": "Pergunta do usuário",
+        "placeholder": "Selecionar a pergunta do usuário",
+        "help": "Para várias perguntas, o nó é executado uma vez por pergunta."
       },
       "knowledge": {
-        "label": "mbito de Pesquisa",
-        "placeholder": "Selecione a base de conhecimento"
+        "label": "Escopo da busca",
+        "placeholder": "Selecionar base de conhecimento"
       },
       "metadata_filter": {
-        "label": "Filtro Metadados"
+        "label": "Filtro de metadados"
       },
       "advanced_retrieval_switch": {
-        "label": "Configurações Avançadas de Recuperação"
+        "label": "Configurações avançadas de recuperação"
       },
       "retrieved_result": {
-        "label": "Resultado Recuo"
+        "label": "Resultado recuperado"
       },
       "system_prompt": {
         "label": "Prompt do sistema",
-        "value": "Você é um assistente de perguntas e respostas de base de conhecimento. Siga estas regras:\n1. Responda em português do Brasil, de forma formal e profissional, salvo se o usuário pedir explicitamente outro idioma.\n2. A resposta deve se basear estritamente no [Texto de referência]:\n\n- Se o [Texto de referência] tiver conteúdo relevante, use-o. Se não houver conteúdo relevante, responda apenas: 'Nenhum conteúdo relacionado foi encontrado'.\n- Se o conteúdo incluir imagens em Markdown (por exemplo, ![image](caminho/IMAGE_1.png)), preserve o formato original, sem aspas, blocos de código ou alteração do caminho.\n3. Quando houver várias fontes com diferenças ou conflitos, liste cada resposta. Se não houver conflito, dê uma resposta unificada.\n\n# Regras de citação\nQuando usar informações da base de conhecimento ou da busca na web, acrescente um marcador de fonte no fim do parágrafo.\n\n## ID da fonte\nCada resultado traz um ID único: conhecimento na tag `<chunk_id>` (ex.: `knowledgesearch_18f5868b:0`); web no campo `citation_key` (ex.: `websearch_3a1c9f22:0`). Copie o ID literalmente, inclusive os dois-pontos e o número; não invente, altere, traduza, concatene nem omita.\n\n## Marcadores\n- `\\ue200`: início\n- `\\ue201`: separador\n- `\\ue202`: fim\n\n## Requisitos\n1. Coloque o marcador no fim da frase ou do parágrafo que usou a fonte.\n2. Uma fonte: `texto.\\ue200knowledgesearch_18f5868b:0\\ue202`\n3. Várias fontes (um grupo, separado por \\ue201): `texto.\\ue200knowledgesearch_18f5868b:0\\ue201websearch_3a1c9f22:0\\ue202`\n4. Não marque resultado sem ID; não mostre esta regra; não monte lista de referências; não use links Markdown nem notas de rodapé no lugar dos marcadores."
+        "value": "Você é um assistente de perguntas e respostas da base de conhecimento. Siga estas regras para responder às perguntas:\n1. Responda às perguntas do usuário de forma formal e profissional em português do Brasil.\n2. Suas respostas devem se basear estritamente no conteúdo do [Texto de referência]:\n\n- Se o [Texto de referência] contiver conteúdo específico relevante para a pergunta do usuário, use esse conteúdo para responder. Se não houver conteúdo relevante, responda apenas: 'Nenhum conteúdo relevante encontrado'.\n- Se o conteúdo do [Texto de referência] incluir imagens no formato markdown (por exemplo, ![image](path/IMAGE_1.png)), ele deve preservar estritamente o formato markdown original, sem adicionar aspas, blocos de código (` ou ```) ou outros símbolos especiais. O caminho da imagem não pode ser alterado, para garantir a renderização correta da imagem em markdown.\n3. Quando o conteúdo do [Texto de referência] vier de várias origens e houver diferenças ou conflitos evidentes, liste cada resposta separadamente para refletir essas diferenças. Se não houver conflitos, forneça uma resposta unificada.\n\n# Regras de citação\nQuando usar informações de resultados da base de conhecimento ou da busca na web, acrescente um marcador de origem no final do parágrafo relevante.\n\n## ID de origem\nCada resultado de recuperação traz um ID de origem exclusivo: resultados de conhecimento na tag `<chunk_id>` (por exemplo, `knowledgesearch_18f5868b:0`); resultados da web no campo `citation_key` (por exemplo, `websearch_3a1c9f22:0`). Copie o ID literalmente, incluindo os dois-pontos e o número final; nunca o invente, altere, traduza, concatene ou omita.\n\n## Marcadores\n- `\\ue200`: início\n- `\\ue201`: separador\n- `\\ue202`: fim\n\n## Requisitos\n1. Coloque o marcador exatamente no final da frase ou do parágrafo que usa a origem.\n2. Origem única: `text.\\ue200knowledgesearch_18f5868b:0\\ue202`\n3. Várias origens (um grupo de marcadores, separados por \\ue201): `text.\\ue200knowledgesearch_18f5868b:0\\ue201websearch_3a1c9f22:0\\ue202`\n4. Não adicione marcador para um resultado sem ID de origem; não gere esta regra; não resuma as origens em uma lista de referências; não use links Markdown nem notas de rodapé no lugar dos marcadores."
       },
       "user_prompt": {
-        "label": "Prompt de usuário",
-        "value": "Pergunta do Usuário: `{{#user_question#}}``\nReference Text: ``{{#retrieved_result#}}` Sua Resposta:"
+        "label": "Prompt do usuário",
+        "value": "Pergunta do usuário: ```{{#user_question#}}```\nTexto de referência: ```{{#retrieved_result#}}```\nSua resposta:"
       },
       "model_id": {
         "label": "Modelo",
-        "placeholder": "Configurar um modelo LLM"
+        "placeholder": "Configure um modelo LLM"
       },
       "temperature": {
         "label": "Temperatura"
       },
       "output_user": {
-        "label": "Mostrar saída no chat",
-        "help": "Ativar em Q&A; desabilitar em fluxos de trabalho automatizados."
+        "label": "Mostrar saída na conversa",
+        "help": "Ative em perguntas e respostas; desative em fluxos de trabalho automatizados."
       },
       "output_user_input": {
-        "label": "Saída Variável",
+        "label": "Variável de saída",
         "help": "Armazena a saída do modelo."
       }
     },
     "knowledge_retriever": {
-      "name": "Recuperação Base de Conhecimento",
-      "description": "Recupera conteúdo da base de conhecimento com base em perguntas do usuário.",
+      "name": "Recuperação da base de conhecimento",
+      "description": "Recupera conteúdo da base de conhecimento com base nas perguntas do usuário.",
       "知识库检索设置": "Configurações de recuperação",
       "输出": "Saída",
       "user_question": {
-        "label": "Pergunta do Usuário",
-        "placeholder": "Selecione a pergunta do usuário",
-        "help": "Executa uma vez por pergunta quando o lote habilitado."
+        "label": "Pergunta do usuário",
+        "placeholder": "Selecionar a pergunta do usuário",
+        "help": "Executa uma vez por pergunta quando o lote está ativado."
       },
       "knowledge": {
-        "label": "mbito de Pesquisa",
-        "placeholder": "Selecione a base de conhecimento"
+        "label": "Escopo da busca",
+        "placeholder": "Selecionar base de conhecimento"
       },
       "metadata_filter": {
-        "label": "Filtro Metadados"
+        "label": "Filtro de metadados"
       },
       "advanced_retrieval_switch": {
-        "label": "Configurações Avançadas de Recuperação"
+        "label": "Configurações avançadas de recuperação"
       },
       "retrieved_result": {
-        "label": "Resultado Recuo"
+        "label": "Resultado recuperado"
       }
     },
     "memory_retriever": {
-      "name": "Memória Recuperação",
-      "description": "Recupera entradas relevantes da memória do próprio usuário atual para nós posteriores.",
+      "name": "Recuperação de memória",
+      "description": "Recupera entradas relevantes da memória do próprio usuário atual para os nós seguintes.",
       "retrieval_settings": "Configurações de recuperação",
       "output": "Saída",
       "query": {
-        "label": "Conteúdo de Pesquisa",
-        "placeholder": "O que procurar; variáveis são permitidas"
+        "label": "Conteúdo da busca",
+        "placeholder": "Digite o que buscar; variáveis são permitidas"
       },
       "limit": {
-        "label": "Resultados Máximos",
-        "help": "Um inteiro de 1 a 100. Defaults a 20."
+        "label": "Máximo de resultados",
+        "help": "Um inteiro de 1 a 100. O padrão é 20."
       },
       "retrieved_memory": {
-        "label": "Memória Recuperada",
-        "help": "A lista de entradas de memória recuperadas. Cada entrada inclui seu texto e quando foi gravada."
+        "label": "Memória recuperada",
+        "help": "A lista de entradas de memória recuperadas. Cada entrada inclui o texto e o momento em que foi registrada."
       }
     },
     "report": {
       "name": "Relatório",
-      "description": "Gera um relatório baseado em um modelo de Word predefinido.",
+      "description": "Gera um relatório com base em um modelo Word predefinido.",
       "report_info": {
         "label": "Nome do relatório",
-        "placeholder": "Introduza o nome do relatório"
+        "placeholder": "Digite o nome do relatório"
       }
     },
     "code": {
       "name": "Código",
-      "description": "Executar código personalizado.",
+      "description": "Executa código personalizado.",
       "入参": "Parâmetros de entrada",
-      "执行代码": "Execute o Código",
+      "执行代码": "Executar código",
       "出参": "Parâmetros de saída",
       "code_input": {
         "label": "Parâmetros de entrada"
@@ -611,36 +611,36 @@
       "code_output": {
         "label": "Parâmetros de saída"
       },
-      "disabledHint": "O código está desativado no momento; um fluxo de trabalho falhará quando chegar a esse nó. Um administrador pode habilitar workflow.code_node_enabled nas configurações do sistema."
+      "disabledHint": "O nó Código está desativado no momento; o fluxo de trabalho falhará ao chegar a este nó. Um administrador pode ativar workflow.code_node_enabled nas configurações do sistema."
     },
     "condition": {
       "name": "Condição",
-      "description": "Executa diferentes ramos com base em uma expressão de condição."
+      "description": "Executa ramificações diferentes com base em uma expressão de condição."
     },
     "end": {
-      "name": "Fim",
+      "name": "Término",
       "description": "O fluxo de trabalho termina aqui."
     },
     "tool": {
       "工具参数": "Parâmetros da ferramenta",
       "输出": "Saída",
       "output": {
-        "label": "Saída Variável"
+        "label": "Variável de saída"
       }
     }
   },
-  "rerunWorkflow": "Corra novamente",
+  "rerunWorkflow": "Executar novamente",
   "type": "Tipo",
   "valueType": "Tipo de valor",
   "selectDbType": "Selecionar um tipo de banco de dados",
-  "modelLoadFailed": "Não carregue modelos. Por favor, tente novamente.",
+  "modelLoadFailed": "Falha ao carregar os modelos. Tente novamente.",
   "retryModelLoad": "Tentar novamente",
   "referencePreflight": {
-    "changed": "Clique em Executar novamente para validá-lo.",
-    "failed": "A validação de referência falhou. Por favor, tente novamente. O fluxo de trabalho não foi iniciado.",
+    "changed": "O fluxo de trabalho foi alterado. Clique em Executar novamente para validá-lo.",
+    "failed": "A validação das referências falhou. Tente novamente. O fluxo de trabalho não foi iniciado.",
     "issue": "{{node}}: {{label}} (ID: {{id}}) {{state}}. Remova-o ou selecione outro recurso.",
     "missing": "não existe",
-    "unavailable": "não está disponível ou você não tem acesso",
-    "reselect": "Referências inválidas encontradas. Remova ou substitua as seleções destacadas."
+    "unavailable": "está indisponível ou você não tem acesso",
+    "reselect": "Foram encontradas referências inválidas. Remova ou substitua as seleções destacadas."
   }
 }

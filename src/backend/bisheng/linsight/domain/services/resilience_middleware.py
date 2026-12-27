@@ -50,9 +50,9 @@ from bisheng.llm.domain.llm.response_validation import IncompleteStreamError, ha
 # USER's language and not echo this notice verbatim, so an English deliverable
 # never leaks an untranslated Chinese banner.
 _DEGRADE_MESSAGE = (
-    "⚠️ 本步因触发模型服务商安全策略或多次调用失败已被跳过，结果不完整。"
-    "请基于其他已获得的信息继续完成任务，并在最终交付物中用用户的语言简要说明此处缺失，"
-    "不要原样输出本提示。\n"
+    "⚠️ Esta etapa foi pulada porque acionou a política de segurança do provedor do modelo ou falhou várias vezes; o resultado está incompleto. "
+    "Continue a tarefa com as demais informações já obtidas e, no entregável final, explique de forma breve essa lacuna no idioma do usuário; "
+    "não reproduza este aviso literalmente.\n"
     "[System note] This step was skipped due to a provider safety block or repeated "
     "call failures; its result is incomplete. Continue with the information already "
     "gathered, briefly acknowledge the gap in the final deliverable using the user's "
@@ -69,9 +69,9 @@ _DEGRADE_MESSAGE = (
 # truncating, the (truncated) response is returned and the L3 tool-loop breaker /
 # L4 recursion ceiling takes over.
 _TRUNCATION_NUDGE = (
-    "⚠️ 你上一次的输出因过长被截断（finish_reason=length），导致工具调用的参数不完整、无法执行。"
-    "请把要写入的内容拆成多个较小的部分：先用 write_file 写入第一部分（务必在同一次调用里放入该部分的完整 content），"
-    "再用 edit_file 逐段追加后续内容；或显著缩短单次写入的内容量。不要重复相同的超长调用。"
+    "⚠️ A sua saída anterior foi truncada por ser longa demais (finish_reason=length), e os parâmetros da chamada de ferramenta ficaram incompletos e não puderam ser executados. "
+    "Divida o conteúdo a gravar em partes menores: primeiro grave a primeira parte com write_file (coloque o content completo dessa parte na mesma chamada) "
+    "e depois acrescente o restante, parte por parte, com edit_file; ou reduza bastante o volume de cada gravação. Não repita a mesma chamada longa demais."
 )
 
 # finish/stop reasons that mean "output was cut off by the max-token limit",
@@ -98,8 +98,8 @@ _TRUNCATION_FINISH_REASONS = frozenset({"length", "max_tokens", "max_output_toke
 # ---------------------------------------------------------------------------
 
 _TRUNCATED_TURN_NUDGE = (
-    "⚠️ 你上一次的输出因过长被截断（finish_reason=length），没有给出任何工具调用或完整答复。"
-    "请大幅缩短思考过程，直接调用下一步需要的工具；如果任务已经完成，请简短给出最终答复。"
+    "⚠️ A sua saída anterior foi truncada por ser longa demais (finish_reason=length) e não trouxe nenhuma chamada de ferramenta nem resposta completa. "
+    "Encurte bastante o raciocínio e chame diretamente a ferramenta necessária no próximo passo; se a tarefa já estiver concluída, dê a resposta final de forma breve."
 )
 
 # One retry only: every attempt re-sends the whole request (79k input tokens in the

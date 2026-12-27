@@ -56,14 +56,14 @@ from loguru import logger
 # Substring of the corrective ToolMessage so a later pass can count "already
 # nudged this turn" from the message history alone (no per-instance state — the
 # agent is rebuilt on resume and a middleware attribute would not survive).
-INVALID_ARGS_MARKER = "参数不是合法的 JSON"
+INVALID_ARGS_MARKER = "os parâmetros não são um JSON válido"
 
 _INVALID_ARGS_HINT = (
-    "⚠️ 你上一次对 {name} 的调用没有执行：{marker}（{error}）。"
-    "最常见的原因是字符串值内部出现了未转义的英文双引号。"
-    "请只重新调用一次 {name}，并保证参数是合法 JSON："
-    '字符串内需要引号时改用中文引号「」/“”，或写成 \\" 转义；'
-    "不要把参数整体或嵌套数组序列化成字符串；不要重复同一个键。"
+    "⚠️ A chamada anterior de {name} não foi executada: {marker} ({error}). "
+    "A causa mais comum é aspas duplas inglesas sem escape dentro de um valor de string. "
+    "Chame {name} de novo uma única vez e garanta que os parâmetros sejam JSON válido: "
+    'quando precisar de aspas dentro de uma string, use «» ou “”, ou escape com \\"; '
+    "não serialize o parâmetro inteiro nem arrays aninhados como string; não repita a mesma chave."
 )
 
 # How much of the raw argument string to echo back in the error (a truncated
@@ -218,7 +218,7 @@ class LinsightInvalidToolCallRepairMiddleware(AgentMiddleware):
             error = _json_error(raw_text) if raw_text else "arguments were empty"
             content = _INVALID_ARGS_HINT.format(name=name, marker=INVALID_ARGS_MARKER, error=error)
             if preview:
-                content += f"\n收到的参数开头：{preview}"
+                content += f"\nInício dos parâmetros recebidos: {preview}"
             tool_msgs.append(ToolMessage(content=content, name=name, tool_call_id=call_id, status="error"))
 
         update: dict[str, Any] = {}

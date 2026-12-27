@@ -1374,7 +1374,7 @@ class LinsightWorkflowTask:
         # Prepend the current-time block (same rationale as _build_agent_input):
         # per-task time awareness without busting the static system-prompt cache.
         agent_input = {
-            "messages": [{"role": "user", "content": f"{self._current_time_block()}\n# 用户问题\n{question}"}]
+            "messages": [{"role": "user", "content": f"{self._current_time_block()}\n# Pergunta do usuário\n{question}"}]
         }
         await self._drive_turn(agent, session_model, agent_input)
 
@@ -2534,8 +2534,8 @@ class LinsightWorkflowTask:
         repo-wide ``default_factory=datetime.now``.
         """
         now = datetime.now()
-        weekday = "一二三四五六日"[now.weekday()]
-        return f"# 当前时间\n{now.strftime('%Y-%m-%d %H:%M')} 周{weekday}（服务器本地时区）"
+        weekday = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo")[now.weekday()]
+        return f"# Hora atual\n{now.strftime('%Y-%m-%d %H:%M')} {weekday} (fuso horário local do servidor)"
 
     @staticmethod
     def _build_agent_input(
@@ -2563,7 +2563,7 @@ class LinsightWorkflowTask:
             # Header the question like every other block (# 当前时间 / # 可用文件 /
             # # 可用知识库 / # 前情回顾) so it is clearly delimited from the time
             # block above it instead of bleeding into it.
-            parts.append(f"# 用户问题\n{session_model.question}")
+            parts.append(f"# Pergunta do usuário\n{session_model.question}")
         if file_list:
             # file_list is a list[str] (prepare_file_list returns a single-element
             # list holding the <uploaded_files> block). Join it — interpolating the

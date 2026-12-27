@@ -1,160 +1,160 @@
 {
-  "webFetchEngine": "Motor de leitura",
+  "webFetchEngine": "Mecanismo de leitura",
   "openaiApiVersionPlaceholder": "Exemplo: 2024-02-01",
-  "webFetchMaxCharsHint": "Quando um corpo de página é mais longo do que isso, apenas o início é retornado e o modelo é informado de que o conteúdo foi cortado.",
+  "webFetchMaxCharsHint": "Quando o corpo de uma página for maior do que isso, apenas o início é retornado e o modelo é informado de que o conteúdo foi cortado.",
   "providerOfficialLabel": "Nuvem oficial",
   "addMcpServer": "Adicionar servidor MCP",
-  "imageViewNoVisualModel": "Nenhum modelo está marcado como um modelo de visão ainda. Ligue o interruptor de visão para um modelo de bancada primeiro.",
-  "refreshSuccess": "Actualizar com sucesso",
-  "executionE2bLabel": "Correr na caixa de areia E2B",
-  "siliconflowApiKeyLabel": "Chave API SiliconFlow",
-  "feishuAppIdTooltip": "O identificador único do aplicativo.",
-  "sandboxTokenLabel": "token de acesso",
-  "timeoutTooltip": "O tempo máximo em milissegundos o rastreador espera por uma página antes de abortar.",
+  "imageViewNoVisualModel": "Ainda não há modelo marcado como modelo de visão. Ative primeiro o interruptor de visão de um modelo da bancada de trabalho.",
+  "refreshSuccess": "Atualização concluída",
+  "executionE2bLabel": "Executar no sandbox E2B",
+  "siliconflowApiKeyLabel": "Chave de API da SiliconFlow",
+  "feishuAppIdTooltip": "O identificador exclusivo do aplicativo.",
+  "sandboxTokenLabel": "Token de acesso",
+  "timeoutTooltip": "Tempo máximo, em milissegundos, que o rastreador espera por uma página antes de abortar.",
   "sandboxAddressPlaceholder": "Uma réplica por linha, por exemplo http://10.0.0.1:8080",
-  "sandboxTestConnection": "Conexão de teste",
+  "sandboxTestConnection": "Testar conexão",
   "feishuAppSecretTooltip": "O segredo do aplicativo gerado pela plataforma quando o aplicativo é criado.",
-  "sandboxDeploymentAddress": "Endereços na configuração de implantação",
-  "sandboxTestRunning": "Conexão de teste",
+  "sandboxDeploymentAddress": "Endereços da configuração de implantação",
+  "sandboxTestRunning": "Testando conexão",
   "imageViewModelLabel": "Modelo de visão",
   "encryptMethodStarttlsLabel": "Criptografia STARTTLS",
-  "sandboxTestScope": "O resultado só mostra se este processo de serviço de plataforma pode chegar à caixa de areia e se o token é aceito. Ele não fala por outros processos e não executa código.",
-  "webFetchMaxChars": "Comprimento máximo do corpo (personagens)",
-  "providerPrivateTooltip": "Implante o E2B em seu ambiente local, aponte o domínio para seu endereço auto-hospedado e deixe seu backend E2B lidar com autenticação de chave API.",
-  "deepCrawlDetailConfigDescription": "Configurações avançadas de rastreamento profundo (somente afetam solicitações de rastreamento)",
-  "serviceProviderLabel": "Prestador de serviços",
-  "domainCannotBeEmpty": "Domínio não pode estar vazio",
-  "sandboxTokenPlaceholder": "Deixe em branco para manter o token de implantação. A máscara significa inalterada.",
+  "sandboxTestScope": "O resultado mostra apenas se este processo do serviço da plataforma consegue alcançar o sandbox e se o token é aceito. Ele não representa outros processos e não executa código.",
+  "webFetchMaxChars": "Comprimento máximo do corpo (caracteres)",
+  "providerPrivateTooltip": "Implante o E2B no seu ambiente local, aponte o domínio para o endereço auto-hospedado e deixe o serviço interno do E2B tratar a autenticação da chave de API.",
+  "deepCrawlDetailConfigDescription": "Configurações avançadas de rastreamento profundo (afetam apenas solicitações de rastreamento (Crawl))",
+  "serviceProviderLabel": "Provedor de serviço",
+  "domainCannotBeEmpty": "O domínio não pode ficar vazio",
+  "sandboxTokenPlaceholder": "Deixe em branco para manter o token da implantação. A máscara significa que o valor não foi alterado.",
   "tools": {
     "macro_china_shrzgm": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "Incremento e desagregação mensal do financiamento social total",
-      "name": "Incremento Financiamento Social"
+      "desc": "Incremento mensal do financiamento social total e sua composição",
+      "name": "Incremento do financiamento social"
     },
     "tianyancha_search_company": {
       "params": {
-        "query": "palavra-chave"
+        "query": "Palavra-chave"
       },
-      "desc": "Recupere uma lista de empresas que correspondem a uma palavra-chave, incluindo nome, tipo, data, status, código de crédito, etc.",
-      "name": "Empresas de Pesquisa"
+      "desc": "Recupera uma lista de empresas que correspondem a uma palavra-chave, incluindo nome, tipo, data, status, código de crédito etc.",
+      "name": "Pesquisar empresas"
     },
     "calculator": {
       "params": {},
-      "desc": "Computar expressões matemáticas",
+      "desc": "Calcula expressões matemáticas",
       "name": "Calculadora"
     },
     "tianyancha_get_company_baseinfo": {
       "params": {
-        "query": "palavra-chave"
+        "query": "Palavra-chave de pesquisa"
       },
-      "desc": "Recuperar informações básicas, incluindo nome da empresa, tipo, data de estabelecimento, status, capital registrado, representante legal, etc.",
-      "name": "Informações Básicas da Empresa"
+      "desc": "Recupera informações básicas, incluindo nome da empresa, tipo, data de constituição, status, capital registrado, representante legal etc.",
+      "name": "Informações básicas da empresa"
     },
     "tianyancha_company_change_info": {
       "params": {
-        "query": "palavra-chave (nome da empresa, ID, número de registro ou código de crédito social unificado)"
+        "query": "Palavra-chave de pesquisa (nome da empresa, ID, número de registro ou código unificado de crédito social)"
       },
-      "desc": "Recuperar registros de mudança de negócios da empresa, incluindo itens de mudança e detalhes antes / depois",
-      "name": "Registro de Negócios Alterar Registros"
+      "desc": "Recupera registros de alterações empresariais, incluindo os itens alterados e os detalhes antes e depois",
+      "name": "Registros de alteração do registro empresarial"
     },
     "tianyancha_law_suit_case": {
       "params": {
-        "query": "palavra-chave"
+        "query": "Palavra-chave de pesquisa"
       },
-      "desc": "Recupere ações judiciais da empresa, incluindo nome do caso, causa, identidade, número do caso, etc.",
-      "name": "Contencioso Jurídico"
+      "desc": "Recupera processos da empresa, incluindo nome do caso, causa, identidade, número do processo etc.",
+      "name": "Litígios judiciais"
     },
     "fire_search_scrape": {
       "params": {
-        "target_url": "URL para raspar"
+        "target_url": "URL a extrair"
       },
-      "desc": "Rastreie apenas a página URL dada, sem subpáginas",
-      "name": "Rastejamento de página única (modo de raspa)"
+      "desc": "Rastreia apenas a página da URL informada, sem subpáginas",
+      "name": "Rastreamento de página única (modo Scrape)"
     },
     "tianyancha_riskinfo": {
       "params": {
-        "query": "palavra-chave (nome da empresa, ID, número de registro ou código de crédito social unificado)"
+        "query": "Palavra-chave de pesquisa (nome da empresa, ID, número de registro ou código unificado de crédito social)"
       },
-      "desc": "Recuperar informações de risco relacionadas a uma empresa, incluindo riscos internos/relacionados/alerta",
-      "name": "Risco Empresarial (Tianyancha)"
+      "desc": "Recupera informações de risco relacionadas a uma empresa, incluindo riscos internos, relacionados e de alerta",
+      "name": "Risco empresarial (Tianyancha)"
     },
     "feishu_get_chat_messages": {
       "params": {
-        "end_time": "Fim timestamp",
+        "end_time": "Timestamp de término",
         "sort_type": "Ordem de classificação",
-        "container_id": "Chat/grupo/linha de grupo/ ID do tópico",
-        "container_id_type": "Tipo de contentor",
-        "start_time": "Hora de início",
-        "page_size": "Número de mensagens por pedido",
-        "page_token": "token de paginação"
+        "container_id": "ID do chat/grupo/tópico",
+        "container_id_type": "Tipo de contêiner",
+        "start_time": "Timestamp de início",
+        "page_size": "Número de mensagens por solicitação",
+        "page_token": "Token de paginação"
       },
-      "desc": "Obter mensagens em chats diretos, grupos ou tópicos",
-      "name": "Recupere Feishu Mensagem História"
+      "desc": "Busca mensagens em chats diretos, grupos ou tópicos",
+      "name": "Recuperar histórico de mensagens do Feishu"
     },
     "bisheng_code_interpreter": {
       "params": {
-        "python_code": "O script Python puro para avaliar. Ele será colocado no main.py. Não use Markdown."
+        "python_code": "O script Python puro a ser avaliado. Ele será colocado em main.py. Não use Markdown."
       },
-      "desc": "Execute Python ou código shell e retorne os resultados em 600 segundos; adequado para matemática, programação, imagens, arquivos, etc.",
-      "name": "Intérpre"
+      "desc": "Executa código Python ou shell e retorna resultados em até 600 segundos; adequado para matemática, programação, imagens, arquivos etc.",
+      "name": "Interpretador de código"
     },
     "macro_china_ppi": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "ndice de preços do produtor",
+      "desc": "Dados mensais do índice de preços ao produtor",
       "name": "PPI"
     },
     "macro_china_cpi": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "ndice de Preços ao Consumidor dados mensais em níveis nacionais, urbanos e rurais",
+      "desc": "Dados mensais do índice de preços ao consumidor nos níveis nacional, urbano e rural",
       "name": "CPI"
     },
     "sina_history_KLine": {
       "params": {
-        "date": "Data (AAAA-MM-DD)",
-        "stock_symbol": "6 dígitos de ações ou código de índice",
-        "stock_exchange": "Código de câmbio"
+        "date": "Data (YYYY-MM-DD)",
+        "stock_symbol": "Código de 6 dígitos da ação ou do índice",
+        "stock_exchange": "Código da bolsa"
       },
-      "desc": "Recuperar China A-share histórico dados de preços (aberto, alto, baixo, fechar, volume)",
-      "name": "Citações históricas"
+      "desc": "Recupera dados históricos de preços de ações A da China (abertura, máxima, mínima, fechamento, volume)",
+      "name": "Cotações históricas de ações"
     },
     "silicon_flux": {
       "params": {
-        "prompt": "Prompt de imagem (recomendado em inglês)"
+        "prompt": "Prompt da imagem (recomendado em inglês)"
       },
-      "desc": "Gerar imagens usando o modelo Flux",
-      "name": "Gerador de imagem de fluxo"
+      "desc": "Gera imagens usando o modelo Flux",
+      "name": "Gerador de imagens Flux"
     },
     "sina_realtime_info": {
       "params": {
-        "prefix": "Prefixo para o tipo de citação",
-        "stock_symbol": "6 dígitos de ações ou código de índice",
-        "stock_exchange": "Código de câmbio"
+        "prefix": "Prefixo do tipo de cotação",
+        "stock_symbol": "Código de 6 dígitos da ação ou do índice",
+        "stock_exchange": "Código da bolsa"
       },
-      "desc": "Recuperar dados de estoque / índice A-share em tempo real",
-      "name": "Cotações Ações em Tempo Real"
+      "desc": "Recupera dados em tempo real de ações/índices A",
+      "name": "Cotações de ações em tempo real"
     },
     "arxiv": {
       "params": {
         "query": "Consulta de pesquisa"
       },
-      "desc": "Recuperando documentos do arXiv",
-      "name": "papel Fetcher"
+      "desc": "Recupera artigos do arXiv",
+      "name": "Busca de artigos"
     },
     "tianyancha_ic_info": {
       "params": {
-        "query": "palavra-chave (nome da empresa, ID, número de registro ou código de crédito social unificado)"
+        "query": "Palavra-chave de pesquisa (nome da empresa, ID, número de registro ou código unificado de crédito social)"
       },
-      "desc": "Recuperar informações básicas da empresa, pessoal-chave, acionistas, investimentos externos, filiais, etc.",
-      "name": "Informação industrial e comercial"
+      "desc": "Recupera informações básicas da empresa, pessoal-chave, acionistas, investimentos externos, filiais etc.",
+      "name": "Informações industriais e comerciais"
     },
     "bisheng_knowledge_search": {
       "name": "$t(tool:categories.知识库检索.name)",
@@ -163,27 +163,27 @@
     "tianyancha_all_companys_by_company": {
       "params": {
         "query": "Pessoa a pesquisar",
-        "name": "A empresa em que a pessoa trabalhou"
+        "name": "Empresa em que a pessoa trabalhou"
       },
-      "desc": "Recuperar todas as empresas associadas a uma pessoa (como representante legal, acionista, gerência sênior)",
-      "name": "Empresas Relacionadas da Pessoa"
+      "desc": "Recupera todas as empresas associadas a uma pessoa (como representante legal, acionista ou alta administração)",
+      "name": "Empresas relacionadas à pessoa"
     },
     "image_view": {
-      "name": "Imagem Ver",
-      "desc": "Veja imagens em um documento e decida quais respondem à pergunta"
+      "name": "Visualização de imagem",
+      "desc": "Visualiza imagens em um documento e decide quais delas respondem à pergunta"
     },
     "feishu_send_message": {
       "params": {
-        "receive_id_type": "Tipo de identificação",
-        "receive_id": "ID do receptor",
+        "receive_id_type": "Tipo de ID",
+        "receive_id": "ID do destinatário",
         "message": "Conteúdo da mensagem"
       },
-      "desc": "Enviar mensagem para um usuário ou grupo especificado",
-      "name": "Enviar mensagem Feishu"
+      "desc": "Envia mensagem ao usuário ou grupo especificado",
+      "name": "Enviar mensagem do Feishu"
     },
     "web_fetch": {
-      "name": "Web Fetch",
-      "desc": "Leia uma página da web e retorne seu título e corpo Markdown.",
+      "name": "Leitura de página",
+      "desc": "Lê uma página da web e retorna o título e o corpo em Markdown.",
       "params": {
         "url": "Endereço completo da página a ler, começando com http ou https"
       }
@@ -192,209 +192,209 @@
       "params": {
         "target_url": "URL inicial"
       },
-      "desc": "Site de destino do crawl e todas as subpáginas acessíveis",
-      "name": "Rastejamento Profundo (Modo de Rastejamento)"
+      "desc": "Rastreia o site de destino e todas as subpáginas acessíveis",
+      "name": "Rastreamento profundo (modo Crawl)"
     },
     "bing_search": {
       "params": {
         "query": "Consulta de pesquisa"
       },
-      "desc": "Bing e resultados de retorno",
-      "name": "Pesquisa na Web Bing"
+      "desc": "Pesquisa no Bing e retorna os resultados",
+      "name": "Pesquisa na web do Bing"
     },
     "ding_send_message": {
       "params": {
-        "url": "URL Webhook",
+        "url": "URL do webhook",
         "message": "Conteúdo da mensagem"
       },
-      "desc": "Enviar mensagem para o grupo DingTalk via robô personalizado",
-      "name": "Enviar mensagem de grupo DingTalk"
+      "desc": "Envia mensagem a um grupo do DingTalk por meio de um robô personalizado",
+      "name": "Enviar mensagem de grupo do DingTalk"
     },
     "tianyancha_ip_rights": {
       "params": {
-        "query": "palavra-chave"
+        "query": "Palavra-chave de pesquisa"
       },
-      "desc": "Recuperar informações relacionadas ao IP, incluindo marcas registradas, patentes, direitos autorais, direitos autorais de software e arquivos de sites",
-      "name": "Propriedade Intelectual"
+      "desc": "Recupera informações de propriedade intelectual, incluindo marcas, patentes, direitos autorais, direitos de software e registros de sites",
+      "name": "Propriedade intelectual"
     },
     "jina_get_markdown": {
       "params": {
-        "target_url": "URL para buscar"
+        "target_url": "URL a buscar"
       },
-      "desc": "URL de destino de crawl (PDF suportado) e converter em Markdown para processamento LLM",
-      "name": "Buscar uma página da Web"
+      "desc": "Rastreia a URL de destino (PDF suportado) e converte para Markdown para processamento pelo LLM",
+      "name": "Buscar página única"
     },
     "macro_china_money_supply": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "Dados mensais da China para alterações M0, M1, M2 e YoY/MoM",
-      "name": "Oferta Dinheiro"
+      "desc": "Dados mensais da China para M0, M1, M2 e variações anuais/mensais",
+      "name": "Oferta monetária"
     },
     "wechat_send_message": {
       "params": {
-        "url": "URL Webhook",
+        "url": "URL do webhook",
         "message": "Conteúdo da mensagem"
       },
-      "desc": "Mensagem de push para o grupo WeCom via robô",
-      "name": "Enviar mensagem de grupo WeCom"
+      "desc": "Envia mensagem a um grupo do WeCom por meio de um robô",
+      "name": "Enviar mensagem de grupo do WeCom"
     },
     "email_send_email": {
       "params": {
-        "subject": "Assunto de e-mail",
+        "subject": "Assunto do e-mail",
         "receiver": "Endereço de e-mail do destinatário",
         "content": "Corpo do e-mail"
       },
-      "desc": "Enviar e-mail para um ou mais destinatários (usar vírgula para separar vários e-mails)",
-      "name": "Enviar Email"
+      "desc": "Envia e-mail a um ou mais destinatários (use vírgula para separar vários e-mails)",
+      "name": "Enviar e-mail"
     },
     "get_current_time": {
       "params": {},
-      "desc": "Retornar a hora atual (padrão para UTC+8)",
-      "name": "Tempo atual"
+      "desc": "Retorna a hora atual (padrão UTC+8)",
+      "name": "Hora atual"
     },
     "tianyancha_judicial_risk": {
       "params": {
-        "query": "palavra-chave"
+        "query": "Palavra-chave de pesquisa"
       },
-      "desc": "Recupera ações judiciais, anúncios judiciais, audiências, pessoas desonestas, informações de execução, processos, avisos de entrega, etc.",
-      "name": "Risco Judicial"
+      "desc": "Recupera processos, anúncios judiciais, audiências, pessoas desonestas, informações de execução, registros de casos, avisos de entrega etc.",
+      "name": "Risco judicial"
     },
     "dalle_image_generator": {
       "params": {
         "query": "Descrição da imagem a ser gerada."
       },
-      "desc": "Gere imagens a partir de um prompt usando o serviço e modelo configurados.",
+      "desc": "Gera imagens a partir de um prompt usando o serviço e o modelo configurados.",
       "name": "Geração de imagem"
     },
     "web_search": {
       "params": {
         "query": "Consulta de pesquisa"
       },
-      "desc": "Executar resultados de pesquisa e retorno online",
-      "name": "Pesquisa na Web"
+      "desc": "Realiza pesquisa na internet e retorna os resultados",
+      "name": "Pesquisa na web"
     },
     "macro_china_gdp_yearly": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "Estatísticas trimestrais do PIB",
+      "desc": "Estatísticas trimestrais do PIB da China",
       "name": "PIB"
     },
     "macro_china_consumer_goods_retail": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "China vendas totais de bens de consumo dados mensais",
+      "desc": "Dados mensais do total de vendas no varejo de bens de consumo da China",
       "name": "Vendas no varejo"
     },
     "macro_bond_zh_us_rate": {
       "params": {
-        "start_date": "Data de início (AAAA-MM-DD)",
-        "end_date": "Data de fim (AAAA-MM-DD)"
+        "start_date": "Data de início (YYYY-MM-DD)",
+        "end_date": "Data de término (YYYY-MM-DD)"
       },
-      "desc": "Dados de rendimento do tesouro de retorno para ambos os países (2y / 5y / 10y / 30y / 10y-2y spread)",
-      "name": "Rendimentos do Tesouro da ChinaEUA"
+      "desc": "Retorna dados de rendimento de títulos do Tesouro dos dois países (2 anos / 5 anos / 10 anos / 30 anos / spread 10 anos-2 anos)",
+      "name": "Rendimentos do Tesouro China–EUA"
     },
     "silicon_stable_diffusion": {
       "params": {
-        "prompt": "Prompt de imagem",
+        "prompt": "Prompt da imagem",
         "negative_prompt": "Conteúdo a excluir"
       },
-      "desc": "Gerar imagens usando modelo de difusão estável",
-      "name": "Difusão estável"
+      "desc": "Gera imagens usando o modelo Stable Diffusion",
+      "name": "Stable Diffusion"
     },
     "macro_china_pmi": {
       "params": {
         "start_date": "Data de início",
-        "end_date": "Data de fim"
+        "end_date": "Data de término"
       },
-      "desc": "Estatísticas mensais do PMI China",
+      "desc": "Estatísticas mensais do PMI da China",
       "name": "PMI"
     },
     "tianyancha_company_holders": {
       "params": {
-        "query": "palavra-chave (nome da empresa, ID, número de registro ou código de crédito social unificado)"
+        "query": "Palavra-chave de pesquisa (nome da empresa, ID, número de registro ou código unificado de crédito social)"
       },
-      "desc": "Recuperar informações acionista, incluindo nome, relação de capital, contribuição de capital, etc.",
-      "name": "Acionistas"
+      "desc": "Recupera informações de acionistas, incluindo nome, participação societária, aporte de capital etc.",
+      "name": "Acionistas da empresa"
     },
     "image_generation": {
       "params": {
         "query": "Descrição da imagem a ser gerada."
       },
-      "desc": "Gere imagens a partir de um prompt usando o serviço e modelo configurados.",
+      "desc": "Gera imagens a partir de um prompt usando o serviço e o modelo configurados.",
       "name": "Geração de imagem"
     }
   },
-  "invalidEmailMessage": "Por favor insira um endereço de e-mail válido",
-  "enterApiKeyPlaceholder": "Por favor, digite a chave API",
-  "limitTooltip": "Número máximo de páginas para rastrear.",
+  "invalidEmailMessage": "Digite um endereço de e-mail válido",
+  "enterApiKeyPlaceholder": "Digite a chave de API",
+  "limitTooltip": "Número máximo de páginas a rastrear.",
   "providerPrivateLabel": "Auto-hospedado",
   "sandboxTestUnreachable": "Inalcançável",
-  "sandboxTestBusy": "Replica ocupado",
-  "jinaApiKeyLabel": "chave API Jina",
-  "sandboxTestOk": "Reachable",
-  "sandboxTestEmpty": "Não há endereço para testar. Digite um endereço de caixa de areia ou deixe o campo vazio para usar os endereços da configuração de implantação.",
-  "webFetchEngineDeepseek": "Busca na Web DeepSeek",
+  "sandboxTestBusy": "Réplica ocupada",
+  "jinaApiKeyLabel": "Chave de API da Jina",
+  "sandboxTestOk": "Alcançável",
+  "sandboxTestEmpty": "Não há endereço para testar. Informe um endereço de sandbox ou deixe o campo vazio para usar os endereços da configuração de implantação.",
+  "webFetchEngineDeepseek": "Leitura de páginas DeepSeek",
   "sandboxSourceDefault": "Padrão",
   "refresh": "Atualizar",
-  "pleaseSelect": "Por favor selecione",
-  "apiKeyCannotBeEmpty": "A chave API não pode estar vazia",
+  "pleaseSelect": "Selecione",
+  "apiKeyCannotBeEmpty": "A chave de API não pode ficar vazia",
   "categories": {
     "论文获取": {
-      "desc": "Recuperar documentos de arXiv usando palavras-chave",
-      "name": "papel Fetcher"
+      "desc": "Recupera artigos do arXiv usando palavras-chave",
+      "name": "Busca de artigos"
     },
     "计算器": {
-      "desc": "Executar computação de expressão matemática usando Python",
+      "desc": "Realiza o cálculo de expressões matemáticas usando Python",
       "name": "Calculadora"
     },
     "发送邮件": {
-      "desc": "Enviar e-mails usando o protocolo SMTP",
-      "name": "Enviar Email"
+      "desc": "Envia e-mails usando o protocolo SMTP",
+      "name": "Enviar e-mail"
     },
     "知识库检索": {
-      "name": "Pesquisa de base de conhecimento",
-      "desc": "Bases de conhecimento de pesquisa disponíveis para a conta corrente."
+      "name": "Pesquisa em base de conhecimento",
+      "desc": "Pesquisa as bases de conhecimento disponíveis para a conta atual."
     },
     "飞书消息": {
-      "desc": "Recuperar o histórico de bate-papo direto ou em grupo Feishu; enviar mensagens para usuários ou bate-papos em grupo",
-      "name": "Feishu Mensagens"
+      "desc": "Recupera o histórico de chats diretos ou em grupo do Feishu; envia mensagens a usuários ou chats em grupo",
+      "name": "Mensagens do Feishu"
     },
     "钉钉": {
-      "desc": "Enviar mensagens de grupo usando robôs DingTalk",
+      "desc": "Envia mensagens de grupo usando robôs do DingTalk",
       "name": "DingTalk"
     },
     "天眼查": {
-      "desc": "Busca de informações corporativas",
+      "desc": "Pesquisa de informações empresariais",
       "name": "Tianyancha"
     },
     "Image View": {
-      "name": "Imagem Ver",
-      "desc": "Exibir imagens de documentos com um modelo de visão do gerenciamento de modelos"
+      "name": "Visualização de imagem",
+      "desc": "Visualiza imagens de documentos com um modelo de visão do gerenciamento de modelos"
     },
     "时间": {
-      "desc": "Obter o tempo atual",
+      "desc": "Obtém a hora atual",
       "name": "Hora"
     },
     "Bing web搜索": {
-      "desc": "Pesquise na internet usando o Bing, por exemplo, para o clima, taxas de câmbio ou notícias",
-      "name": "Pesquisa na Web Bing"
+      "desc": "Pesquisa na internet usando o Bing, por exemplo, para clima, taxas de câmbio ou notícias",
+      "name": "Pesquisa na web do Bing"
     },
     "联网搜索": {
-      "desc": "Pesquise na internet com mecanismos configuráveis como Bing, Bochacha, Jina Deep Search, SerpApi e Tavily",
-      "name": "Pesquisa na Web"
+      "desc": "Pesquisa na internet com mecanismos configuráveis, como Bing, Bochacha, Jina Deep Search, SerpApi e Tavily",
+      "name": "Pesquisa na web"
     },
     "网页读取": {
-      "name": "Web Fetch",
-      "desc": "Leia o corpo de uma página da web por URL, com um mecanismo de leitura configurável. DeepSeek é suportado."
+      "name": "Leitura de página",
+      "desc": "Lê o corpo de uma página da web por URL, com um mecanismo de leitura configurável. O DeepSeek é suportado."
     },
     "企业微信": {
-      "desc": "Enviar mensagens para grupos WeCom via robôs",
+      "desc": "Envia mensagens a grupos do WeCom por meio de robôs",
       "name": "WeCom"
     },
     "Dalle3绘画": {
@@ -402,103 +402,103 @@
       "desc": "$t(tool:categories.图像生成.desc)"
     },
     "Jina AI": {
-      "desc": "Converta conteúdo de URLs de destino (PDF suportado) em formato Markdown para processamento LLM",
+      "desc": "Converte o conteúdo das URLs de destino (PDF suportado) para o formato Markdown, para processamento pelo LLM",
       "name": "Jina AI"
     },
     "Firecrawl": {
-      "desc": "Crie um site e converta seu conteúdo em formato Markdown",
+      "desc": "Rastreia um site e converte o conteúdo para o formato Markdown",
       "name": "Firecrawl"
     },
     "经济金融数据": {
-      "desc": "Plataforma de dados financeiros de grande porte, incluindo ações, fundos, futuros, macroeconomia e fundamentos corporativos",
-      "name": "Dados Econômicos e Financeiros"
+      "desc": "Plataforma ampla de dados financeiros, incluindo ações, fundos, futuros, macroeconomia e fundamentos corporativos",
+      "name": "Dados econômicos e financeiros"
     },
     "代码执行器": {
-      "desc": "Executar código para executar gráficos de plotagem, processamento de arquivos e outras tarefas relacionadas à programação",
-      "name": "Intérpre"
+      "desc": "Executa código para plotar gráficos, processar arquivos e realizar outras tarefas de programação",
+      "name": "Interpretador de código"
     },
     "SiliconFlow": {
-      "desc": "Gerar imagens de alta qualidade usando modelos de difusão de fluxo ou estável",
+      "desc": "Gera imagens de alta qualidade usando os modelos Flux ou Stable Diffusion",
       "name": "SiliconFlow"
     },
     "图像生成": {
       "name": "Geração de imagem",
-      "desc": "Gere imagens a partir de um prompt usando o serviço e modelo configurados."
+      "desc": "Gera imagens a partir de um prompt usando o serviço e o modelo configurados."
     }
   },
   "azureEndpointPlaceholder": "Exemplo: https://xxx.openai.azure.com/",
-  "fieldCannotBeEmpty": "{{label}} não pode estar vazio",
+  "fieldCannotBeEmpty": "{{label}} não pode ficar vazio",
   "sandboxSourcePage": "Configuração da página",
   "sandboxTestTokenRejected": "Token rejeitado",
-  "toolFetchFailed": "Falha ao buscar a ferramenta",
-  "executionModeLabel": "Modo de execução do código",
-  "smtpPortLabel": "smtp_port (porta servidor SMTP)",
-  "sandboxAddressHint": "Coloque cada réplica em sua própria linha. Não insira apenas um endereço de balanceador de carga. Cada endereço deve começar com http ou https e incluir um nome de host e um porto legal. Uma mudança salva se aplica dentro de cerca de 60 segundos, ou na próxima execução. Um assistente que já está aberto usa o novo endereço em sua próxima vez sem se reconectar. Uma tarefa de visão que já está em execução mantém a réplica anterior até que essa tarefa termine.",
-  "sandboxAdminOnlyHint": "As configurações de conexão sandbox são compartilhadas por toda a implantação. Somente um super administrador da plataforma pode visualizá-las ou alterá-las; esse inquilino usa os endereços e o token da configuração de implantação. O modo de execução ainda pode ser salvo.",
-  "invalidPortMessage": "Por favor insira um número de porta válido",
-  "maxdepthTooltip": "Profundidade máxima de rastreamento em relação ao URL de entrada.",
-  "sandboxAddressLabel": "Endereços Sandbox",
-  "emailPasswordLabel": "e-mail_password (senha de e-mail)",
-  "webFetchMaxCharsRange": "Insira um número inteiro de 1000 a 200000",
-  "invalidSmtpServerMessage": "Por favor, insira um endereço de servidor SMTP válido",
+  "toolFetchFailed": "Falha ao obter a ferramenta",
+  "executionModeLabel": "Modo de execução de código",
+  "smtpPortLabel": "smtp_port (porta do servidor SMTP)",
+  "sandboxAddressHint": "Coloque cada réplica em sua própria linha. Não informe apenas o endereço de um balanceador de carga. Cada endereço deve começar com http ou https e incluir um nome de host e uma porta válida. Uma alteração salva entra em vigor em cerca de 60 segundos, ou na próxima execução. Um assistente que já esteja aberto usa o novo endereço no próximo turno, sem reconectar. Uma tarefa linsight que já esteja em execução mantém a réplica anterior até essa tarefa terminar.",
+  "sandboxAdminOnlyHint": "As configurações de conexão do sandbox são compartilhadas por toda a implantação. Somente um superadministrador da plataforma pode visualizá-las ou alterá-las; este inquilino usa os endereços e o token da configuração de implantação. O modo de execução ainda pode ser salvo.",
+  "invalidPortMessage": "Digite um número de porta válido",
+  "maxdepthTooltip": "Profundidade máxima de rastreamento em relação à URL de entrada.",
+  "sandboxAddressLabel": "Endereços do sandbox",
+  "emailPasswordLabel": "email_password (senha do e-mail do remetente)",
+  "webFetchMaxCharsRange": "Digite um número inteiro de 1000 a 200000",
+  "invalidSmtpServerMessage": "Digite um endereço válido de servidor SMTP",
   "smtpServerLabel": "smtp_server (endereço do servidor SMTP)",
-  "encryptMethodNoneLabel": "Sem encriptação",
-  "executionContainerLabel": "Correr na caixa de areia",
-  "encryptMethodLabel": "método de encriptação (método de encriptação SMTP)",
-  "executionContainerHint": "Digite cada endereço de réplica de caixa de areia e o token de acesso. Não insira apenas um endereço de balanceador de carga.",
-  "sandboxSourceDeployment": "Configuração da implantação",
+  "encryptMethodNoneLabel": "Sem criptografia",
+  "executionContainerLabel": "Executar no sandbox",
+  "encryptMethodLabel": "encrypt_method (método de criptografia SMTP)",
+  "executionContainerHint": "Informe o endereço de cada réplica do sandbox e o token de acesso. Não informe apenas o endereço de um balanceador de carga.",
+  "sandboxSourceDeployment": "Configuração de implantação",
   "sandboxTestResult": "Resultado da conexão",
-  "providerOfficialTooltip": "Use o serviço oficial de nuvem E2B e obtenha uma chave de API do E2B.",
-  "emailAccountLabel": "e-mail_conta (endereço de e-mail de envio)",
-  "个人知识库": "Base de Conhecimento Pessoal",
-  "executionLocalLabel": "Correr com isolamento local",
-  "enterApiKey": "Digite a chave API",
-  "encryptMethodSslLabel": "Criptptptografia SSL",
-  "uploadFile": "Carregar arquivo",
-  "sandboxTestFailed": "O teste não terminou.",
+  "providerOfficialTooltip": "Use o serviço oficial em nuvem do E2B e obtenha uma chave de API no E2B.",
+  "emailAccountLabel": "email_account (endereço de e-mail do remetente)",
+  "个人知识库": "Base de conhecimento pessoal",
+  "executionLocalLabel": "Executar com isolamento local",
+  "enterApiKey": "Digite a chave de API",
+  "encryptMethodSslLabel": "Criptografia SSL",
+  "uploadFile": "Enviar arquivo",
+  "sandboxTestFailed": "O teste não foi concluído.",
   "imageGeneration": {
-    "openai_api_base": "URL base API",
-    "openai_api_key": "chave API",
+    "openai_api_base": "URL base da API",
+    "openai_api_key": "Chave de API",
     "model": "Modelo",
     "openai_proxy": "Proxy (opcional)",
-    "invalidAddress": "Insira um URL de API HTTP (S) sem credenciais, parâmetros de consulta ou fragmentos.",
-    "enterNewKey": "Digite uma chave de API para o novo host de serviço.",
-    "reconfigureAzure": "O Azure não é mais suportado. Configure um endereço de API compatível, chave de API e modelo."
+    "invalidAddress": "Informe uma URL de API HTTP(S) sem credenciais, parâmetros de consulta ou fragmentos.",
+    "enterNewKey": "Informe uma chave de API para o novo host do serviço.",
+    "reconfigureAzure": "O Azure não é mais suportado. Configure um endereço de API compatível, uma chave de API e um modelo."
   },
   "pricing": {
-    "title": "Preço definido",
-    "dialogDesc": "Configure os preços por contagem de chamadas. Cada chamada arredonda até créditos com base nas configurações do inquilino.",
-    "setPrice": "Preço definido",
-    "free": "Livre",
-    "mode": "Modo de preços",
-    "modeMoney": "Por Moeda",
-    "modeCredits": "Por Créditos",
+    "title": "Definir preço",
+    "dialogDesc": "Configure o preço por quantidade de chamadas. Cada chamada arredonda para cima em créditos, conforme as configurações do inquilino.",
+    "setPrice": "Definir preço",
+    "free": "Gratuito",
+    "mode": "Modo de preço",
+    "modeMoney": "Por moeda",
+    "modeCredits": "Por créditos",
     "currency": "Moeda",
     "currencyCNY": "CNY",
     "currencyUSD": "USD",
-    "callCount": "Contagem de chamadas",
-    "callCountHint": "inteiro positivo entre 1 e 1.000.000 (padrão 1).",
-    "callCountInvalid": "A contagem de chamadas deve ser um número inteiro entre 1 e 1.000.000",
+    "callCount": "Quantidade de chamadas",
+    "callCountHint": "Número inteiro positivo entre 1 e 1.000.000 (padrão 1).",
+    "callCountInvalid": "A quantidade de chamadas deve ser um número inteiro entre 1 e 1.000.000",
     "price": "Preço",
-    "priceHintMoney": "0  999999,99999999 (até 6 casas decimais). Deixe vazio por 0.",
-    "priceHintCredits": "0  999999,999999 créditos (até 6 casas decimais). Deixe vazio por 0.",
-    "priceInvalid": "Digite um número entre 0 e 999999999,99999999 com no máximo 6 decimais",
+    "priceHintMoney": "0 ~ 999999.999999 (até 6 casas decimais). Deixe vazio para 0.",
+    "priceHintCredits": "0 ~ 999999.999999 créditos (até 6 casas decimais). Deixe vazio para 0.",
+    "priceInvalid": "Digite um número entre 0 e 999999.999999 com no máximo 6 casas decimais",
     "timesUnit": "chamadas",
     "creditsUnit": "créditos",
     "unitCNY": "CNY",
     "unitUSD": "USD",
-    "freeHint": "Preço 0: sem créditos deduzidos.",
-    "billingNote": "Nenhum crédito é deduzido quando o preço é 0. Cobrado em cada chamada, incluindo chamadas fracassadas.",
-    "estimatedCredits": "Créditos {{credits}} estimados por chamada",
-    "estimatedCost": "Estimativa de {{cost}} por chamada ({{credits}} créditos/chamada)",
+    "freeHint": "O preço é 0: nenhum crédito é debitado.",
+    "billingNote": "Nenhum crédito é debitado quando o preço é 0. A cobrança ocorre em cada chamada, inclusive nas que falham.",
+    "estimatedCredits": "Estimativa de {{credits}} créditos por chamada",
+    "estimatedCost": "Estimativa de {{cost}} por chamada (~{{credits}} créditos/chamada)",
     "save": "Salvar",
-    "saving": "Poupança...",
+    "saving": "Salvando...",
     "cancel": "Cancelar",
-    "saved": "Preço da ferramenta poupado",
-    "conflict": "O preço foi atualizado por outra pessoa. Refresque e tente novamente.",
-    "saveFailed": "Não foi possível salvar o preço da ferramenta. Por favor, tente novamente mais tarde.",
-    "summaryMoney": "{{symbol}}{{price}} / {{count}} calls (~{{credits}} credits/call)",
-    "summaryCredits": "Créditos {{price}} / chamadas {{count}} (créditos/chamadas {{credits}})",
-    "summaryCreditsSingle": "Créditos {{price}} / Chamadas {{count}}"
+    "saved": "Preço da ferramenta salvo",
+    "conflict": "O preço foi atualizado por outra pessoa. Atualize e tente novamente.",
+    "saveFailed": "Falha ao salvar o preço da ferramenta. Tente novamente mais tarde.",
+    "summaryMoney": "{{symbol}}{{price}} / {{count}} chamadas (~{{credits}} créditos/chamada)",
+    "summaryCredits": "{{price}} créditos / {{count}} chamadas (~{{credits}} créditos/chamada)",
+    "summaryCreditsSingle": "{{price}} créditos / {{count}} chamadas"
   }
 }

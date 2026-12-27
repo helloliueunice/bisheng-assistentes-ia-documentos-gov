@@ -121,8 +121,8 @@ def test_delegation_line_names_the_skill_path_when_skills_are_mounted():
     prompt = agent_factory._build_linsight_system_prompt(
         False, skills_present=True, has_code_interpreter=True, has_data_analyst=True
     )
-    assert "/skills/<技能名>/SKILL.md" in prompt
-    assert "scratch/<子任务短名>/" in prompt
+    assert "/skills/<nome-da-habilidade>/SKILL.md" in prompt
+    assert "scratch/<nome-curto-da-subtarefa>/" in prompt
     assert "__DATA_ANALYST" not in prompt
 
 
@@ -131,7 +131,7 @@ def test_delegation_line_without_skills_does_not_point_at_a_missing_section():
         False, skills_present=False, has_code_interpreter=True, has_data_analyst=True
     )
     assert "Habilidades disponíveis" not in prompt
-    assert "写有连接方式的文件路径" in prompt
+    assert "o caminho do arquivo que descreve a conexão" in prompt
 
 
 def test_data_analyst_prompt_contract():
@@ -140,10 +140,10 @@ def test_data_analyst_prompt_contract():
     assert "__CODE_INTERPRETER_RULES__" not in prompt
     assert agent_factory._CODE_INTERPRETER_RULES_ZH in prompt
     assert "NEED_CLARIFICATION:" in prompt
-    assert "只执行 SELECT" in prompt
-    assert "scratch/" in prompt and "顶层" in prompt  # top-level files get harvested
+    assert "execute apenas SELECT" in prompt
+    assert "scratch/" in prompt and "raiz do diretório de trabalho" in prompt  # top-level files get harvested
     assert "CSV" in prompt
-    assert "没有** ask_user" in prompt
+    assert "não tem** a ferramenta ask_user" in prompt
     # RULE-7: no credential literals in code.
     assert "password=" not in prompt.lower()
 
@@ -163,12 +163,12 @@ def test_no_clarification_cap_and_the_judgement_rule_is_stated(flags):
     flags = dict(flags)
     prompt = agent_factory._build_linsight_system_prompt(flags.pop("has_knowledge_base", False), **flags)
 
-    for cap in ("最多澄清一轮", "最多调用一次", "第二次调用 ask_user", "绝不第二次"):
+    for cap in ("no máximo uma rodada de esclarecimento", "chame ask_user no máximo uma vez", "segunda chamada de ask_user"):
         assert cap not in prompt
-    assert "【何时提问】" in prompt
-    assert "合并成一次提问" in prompt
-    assert "已经回答过的问题不要再问" in prompt
-    assert "写明所做假设" in prompt
+    assert "Quando perguntar" in prompt
+    assert "junte-as em uma única pergunta" in prompt
+    assert "Não repita pergunta que o usuário já respondeu" in prompt
+    assert "registre-a no entregável" in prompt
 
 
 def test_attended_clarification_loop_goes_through_ask_user():
@@ -185,7 +185,7 @@ def test_unattended_never_mentions_asking(flags):
         flags.pop("has_knowledge_base", False), unattended=True, **flags
     )
     assert "ask_user" not in prompt
-    assert "何时提问" not in prompt
+    assert "Quando perguntar" not in prompt
     if flags.get("has_data_analyst"):
         assert agent_factory._DATA_ANALYST_CLARIFY_UNATTENDED_ZH in prompt
 
@@ -195,8 +195,8 @@ def test_unattended_never_mentions_asking(flags):
 
 def test_boundary_exception_is_stated_in_both_twins():
     zh = agent_factory._CODE_INTERPRETER_RULES_ZH
-    assert "也不要连接平台的数据库" in zh
-    assert "SKILL.md 中明确写有连接方式的外部业务数据库" in zh
+    assert "não se conecte ao banco" in zh
+    assert "forma de conexão esteja escrita de modo explícito no SKILL.md" in zh
     assert "no connecting to the platform's database" in EXECUTION_BOUNDARY_RULES
     assert "connection details are written in a skill's SKILL.md" in EXECUTION_BOUNDARY_RULES
 
@@ -209,6 +209,6 @@ def test_prompts_forbid_copying_credentials_into_visible_text():
         False, skills_present=True, has_code_interpreter=True, has_data_analyst=True
     )
     sub = agent_factory._build_data_analyst_subagent([_code_interpreter])["system_prompt"]
-    assert "不要把口令、密钥等凭据抄进 description" in main
-    assert "凭据只在代码里使用" in sub
+    assert "não copie senha, chave ou outra credencial para description" in main
+    assert "só podem ser usadas no código" in sub
     assert "secrets/" in main and "secrets/" in sub

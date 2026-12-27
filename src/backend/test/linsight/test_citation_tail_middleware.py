@@ -25,7 +25,7 @@ from bisheng.linsight.domain.services.agent_factory import (
 )
 from bisheng.tool.domain.langchain.linsight_knowledge import SearchKnowledgeBase
 
-CITATION_LINE_MARK = "按 Citation Rules 逐字复制来源标识"
+CITATION_LINE_MARK = "copiar literalmente o identificador da fonte conforme as Citation Rules"
 
 
 class _FakeReq:
@@ -105,8 +105,8 @@ def test_deliverable_line_absent_without_retrieval():
 
 def test_deliverable_line_sits_in_step_3a():
     prompt = _build_linsight_system_prompt(True)
-    start = prompt.index("3a（始终）")
-    end = prompt.index("3b（仅当选了 html）")
+    start = prompt.index("3a (sempre)")
+    end = prompt.index("3b (somente se html foi escolhido)")
 
     assert CITATION_LINE_MARK in prompt[start:end]
 
@@ -198,7 +198,7 @@ def test_deliverable_line_switches_to_handles():
     from bisheng.linsight.domain.services.agent_factory import _LINSIGHT_CITATION_TAIL_HANDLES_ZH
 
     prompt = _build_linsight_system_prompt(True, citation_handles=True)
-    assert "[S3] 或 [S3][S7]" in prompt
+    assert "[S3] ou [S3][S7]" in prompt
     assert CITATION_LINE_MARK not in prompt
     assert "[S3]" in _LINSIGHT_CITATION_TAIL_HANDLES_ZH and "[Sn]" not in _LINSIGHT_CITATION_TAIL_HANDLES_ZH
     assert "" not in _LINSIGHT_CITATION_TAIL_HANDLES_ZH
@@ -214,10 +214,10 @@ async def test_stacks_use_handle_tail_and_rules_when_scope_enabled(factory_env):
 
     tails = [m for m in factory_env["middleware"] if getattr(m, "name", "") == "LinsightCitationTail"]
     assert tails and tails[0]._directive == _LINSIGHT_CITATION_TAIL_HANDLES_ZH
-    assert "# 来源编号" in factory_env["system_prompt"]
+    assert "# Numeração das fontes" in factory_env["system_prompt"]
     assert "" not in factory_env["system_prompt"]
-    assert "[S3] 或 [S3][S7]" in factory_env["system_prompt"]
-    assert "# 来源编号" in factory_env["subagents"][0]["system_prompt"]
+    assert "[S3] ou [S3][S7]" in factory_env["system_prompt"]
+    assert "# Numeração das fontes" in factory_env["subagents"][0]["system_prompt"]
 
 
 async def test_source_middleware_mounted_only_under_handle_contract(factory_env):
