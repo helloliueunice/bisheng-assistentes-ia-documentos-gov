@@ -59,7 +59,7 @@ SAMPLES: dict[str, tuple[str, str]] = {
         'AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")',
     ),
     "openai_sk": (
-        'client = OpenAI(api_key="' + _OPENAI_SK_SAMPLE + '")',
+        f'client = OpenAI(api_key="{_OPENAI_SK_SAMPLE}")',
         'client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])',
     ),
     "private_key_pem": (
